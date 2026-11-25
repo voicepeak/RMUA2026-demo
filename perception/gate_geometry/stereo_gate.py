@@ -22,7 +22,7 @@ class GateCandidate:
     control_eligible: bool = field(default=False, init=False)
 
 
-def _vertical_edges(image, encoding, cv2):
+def _vertical_edges(image, encoding, cv2, join_gaps=False):
     if encoding == 'bgr8': bgr = image
     elif encoding == 'rgb8': bgr = cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
     elif encoding == 'bgra8': bgr = cv2.cvtColor(image, cv2.COLOR_BGRA2BGR)
@@ -30,6 +30,8 @@ def _vertical_edges(image, encoding, cv2):
     else: raise ValueError('gate candidate requires color image')
     hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
     mask = cv2.inRange(hsv, (0, 100, 75), (18, 255, 255)) | cv2.inRange(hsv, (170, 100, 75), (179, 255, 255))
+    if join_gaps:
+        mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_RECT, (1, 25)))
     vertical = cv2.morphologyEx(mask, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (1, 9)))
     _, _, stats, _ = cv2.connectedComponentsWithStats(vertical, 8)
     # Image borders can truncate a frame; never promote such an edge.
