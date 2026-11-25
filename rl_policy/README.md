@@ -3,7 +3,7 @@
 This branch packages the trained RMUA vision policy, its deployment bridge, and the
 reward-tuning changes used for the next training round. It is a development artifact:
 it does not change the official PWM control line or simulator/scoring settings, and the
-current bridge uses VEL plus `debug/pose_gt` for diagnostics only.
+legacy bridge uses VEL plus `debug/pose_gt` for diagnostics only.
 
 ## Artifacts
 
@@ -12,13 +12,70 @@ current bridge uses VEL plus `debug/pose_gt` for diagnostics only.
 | `policy/model_11100.onnx` | deployable ONNX policy (depth + state + hx -> body velocity) |
 | `policy/model_11100.pt` | PyTorch checkpoint for resume/fine-tune |
 | `policy/model_15550.pt` | best strong-continuation checkpoint (61.8% obstacle 2, 0.431m path error) |
+| `policy/model_3300.pt` | joint PPO checkpoint from the RTX 4090 continuation |
+| `policy/model_3300.onnx` | deployable joint actor with a six-value gate input |
 | `bridge/` | standalone ROS Noetic package: LiDAR depth + ONNX -> `/vel_body_cmd` |
 | `training/` | reward patch, high-compute configs, and training notes |
 | `pipeline/` | portable training/evaluation cycle, supervisor, ONNX eval |
 | `evaluation/` | deterministic 11100/14999 and 24h training results |
 | `HANDOFF.md` | continuation notes for the next agent / high-compute run |
 
-## Policy interface
+## model_3300 simulator integration
+
+The RTX 4090 checkpoint continued from `joint-3060-u2501.pt`. Its saved
+update is 3301. The checkpoint recipe specifies HITSZ revision
+`9ac9657334817ad0bac6db3520bca59e5f864bf3` and a 100 ms control period.
+`pipeline/export_joint_onnx.py` checks the export against native PPO actions
+and hidden states over 12 steps. The checkpoint and export hashes are:
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `model_3300.pt` | `0eea6ee79885a15493d8e69398efe52d27e9da6d951901e51ba90f46624b4602` |
+| `model_3300.onnx` | `568fbf5970a395c87d3b96c48545a9edfa06a6235aba96ff80d766c6aaad8f69` |
+
+`evaluation/official_joint_probe.py` is a separate VEL simulator entry point.
+It uses initial pose and IMU/GPS for state, LiDAR for depth, and the nearest
+point and tangent on a world NED centerline for route features and yaw.
+Sparse stereo supplies an optional gate observation. When a gate is
+unavailable, the gate tensor is zero and the centerline still updates.
+Beta's vertical takeoff hands off to the recurrent actor, which publishes
+its XYZ velocity every 100 ms as `(vx, vy, -vz)` with `va=4`.
+
+From the repository root, use a fresh official scene and ROS Noetic
+environment with generated `airsim_ros` messages, NumPy, OpenCV, PyYAML
+and ONNX Runtime. The centerline below comes from the HITSZ deployment
+checkout and is derived from recorded reference flights.
+
+```bash
+mkdir -p runs/joint_continuous
+python3 -m rl_policy.evaluation.official_joint_probe \
+  --model rl_policy/policy/model_3300.onnx \
+  --centerline /path/to/rmua_rl-native/deployments/path_point/1-3_center.yaml \
+  --run-dir runs/joint_continuous --continuous
+```
+
+Use `--zero-gates` to keep the gate tensor zero for a controlled comparison.
+Repeat `--centerline` in course order for successive route sections. The
+runner uses a 3 m arrival tolerance at each shared endpoint. Without
+`--continuous` the runner observes inputs without publishing. With
+`--continuous`, `--duration` is optional.
+
+The windowed official simulator (RMUA 12.0.0.5, seed 123) reached HUD score
+30 with stereo gates and 31 with zero gate input in matched 78-second
+tests. Both HUDs showed `State1` and `OutTime:0`. All 1,395 captured model
+velocities matched the ROS payloads after Z conversion. An untimed run
+with zero gate input passed the first stage and reached `State2` at score
+64. It ended at the first turnaround after the reference heading changed
+by about 180° while the aircraft was still moving at 8.2 m/s. Stage-specific
+turnaround and factory meter tasks are pending. These runs used external
+reference waypoints and are local simulator diagnostics.
+
+The paired HITSZ CUDA test is reproduced by
+`evaluation/evaluate_native_ppo.py --ppo-root … --hitsz-root … --out …`.
+On `val192`, `model_3300` passed three gates in 132/192 scenes and
+the HITSZ `v12` reference passed in 61/192 scenes.
+
+## model_11100 policy interface
 
 - depth: `[1, 1, 20, 80]`, normalized LiDAR panorama, far pixels clipped to 1.0
 - state: `[1, 14]` = body velocity (3), target body velocity (3), body z in world (3),
