@@ -10,6 +10,8 @@
 
 ## 从这里开始
 
+先看 [全仓库目录与产物](docs/repository_layout.md)，可定位主线代码、实验入口、日志目录和文档。
+
 1. [技术路线与研发原则](docs/technical_strategy.md)：最终架构、PWM 主线和阶段依赖。
 2. [当前代码与证据基线](docs/current_baseline.md)：分支版本、能力边界和运行入口。
 3. [飞行里程碑](docs/flight_milestones.md)：第一扇门、持续穿门及跨种子验收。
@@ -17,7 +19,7 @@
 5. [实验与文档索引](docs/README.md)：历史设计、实验记录和证据的使用方式。
 6. [原 main 开发命令](docs/main_development_commands.md)：历史环境与实验命令，执行前先核对环境。
 
-后续开发遵循 [AGENTS.md](AGENTS.md)。文档整理不会修改现有代码、比赛配置或历史证据。
+后续开发遵循 [AGENTS.md](AGENTS.md)。
 
 ## 无模拟器的本地测试
 

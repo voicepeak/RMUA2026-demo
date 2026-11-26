@@ -13,8 +13,13 @@ from pathlib import Path
 
 import yaml
 
-PIPE = Path(__file__).resolve().parent
-LOGS = PIPE / 'logs'
+if __package__:
+    from .artifact_paths import SOURCE_DIR, run_directory
+else:
+    from artifact_paths import SOURCE_DIR, run_directory
+
+RUN_DIR = run_directory()
+LOGS = RUN_DIR / 'logs'
 ROOT = Path(os.environ.get('RL_TRAIN_ROOT', '')).expanduser().resolve()
 if not (ROOT / 'RL').is_dir():
     raise SystemExit('RL_TRAIN_ROOT must point to the ruma_rl checkout')
@@ -63,7 +68,7 @@ def log(msg):
 
 
 def base_config():
-    with open(PIPE / 'config_rl_base.yaml') as f:
+    with open(SOURCE_DIR / 'config_rl_base.yaml') as f:
         return yaml.safe_load(f)
 
 
@@ -115,7 +120,7 @@ def start_training(tag, log_path):
 
 def wait_training(tag, proc, deadline):
     while proc.poll() is None:
-        if (PIPE / 'STOP').exists():
+        if (RUN_DIR / 'STOP').exists():
             log(f'{tag} STOP file detected, terminating training')
             proc.send_signal(signal.SIGTERM)
             time.sleep(3)
@@ -166,10 +171,10 @@ def run_eval(ckpts, obstacle, out_path, tag):
     if out_path.exists():
         out_path.unlink()
     log(f'evaluating {tag}: {len(ckpts)} checkpoints at obstacle {obstacle}')
-    quoted = ' '.join(str(c) for c in ckpts)
+    quoted = ' '.join(shlex.quote(str(c)) for c in ckpts)
     inner = (
-        f'exec {shlex.quote(sys.executable)} {PIPE}/eval_sweep.py --checkpoints {quoted} '
-        f'--speed 3 --obstacle {obstacle} --steps 600 --out {out_path}'
+        f'exec {shlex.quote(sys.executable)} {shlex.quote(str(SOURCE_DIR / "eval_sweep.py"))} --checkpoints {quoted} '
+        f'--speed 3 --obstacle {obstacle} --steps 600 --out {shlex.quote(str(out_path))}'
     )
     subprocess.run(shell_cmd(inner), cwd=ROOT, check=True)
     rows = []
@@ -258,7 +263,7 @@ def phase_b_config(resume_ckpt, obstacle_level, iterations):
 
 
 def write_summary(results, best, best_onnx, phase_a_dir, phase_b_dir, a_best, b_best):
-    results_csv = PIPE / 'results.csv'
+    results_csv = RUN_DIR / 'results.csv'
     fields = [
         'phase', 'checkpoint', 'obstacle_level', 'episodes', 'survival', 'early_fail',
         'err/pos_xy_err', 'err/pos_z_err', 'err/vel_err_l2', 'err/min_clearance',
@@ -304,12 +309,12 @@ def write_summary(results, best, best_onnx, phase_a_dir, phase_b_dir, a_best, b_
     lines.append('- all evals are deterministic (mean action), 1024 envs x 600 steps')
     lines.append('- rewards changed: quadratic offset penalty p_center, lateral velocity penalty lat_v')
     lines.append('- Phase B uses stronger offset/lateral penalties and starts from the best Phase A checkpoint')
-    (PIPE / 'SUMMARY.md').write_text('\n'.join(lines) + '\n')
+    (RUN_DIR / 'SUMMARY.md').write_text('\n'.join(lines) + '\n')
 
 
 def main():
     LOGS.mkdir(parents=True, exist_ok=True)
-    if (PIPE / 'STOP').exists():
+    if (RUN_DIR / 'STOP').exists():
         log('STOP file exists, skip this cycle')
         return 0
     if not INIT_CHECKPOINT:
@@ -414,7 +419,8 @@ def main():
     log(f'overall best={best}')
     subprocess.run(
         shell_cmd(
-            f'exec {shlex.quote(sys.executable)} {PIPE}/export_onnx.py --checkpoint {best} --output {best_onnx}'
+            f'exec {shlex.quote(sys.executable)} {shlex.quote(str(SOURCE_DIR / "export_onnx.py"))} '
+            f'--checkpoint {shlex.quote(str(best))} --output {shlex.quote(str(best_onnx))}'
         ),
         cwd=ROOT,
         check=True,
@@ -437,9 +443,9 @@ def main():
         'variant': VARIANT,
         'timestamp': datetime.now().isoformat(timespec='seconds'),
     }
-    (PIPE / 'best_metrics.json').write_text(json.dumps(metrics, indent=2))
+    (RUN_DIR / 'best_metrics.json').write_text(json.dumps(metrics, indent=2))
     write_summary(results, best, best_onnx, a_dir, b_dir, a_best, b_best)
-    log(f'done. best={best} onnx={best_onnx} summary={PIPE / "SUMMARY.md"}')
+    log(f'done. best={best} onnx={best_onnx} summary={RUN_DIR / "SUMMARY.md"}')
     return 0
 
 

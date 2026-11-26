@@ -48,7 +48,7 @@
   },
   "evaluation": {
     "protocol": "deterministic mean policy, 1024 envs x 600 steps; survival = timeout without collision/out-of-bound",
-    "rows_file": "evaluation/results.csv",
+    "rows_file": "../docs/evidence/rl_training/results.csv",
     "model_11100": {
       "obstacle_2_survival": 0.692,
       "obstacle_3_survival": 0.527,

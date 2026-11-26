@@ -29,8 +29,7 @@ better on survival.
 - Source `v12.onnx`: **76.6%** in the 64-env protocol (282 episodes); its
   1024-env number was not measured. It is the strongest reference.
 
-Full tables: `evaluation/24h_results.md`, `evaluation/cycle0.csv`,
-`evaluation/cycle1.csv`, `evaluation/strong_resume.csv`.
+Full tables are archived under [docs/evidence/rl_training](../docs/evidence/rl_training).
 
 ## Why the gap to the source repo
 

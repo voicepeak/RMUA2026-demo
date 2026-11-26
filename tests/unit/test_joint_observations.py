@@ -10,10 +10,10 @@ from interfaces.contracts import Metadata
 from perception.gate_geometry.sparse_gate import sparse_gate_candidates
 from perception.stereo_depth.geometry import load_nominal_rig
 from perception.stereo_depth.pairing import ImageFrame
-from rl_policy.centerline import Centerline, CenterlineCourse
 from rl_policy.evaluation.official_joint_probe import beta_takeoff_velocity, velocity_message
-from rl_policy.gate_route import ObservedGateRoute
-from rl_policy.joint_observations import WorldGate, actor_observations, depth_panorama
+from rl_policy.runtime.centerline import Centerline, CenterlineCourse
+from rl_policy.runtime.gate_route import ObservedGateRoute, WorldGate
+from rl_policy.runtime.joint_observations import actor_observations, depth_panorama
 
 
 class JointObservationTests(unittest.TestCase):

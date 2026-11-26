@@ -72,4 +72,4 @@ more offset/lateral pressure improves path precision and reduces safety margin.
 - `strong_resume.csv`: all strong-continuation evaluation rows
 - `global_best.json`: global-best metadata (same weights as `model_11100`)
 - `results.csv`: the earlier 11100/14999 comparison
-- `../policy/model_15550.pt`: best strong-continuation checkpoint (61.8%)
+- [model_15550.pt](../../../rl_policy/policy/model_15550.pt): best strong-continuation checkpoint (61.8%)

@@ -15,3 +15,13 @@ models/
 *.bag.active
 *.log
 *.tmp
+
+# Legacy local RL training state
+/rl_policy/pipeline/logs/
+/rl_policy/pipeline/STOP
+/rl_policy/pipeline/results.csv
+/rl_policy/pipeline/SUMMARY.md
+/rl_policy/pipeline/best_metrics.json
+/rl_policy/pipeline/global_best.json
+/rl_policy/pipeline/global_best_policy.onnx
+/rl_policy/pipeline/GLOBAL_BEST.md

@@ -9,16 +9,21 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-PIPE = Path(__file__).resolve().parent
-LOGS = PIPE / 'logs'
+if __package__:
+    from .artifact_paths import SOURCE_DIR, run_directory
+else:
+    from artifact_paths import SOURCE_DIR, run_directory
+
+RUN_DIR = run_directory()
+LOGS = RUN_DIR / 'logs'
 ROOT = Path(os.environ.get('RL_TRAIN_ROOT', '')).expanduser().resolve()
 if not (ROOT / 'RL').is_dir():
     raise SystemExit('RL_TRAIN_ROOT must point to the ruma_rl checkout')
 PY = os.environ.get('RL_PYTHON', sys.executable)
-STOP = PIPE / 'STOP'
-GLOBAL_JSON = PIPE / 'global_best.json'
+STOP = RUN_DIR / 'STOP'
+GLOBAL_JSON = RUN_DIR / 'global_best.json'
 GLOBAL_MODEL = ROOT / 'RL/log_data/rl_pipeline/global_best_model.pt'
-GLOBAL_ONNX = PIPE / 'global_best_policy.onnx'
+GLOBAL_ONNX = RUN_DIR / 'global_best_policy.onnx'
 BRIDGE_ONNX = None
 if os.environ.get('RL_BRIDGE_ONNX'):
     BRIDGE_ONNX = Path(os.environ['RL_BRIDGE_ONNX']).expanduser()
@@ -50,21 +55,21 @@ def start_pipeline(cycle, variant, init_path, log_path):
     env['PIPELINE_INIT'] = init_path
     env['PIPELINE_VARIANT'] = str(variant)
     env['PIPELINE_CYCLE'] = str(cycle)
+    env['RL_PIPELINE_RUN_DIR'] = str(RUN_DIR)
     env['PYTHONPATH'] = ''
-    log_file = open(log_path, 'w')
-    proc = subprocess.Popen(
-        [PY, 'pipeline.py'],
-        cwd=PIPE,
-        env=env,
-        stdout=log_file,
-        stderr=subprocess.STDOUT,
-        start_new_session=True,
-    )
-    return proc
+    with open(log_path, 'w') as log_file:
+        return subprocess.Popen(
+            [PY, 'pipeline.py'],
+            cwd=SOURCE_DIR,
+            env=env,
+            stdout=log_file,
+            stderr=subprocess.STDOUT,
+            start_new_session=True,
+        )
 
 
 def read_cycle_best():
-    metrics_path = PIPE / 'best_metrics.json'
+    metrics_path = RUN_DIR / 'best_metrics.json'
     if metrics_path.exists():
         try:
             data = json.loads(metrics_path.read_text())
@@ -77,7 +82,7 @@ def read_cycle_best():
             }
         except Exception as exc:
             log(f'failed to read best_metrics.json: {exc}')
-    results = PIPE / 'results.csv'
+    results = RUN_DIR / 'results.csv'
     if not results.exists():
         return None
     rows = []
@@ -125,7 +130,7 @@ def update_global_best(cycle, variant, best):
     if not is_better(best, old):
         log(f'cycle {cycle} did not beat global best '
             f'(new={best["survival"]:.3f}, old={score(old)[0]:.3f})')
-        shutil.copy2(PIPE / 'results.csv', LOGS / f'results_cycle_{cycle}.csv')
+        shutil.copy2(RUN_DIR / 'results.csv', LOGS / f'results_cycle_{cycle}.csv')
         return
     GLOBAL_MODEL.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(best['checkpoint'], GLOBAL_MODEL)
@@ -146,11 +151,11 @@ def update_global_best(cycle, variant, best):
         'updated': datetime.now().isoformat(timespec='seconds'),
     }
     GLOBAL_JSON.write_text(json.dumps(payload, indent=2))
-    (PIPE / 'GLOBAL_BEST.md').write_text(
+    (RUN_DIR / 'GLOBAL_BEST.md').write_text(
         '# Global best\n\n' + '\n'.join(f'- {k}: `{v}`' for k, v in payload.items()) + '\n'
     )
     log(f'global best updated: survival={best["survival"]:.3f} ckpt={GLOBAL_MODEL}')
-    shutil.copy2(PIPE / 'results.csv', LOGS / f'results_cycle_{cycle}.csv')
+    shutil.copy2(RUN_DIR / 'results.csv', LOGS / f'results_cycle_{cycle}.csv')
 
 
 def prune_checkpoints(keep_paths):
@@ -218,7 +223,7 @@ def main():
                 pass
         prune_checkpoints(keep)
         for name in ('SUMMARY.md', 'best_metrics.json'):
-            src = PIPE / name
+            src = RUN_DIR / name
             if src.exists():
                 shutil.copy2(src, LOGS / f'{name.replace(".", "_")}_cycle_{cycle}{src.suffix}')
         cycle += 1

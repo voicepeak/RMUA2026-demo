@@ -24,10 +24,21 @@ export PIPELINE_INIT=/path/to/RMUA2026-demo/rl_policy/policy/model_11100.pt
 # export RL_GLOBAL_HOURS=48
 # export RL_PHASE_A_ITERS=3000
 # export RL_PHASE_B_ITERS=1800
+# export RL_PIPELINE_RUN_DIR=/path/to/RMUA2026-demo/runs/rl_training/session-a
 ```
 
 If `RL_CONDA_SH`/`RL_CONDA_ENV` are unset, the pipeline uses the interpreter that
 started it and assumes the environment is already active.
+
+## Runtime artifacts
+
+The worker, supervisor, and stop script share one artifact directory. A clean
+checkout uses `runs/rl_training/` for logs, cycle tables, metrics, best-policy
+exports, and the `STOP` marker. If local artifacts already exist alongside the
+scripts, the default keeps using that legacy directory. Set
+`RL_PIPELINE_RUN_DIR` in all three commands to select a specific directory.
+The training checkout still owns its checkpoints under `RL/log_data/rl_pipeline/`.
+Historical published tables are in the [evidence archive](../../docs/evidence/rl_training/24h_results.md).
 
 ## Commands
 
