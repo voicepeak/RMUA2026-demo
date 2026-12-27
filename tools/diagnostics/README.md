@@ -20,7 +20,7 @@ OPENBLAS_NUM_THREADS=1 python3 -m evaluation.seed_runner.pwm_identification --se
 
 初步两场结果及限制见 `docs/evidence/p0_bridge_concurrency_probe.json`。两场构建不同，不构成冻结对照；不能把插桩结果混入正式可靠性统计。
 
-冻结三组对照已通过 `python3 -m evaluation.seed_runner.bridge_comparison` 运行 18 场，协议为 configs/bridge_comparison_v1.json。开发种子每模式重复三次、轮换组内顺序，每场源码归档与模拟器摘要复核。结果与边界见 docs/bridge_concurrency_investigation.md；原始环境故障未关闭，P1 未验收。
+冻结三组对照已通过 `python3 -m evaluation.seed_runner.bridge_comparison` 运行 18 场，协议为 configs/bridge_comparison_v1.json。开发种子每模式重复三次、轮换组内顺序，每场源码归档与模拟器摘要复核。结果与边界见 docs/experiments/control/bridge_concurrency_investigation.md；原始环境故障未关闭，P1 未验收。
 
 `bash tools/build_bridge_probe.sh lifetime` 构建额外命令存活期包装；默认 concurrency 变体不含这些符号。用 `--bridge-probe lifetime` 显式启动，仅记录对象地址和桥接交接/释放时序，仍透传原调用，不读取载荷或游戏对象。运行后产生 bridge_lifetime_audit.json，只把严格发生在借用后、Command 交接前的释放标记为存活期问题，不声称观察了消费端实际读取或证明物理冲击因果。
 
@@ -40,4 +40,4 @@ OPENBLAS_NUM_THREADS=1 python3 -m unittest tests.integration.test_native_input_p
 OPENBLAS_NUM_THREADS=1 python3 -m evaluation.seed_runner.pwm_identification --seed 2041 --hover-seconds 14 --evaluate-truth --stationary-bootstrap --bridge-probe native-input
 ```
 
-运行生成 native_input_audit.json，比较发送端 float64 转 float32 后的逐字节结果。离线入口为 `python3 -m evaluation.metrics.native_input runs/<run-id>`，会写该审计文件；重分析历史版本应另存结果，保留旧审计与源码归档。延迟仅汇总控制窗口内快照。探索证据、计时更正及限制见 docs/native_input_observability.md。
+运行生成 native_input_audit.json，比较发送端 float64 转 float32 后的逐字节结果。离线入口为 `python3 -m evaluation.metrics.native_input runs/<run-id>`，会写该审计文件；重分析历史版本应另存结果，保留旧审计与源码归档。延迟仅汇总控制窗口内快照。探索证据、计时更正及限制见 docs/experiments/control/native_input_observability.md。

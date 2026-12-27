@@ -1,8 +1,10 @@
 # 开发协作约定
 
-开始任务前阅读 README、docs/technical_strategy.md、docs/current_baseline.md、docs/flight_milestones.md 和 docs/current_blockers.md，并检查实际 Git 状态与本次任务的用户指令；用户指令优先。不要假定文档快照就是当前 HEAD。
+日常开发只用 `main`。先看 [当前任务](docs/CURRENT.md)，核对用户要求和 `git status -sb`。按任务选读 [文档索引](docs/README.md) 中的专题。涉及飞行控制时，先查 [技术路线](docs/flight/technical_strategy.md) 和对应验收条件。
 
-- 比赛线阶段按 docs/competition_first_acceptance.md 的轻量验收执行；安全边界、官方模拟器/计分不可修改、真值不作控制输入的要求不变。
+训练、仿真、地图问题按 [仓库索引](docs/REPOSITORIES.md) 查阅。默认只在 Demo 工作，无需遍历参考仓库、历史实验或原始数据。完成一轮后在 [当前任务](docs/CURRENT.md) 保留当前问题、结果链接、限制和下一步，详细记录放在对应专题。
+
+- 比赛线阶段按 docs/flight/competition_first_acceptance.md 的轻量验收执行；安全边界、官方模拟器/计分不可修改、真值不作控制输入的要求不变。
 - PWM 是用户确定的主控制路线，VEL 仅用于独立场次诊断和对照；不能以推进速度为由擅自切换主线。模块及接口优先满足长期架构，阶段性简化须明确其边界和退出条件。
 - 默认围绕当前飞行里程碑工作；用户明确指定其他任务时遵循用户要求。先陈述本轮要验证的具体问题和最小验证方式，避免无关研究扩张。
 - 区分代码存在、单测、离线回放、本地模拟器闭环、官方成绩；注明证据路径、配置、输入、版本和限制。没有复现不得声称已复现。

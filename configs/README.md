@@ -5,4 +5,4 @@
 - [evaluation_contracts.json](evaluation_contracts.json) 记录评估契约。带主题或日期的实验配置随对应场次引用。
 - Fast Foundation Stereo 的模型配置和运行依赖锁文件也在本目录。实际下载的权重与运行环境使用独立本地目录。
 
-按历史场次复现时，先核对记录所引用的配置与版本。目录关系见 [仓库目录与产物](../docs/repository_layout.md)。
+按历史场次复现时，先核对记录所引用的配置与版本。目录关系见 [仓库目录与产物](../docs/engineering/repository_layout.md)。

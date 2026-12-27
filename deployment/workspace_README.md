@@ -18,4 +18,4 @@ cd main
 ./tools/stop_sim.sh
 ```
 
-当前只读审计基线已经实现；PWM 悬停和完整比赛功能按 main/docs/implementation_status.md 继续推进。
+当前只读审计基线已经实现；PWM 悬停和完整比赛功能按 main/docs/archive/implementation_status.md 继续推进。

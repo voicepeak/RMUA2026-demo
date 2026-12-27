@@ -17,4 +17,4 @@
 对象及运行时 IMU/wall 时间健康仍需独立检查；当前没有接入飞行控制。合成已知 FREE
 案例不代表真实传感器已经提供可信地图。
 
-设计依据：11.1、11.3；阶段状态见 docs/implementation_status.md。
+设计依据：11.1、11.3；阶段状态见 docs/archive/implementation_status.md。

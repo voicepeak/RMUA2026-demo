@@ -1,26 +1,23 @@
-# RMUA：自主无人机备赛
+# RMUA 自主无人机
 
-本仓库以 2026 赛题和模拟器为开发参考，面向后续赛季备赛；后续赛季规则以官方最终发布为准。当前主线是**面向完整赛程建设以 PWM 为核心的自主飞行系统**，以逐层闭环和可复现实验验证进展，不依赖特定种子或调试真值。
+从 [当前任务](docs/CURRENT.md) 开始。日常开发只用 `main`。本仓负责从传感器输入到飞行控制的集成、测试和部署。
 
-## 现在做到哪里
+| 要做的事 | 直接入口 |
+| --- | --- |
+| 找代码、配置、测试和运行产物 | [目录与产物](docs/engineering/repository_layout.md) |
+| 复核 model_3300 的 VEL 诊断 | [运行说明](docs/model_3300/runbook.md) · [在线代码](rl_policy/runtime/) · [历史结果](docs/model_3300/results.md) |
+| 推进 PWM 飞行与赛程 | [路线图](docs/ROADMAP.md) · [比赛线验收](docs/flight/competition_first_acceptance.md) |
+| 查训练、仿真或地图数据 | [关联仓库](docs/REPOSITORIES.md) |
+| 查专题实验或历史记录 | [文档索引](docs/README.md) |
 
-- `main` 是重构工程：已有传感器接口、IMU/GPS 估计、有界 PWM/VEL 实验和感知规划原型；**尚未验收稳定 PWM 飞行、在线自主穿门或完整赛程**。默认开发镜像只读，不能作为参赛镜像。
-- `beta` 是旧版对照：历史 seed 123 实验曾通过第一段并进入车辆段；后期也尝试从空地图适配其他种子，但没有通过跨种子第一段验收。历史实飞依赖条件与当前分支状态不可混同。
-- 以下文档基于 2026-10-28 检查的源码快照和仓库记录；**历史飞行没有在本次文档整理中重跑**。
+## 本地检查
 
-## 从这里开始
+在仓库根目录运行以下命令。它使用模拟输入，无需启动 ROS 或模拟器。
 
-先看 [全仓库目录与产物](docs/repository_layout.md)，可定位主线代码、实验入口、日志目录和文档。
+```bash
+python -m unittest tests.unit.test_joint_observations tests.unit.test_joint_probe_runtime
+```
 
-1. [技术路线与研发原则](docs/technical_strategy.md)：最终架构、PWM 主线和阶段依赖。
-2. [当前代码与证据基线](docs/current_baseline.md)：分支版本、能力边界和运行入口。
-3. [飞行里程碑](docs/flight_milestones.md)：第一扇门、持续穿门及跨种子验收。
-4. [当前卡点与决策](docs/current_blockers.md)：优先级、证据和下一步。
-5. [实验与文档索引](docs/README.md)：历史设计、实验记录和证据的使用方式。
-6. [原 main 开发命令](docs/main_development_commands.md)：历史环境与实验命令，执行前先核对环境。
+更大范围的检查见 [便携测试入口](tools/run_portable_tests.py)。部分测试依赖 Linux 的 `fcntl`。飞行结果需另行验证。
 
-后续开发遵循 [AGENTS.md](AGENTS.md)。
-
-## 无模拟器的本地测试
-
-在项目根目录运行 `python tools/run_portable_tests.py`。Windows 会明确列出 Linux 专属的未执行测试；此入口不代替 ROS、仿真器或飞行验证。
+开发前核对 [协作约定](AGENTS.md)。默认开发镜像只读。工程以 2026 赛题为参考，后续赛季按最新官方规则复核。
