@@ -5,6 +5,7 @@
 | 要做的事 | 直接入口 |
 | --- | --- |
 | 找代码、配置、测试和运行产物 | [目录与产物](docs/engineering/repository_layout.md) |
+| 手飞采集得分穿越点 | [Ubuntu 启动与按键](docs/gate_survey.md) · [轨迹与 HUD 分析](evaluation/gate_survey/analysis.py) |
 | 复核 model_3300 的 VEL 诊断 | [运行说明](docs/model_3300/runbook.md) · [在线代码](rl_policy/runtime/) · [历史结果](docs/model_3300/results.md) |
 | 推进 PWM 飞行与赛程 | [路线图](docs/ROADMAP.md) · [比赛线验收](docs/flight/competition_first_acceptance.md) |
 | 查训练、仿真或地图数据 | [关联仓库](docs/REPOSITORIES.md) |

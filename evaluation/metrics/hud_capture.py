@@ -15,7 +15,7 @@ def decode_xwd(data):
     h = struct.unpack('>25I', data[:100])
     header, version, fmt, depth, width, height, _, byte_order, _, _, _, bits, stride, visual, red, green, blue, _, _, colors = h[:20]
     if (version != 7 or fmt != 2 or depth != 24 or byte_order != 0 or bits != 32
-            or visual != 5 or (red, green, blue) != (0xff0000, 0xff00, 0xff)
+            or visual not in (4, 5) or (red, green, blue) != (0xff0000, 0xff00, 0xff)
             or not 255 <= width <= 4096 or not 320 <= height <= 4096 or stride < width*4):
         raise ValueError('unsupported XWD format')
     offset = header + colors*12
