@@ -1,0 +1,298 @@
+{
+  "config": {
+    "version": "12.0.0.5",
+    "map": "/Game/Maps/RMUA2024OL/RMUA2024OL1",
+    "state": "Pending1",
+    "score": 0,
+    "control": "none",
+    "frame": "UE world cm, quaternion xyzw",
+    "exe_sha256": "5231addfa25ddaa9e4473ea9ac40c9c0bc685174e69cd14bb49159f443b97800",
+    "pak_sha256": "2407662b224ed28c64412402af044da85aced07d78ce6fc0948e6be11ea2a0c2",
+    "settings_sha256": "0d72886f92b091cbc5ba2ae58d25b4b4bc589045d4e725f483603efdc26c6c17",
+    "rules_sha256": "4173ab7ae90fa031fb32a9e77d2810376c6f325b8274f4f8fd07be3c9adb6d39",
+    "probe_sha256": "d392dffc3ce80a32d04176d258bad524d97ff8db4ba7dc8545a1019e06401e4e",
+    "stop": "collector SIGKILL after stable snapshot",
+    "exit_code": -9
+  },
+  "runs": [
+    {
+      "directory": "seed123-20261229-142238-c55NSf",
+      "seed": 123,
+      "sha256": "35bb376abcd4deb9a13524ee28f5018678a76d1f42474d484a34e07383aec6ae",
+      "matched": 363,
+      "missing": 0,
+      "extra": 0,
+      "duplicates": 0,
+      "max_error": {
+        "position_cm": 0.0,
+        "rotation_deg": 0.0,
+        "scale": 0.0
+      }
+    },
+    {
+      "directory": "seed123-20261229-142247-dkbKy4",
+      "seed": 123,
+      "sha256": "00086442b7083370cd89ec6d80d23297394580a33b2c16545b98a86935d5f2b9",
+      "matched": 363,
+      "missing": 0,
+      "extra": 0,
+      "duplicates": 0,
+      "max_error": {
+        "position_cm": 0.0,
+        "rotation_deg": 0.0,
+        "scale": 0.0
+      }
+    },
+    {
+      "directory": "seed456-20261229-142256-yKLv7a",
+      "seed": 456,
+      "sha256": "8bb39171655f4b51543d027f86a55a9b105154813ae53bd02614e9c414d0da81",
+      "matched": 363,
+      "missing": 0,
+      "extra": 0,
+      "duplicates": 0,
+      "max_error": {
+        "position_cm": 0.0,
+        "rotation_deg": 0.0,
+        "scale": 0.0
+      }
+    },
+    {
+      "directory": "seed789-20261229-142305-eCtQ15",
+      "seed": 789,
+      "sha256": "3db0ba14d6e7595cdc45896366f61aa3e093c72a4b76f82bc66c0a315e4260d6",
+      "matched": 363,
+      "missing": 0,
+      "extra": 0,
+      "duplicates": 0,
+      "max_error": {
+        "position_cm": 0.0,
+        "rotation_deg": 0.0,
+        "scale": 0.0
+      }
+    },
+    {
+      "directory": "seed42-20261229-142314-2dKGAu",
+      "seed": 42,
+      "sha256": "da511dc9453a5f5042b166a325efc09bb27beea1ed49ccea1041d06df48b7927",
+      "matched": 363,
+      "missing": 0,
+      "extra": 0,
+      "duplicates": 0,
+      "max_error": {
+        "position_cm": 0.0,
+        "rotation_deg": 0.0,
+        "scale": 0.0
+      }
+    },
+    {
+      "directory": "seed2026-20261229-142322-44UwXd",
+      "seed": 2026,
+      "sha256": "ed343a04a8705a0a50c16424a330dd5a17ee8d4342440cb3dae5c8472e56a781",
+      "matched": 363,
+      "missing": 0,
+      "extra": 0,
+      "duplicates": 0,
+      "max_error": {
+        "position_cm": 0.0,
+        "rotation_deg": 0.0,
+        "scale": 0.0
+      }
+    }
+  ],
+  "status": "offline candidate roots only; aperture and scoring unverified",
+  "count": 363,
+  "unique_positions": 363,
+  "routes": [
+    {
+      "route_index": 1,
+      "spline": "1_1",
+      "count": 33,
+      "pending_queue": [
+        32,
+        31,
+        30,
+        29,
+        28,
+        27,
+        26,
+        25,
+        24,
+        23,
+        22,
+        21,
+        20,
+        19,
+        18,
+        17,
+        16,
+        15,
+        14,
+        13,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "last_to_spline_start_cm": 0.00037179019539595597,
+      "min_gap_cm": 2079.2944671685177,
+      "max_gap_cm": 2146.5289967675644
+    },
+    {
+      "route_index": 2,
+      "spline": "2_1",
+      "count": 31,
+      "pending_queue": [],
+      "last_to_spline_start_cm": 0.0006696581381135662,
+      "min_gap_cm": 2132.5696278053256,
+      "max_gap_cm": 2175.404359298151
+    },
+    {
+      "route_index": 3,
+      "spline": "3_1",
+      "count": 30,
+      "pending_queue": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "last_to_spline_start_cm": 0.003089978835252294,
+      "min_gap_cm": 2127.753893000999,
+      "max_gap_cm": 2162.768076533512
+    },
+    {
+      "route_index": 4,
+      "spline": "4_1",
+      "count": 32,
+      "pending_queue": [],
+      "last_to_spline_start_cm": 0.007101230831113266,
+      "min_gap_cm": 2062.506963389346,
+      "max_gap_cm": 2143.5835667442598
+    },
+    {
+      "route_index": 5,
+      "spline": "5_1",
+      "count": 28,
+      "pending_queue": [],
+      "last_to_spline_start_cm": 0.0016431829091984624,
+      "min_gap_cm": 2082.1473054471458,
+      "max_gap_cm": 2107.521373397851
+    },
+    {
+      "route_index": 6,
+      "spline": "6_1",
+      "count": 29,
+      "pending_queue": [],
+      "last_to_spline_start_cm": 0.006449718001900164,
+      "min_gap_cm": 2073.127501155528,
+      "max_gap_cm": 2126.2643115264495
+    },
+    {
+      "route_index": 7,
+      "spline": "1_2",
+      "count": 33,
+      "pending_queue": [],
+      "last_to_spline_start_cm": 0.0005696918948998708,
+      "min_gap_cm": 2083.819307364949,
+      "max_gap_cm": 2115.0187286432074
+    },
+    {
+      "route_index": 8,
+      "spline": "6_2",
+      "count": 30,
+      "pending_queue": [],
+      "last_to_spline_start_cm": 0.0,
+      "min_gap_cm": 2084.399204319965,
+      "max_gap_cm": 2106.418323413823
+    },
+    {
+      "route_index": 9,
+      "spline": "5_2",
+      "count": 26,
+      "pending_queue": [],
+      "last_to_spline_start_cm": 0.0029187849963370023,
+      "min_gap_cm": 2071.994819046414,
+      "max_gap_cm": 2108.2265363484735
+    },
+    {
+      "route_index": 10,
+      "spline": "4_2",
+      "count": 31,
+      "pending_queue": [],
+      "last_to_spline_start_cm": 0.00021452111612563113,
+      "min_gap_cm": 2054.830294647845,
+      "max_gap_cm": 2135.2017182596223
+    },
+    {
+      "route_index": 11,
+      "spline": "3_2",
+      "count": 29,
+      "pending_queue": [],
+      "last_to_spline_start_cm": 0.006359206063449455,
+      "min_gap_cm": 2075.1724088772844,
+      "max_gap_cm": 2181.305009891306
+    },
+    {
+      "route_index": 12,
+      "spline": "2_2",
+      "count": 31,
+      "pending_queue": [],
+      "last_to_spline_start_cm": 0.0003210719699633104,
+      "min_gap_cm": 2128.719248875812,
+      "max_gap_cm": 2158.456068780385
+    }
+  ],
+  "splines_sha256": "15417ace06acfb4ee55ca3a3a101debd5cc4131e966aa687781256d15065dba9",
+  "historical": {
+    "source_sha256": {
+      "road1_components.json": "e01baafa12ae0d905878245a2d19b9f19bf1b65ee33d822e825b339a3327378e",
+      "road3_components.json": "68a8e9ee6360f1d34e61df641fb8acc7f8a8d225d724557aefdd4790d7ada8e8"
+    },
+    "matched": 63,
+    "missing": 0,
+    "extra": 0,
+    "duplicates": 0,
+    "max_error": {
+      "position_cm": 0.0,
+      "rotation_deg": 0.0,
+      "scale": 0.0
+    }
+  },
+  "roots_sha256": "2440fd4e2a0bc27953eb340d05d8e1cce7a1edcd786d0f85494b3b9d4c4ee8fd"
+}
