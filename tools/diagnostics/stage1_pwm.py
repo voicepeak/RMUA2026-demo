@@ -15,6 +15,7 @@ from control.trajectory_reference import SampledReference
 from planning.spacetime_local.preview_heading import PreviewHeading
 from estimation.geometry import rotation
 from interfaces.contracts import Health
+from evaluation.gate_survey.flight import flight_limit
 
 
 def route(short):
@@ -63,7 +64,6 @@ def takeoff(origin, target, elapsed):
 
 
 def supervise(state, p, v, short):
-    from evaluation.gate_survey.flight import flight_limit
     if state.health != Health.OK:
         raise RuntimeError('STATE_'+state.health.value)
     if flight_limit(state, high_speed=not short):
@@ -196,12 +196,13 @@ def fly(run, short):
         stack.callback(sensors.close)
         capture = StereoWatch()
         capture.subscribe(stack, rospy, run)
+        ready_after = time.monotonic()+3.
         deadline = time.monotonic()+10
         while time.monotonic() < deadline:
             time.sleep(.02)
             if capture.fault:
                 raise RuntimeError(capture.fault)
-            if capture.count < 20:
+            if capture.count < 20 or time.monotonic() < ready_after:
                 continue
             try:
                 state, raw = sensors.read()
