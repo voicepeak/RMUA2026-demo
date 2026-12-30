@@ -1,0 +1,31 @@
+{
+  "scene": "pwm-stage-123-20261230-202459-CQgi",
+  "states": [
+    "[2026.12.30-12.25.07:818][114]LogTemp: ChangeState:0",
+    "[2026.12.30-12.25.20:425][313]LogTemp: ChangeState:1",
+    "[2026.12.30-12.28.15:930][983]LogTemp: ChangeState:2"
+  ],
+  "transition_s": 175.505,
+  "commands": 8756,
+  "completed_reference": true,
+  "fault": null,
+  "max_estimated_error_m": 0.88029326903765,
+  "rms_estimated_error_m": 0.33345437770909536,
+  "peak_estimated_speed_m_s": 11.921371152462465,
+  "peak_estimated_vertical_m_s": 3.114829791165775,
+  "last_speed_m_s": 0.11781251065119355,
+  "last_error_m": 0.11229732403028256,
+  "peak_tilt_rad": 0.16292627338171542,
+  "peak_angular_velocity_rad_s": 0.4850609529484684,
+  "pwm_range": [
+    0.1442698020486915,
+    0.21420231970016054
+  ],
+  "min_publish_gap_ms": 11.099262999778148,
+  "max_publish_gap_ms": 49.643327001831494,
+  "callback_publish_p95_ms": 5.842401753398008,
+  "all_closest_ordered": true,
+  "within_half_m": 49,
+  "worst_m": 0.7075807015303529,
+  "points": 63
+}
