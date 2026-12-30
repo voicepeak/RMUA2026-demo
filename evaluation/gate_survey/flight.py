@@ -15,20 +15,65 @@ from interfaces.contracts import Health
 from rl_policy.runtime.vel_output import VelOutput
 
 ZERO = (0., 0., 0., 0.)
+HIGH_SPEED_HORIZONTAL = 20.
+HIGH_SPEED_OVERSPEED = 22.
+BASE_OVERSPEED = 4.
 
 
-def motion(keys):
+class HighSpeedVelocityCommand(VelocityCommand):
+    vertical_limit = 1.
+
+    def _translation_allowed(self):
+        x, y, z = self.values[:3]
+        return math.hypot(x, y) <= HIGH_SPEED_HORIZONTAL + 1e-9 and abs(z) <= self.vertical_limit
+
+
+class DirectVelocityCommand(HighSpeedVelocityCommand):
+    vertical_limit = HIGH_SPEED_HORIZONTAL
+
+
+def motion(keys, *, high_speed=False, vertical_speed=1.):
     def axis(positive, negative):
         return int(positive in keys) - int(negative in keys)
     xyz = axis('w', 's'), axis('d', 'a'), axis('space', 'c')
-    speed = .25 if keys.intersection(('shift_l', 'shift_r')) else 1.
+    fine = bool(keys.intersection(('shift_l', 'shift_r')))
+    yaw = 20.*axis('e', 'q')
+    if high_speed and not fine:
+        scale = HIGH_SPEED_HORIZONTAL / max(1., math.hypot(*xyz[:2]))
+        return xyz[0] * scale, xyz[1] * scale, xyz[2] * vertical_speed, yaw
+    speed = .25 if fine else 1.
     scale = speed / max(1., math.hypot(*xyz))
-    return tuple(v * scale for v in xyz) + (20.*axis('e', 'q'),)
+    return tuple(v * scale for v in xyz) + (yaw,)
 
 
-def send(out, sensors, guard, seq, state, raw, values):
+def overspeed(velocity, *, high_speed=False):
+    if high_speed:
+        return math.hypot(*velocity[:2]) > HIGH_SPEED_OVERSPEED or abs(velocity[2]) > BASE_OVERSPEED
+    return math.hypot(*velocity) > BASE_OVERSPEED
+
+
+def flight_limit(state, *, high_speed=False):
+    tilt_cosine = float(rotation(state.orientation_wxyz)[2, 2])
+    angular_speed = math.hypot(*state.angular_velocity_body)
+    exceeded = []
+    if tilt_cosine < math.cos(.35):
+        exceeded.append('tilt')
+    if overspeed(state.velocity_ned, high_speed=high_speed):
+        exceeded.append('speed')
+    if angular_speed > 1.:
+        exceeded.append('angular_speed')
+    if not exceeded:
+        return None
+    return dict(exceeded=exceeded, stamp=state.metadata.stamp,
+                tilt_degrees=math.degrees(math.acos(max(-1., min(1., tilt_cosine)))),
+                horizontal_speed_m_s=math.hypot(*state.velocity_ned[:2]),
+                vertical_speed_m_s=float(state.velocity_ned[2]),
+                angular_speed_rad_s=angular_speed)
+
+
+def send(out, sensors, guard, seq, state, raw, values, *, command_type=VelocityCommand, stop=False):
     meta = state.metadata
-    cmd = VelocityCommand(meta.stamp, meta.epoch, seq, values)
+    cmd = command_type(meta.stamp, meta.epoch, seq, values)
     arrival = raw['imu_callback_arrival_wall_monotonic']
     out.check()
     if out.publisher.get_num_connections() != 1:
@@ -39,7 +84,7 @@ def send(out, sensors, guard, seq, state, raw, values):
         if not guard.accept(cmd, sensors.clock, time.monotonic(), arrival):
             return False
         guard.before_publish(cmd, sensors.clock, time.monotonic(), arrival)
-    out.publish(meta, seq, values)
+    out.publish(meta, seq, values, stop=stop)
     guard.published(time.monotonic())
     return True
 

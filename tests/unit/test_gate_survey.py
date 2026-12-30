@@ -14,7 +14,9 @@ from PIL import Image
 
 from evaluation.gate_survey.analysis import analyze, crossings, ocr, position_at
 from evaluation.gate_survey.capture import Capture, Preview, camera_image, screenshot, window_id
-from evaluation.gate_survey.flight import motion, send, ZERO
+from evaluation.gate_survey.flight import (
+    HighSpeedVelocityCommand, motion, overspeed, send, ZERO,
+)
 from control.pwm_publisher.guard import CommandGuard
 from estimation.clock import SensorClock
 
@@ -69,6 +71,35 @@ class GateSurveyTests(unittest.TestCase):
             send(out, sensors, CommandGuard(0), 0, sample,
                  {'imu_callback_arrival_wall_monotonic': now}, ZERO)
         out.publish.assert_not_called()
+
+    def test_high_speed_input_and_overspeed_limits(self):
+        self.assertEqual(motion({'w', 'space'}, high_speed=True), (20., 0., 1., 0.))
+        self.assertAlmostEqual(math.hypot(*motion({'w', 'a'}, high_speed=True)[:2]), 20.)
+        self.assertEqual(motion({'shift_l', 'w'}, high_speed=True), (.25, 0., 0., 0.))
+        self.assertTrue(overspeed((5., 0., 0.)))
+        self.assertFalse(overspeed((20., 0., 1.), high_speed=True))
+        self.assertTrue(overspeed((22.1, 0., 0.), high_speed=True))
+        self.assertTrue(overspeed((0., 0., -4.1), high_speed=True))
+
+    def test_twenty_mps_requires_high_speed_at_publish(self):
+        now = time.monotonic()
+        clock = SensorClock()
+        clock.observe(1., now)
+        sensors = NS(clock=clock, lock=threading.Lock(), fault=None)
+        sample = NS(metadata=NS(stamp=1., epoch=0))
+        raw = {'imu_callback_arrival_wall_monotonic': now}
+        out = Mock()
+        out.publisher.get_num_connections.return_value = 1
+        values = motion({'w'}, high_speed=True)
+        with self.assertRaises(ValueError):
+            send(out, sensors, CommandGuard(0), 0, sample, raw, values)
+        with self.assertRaises(ValueError):
+            send(out, sensors, CommandGuard(0), 0, sample, raw, (20., 20., 0., 0.),
+                 command_type=HighSpeedVelocityCommand)
+        out.publish.assert_not_called()
+        self.assertTrue(send(out, sensors, CommandGuard(0), 0, sample, raw, values,
+                             command_type=HighSpeedVelocityCommand))
+        out.publish.assert_called_once_with(sample.metadata, 0, (20., 0., 0., 0.), stop=False)
 
     def test_crop_targets_only_unambiguous_simulator(self):
         with patch('evaluation.gate_survey.capture.subprocess.run') as run:
