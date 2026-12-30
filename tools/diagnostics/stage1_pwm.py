@@ -12,6 +12,7 @@ import time
 import numpy as np
 
 from control.trajectory_reference import SampledReference
+from planning.spacetime_local.preview_heading import PreviewHeading
 from estimation.geometry import rotation
 from interfaces.contracts import Health
 
@@ -22,8 +23,8 @@ def route(short):
     idx, points = waypoints(json.loads(SCENE.read_bytes()), stage=1)
     knots = points[:2] if short else plan_inputs(idx, points, True, GUIDES)[0]
     curve = CurveTiming(WaypointCurve(knots), 3. if short else 18.,
-                        accel=.8 if short else 1.34, vertical_limit=2.95,
-                        drag_per_m=0. if short else .009)
+                        accel=.8 if short else 1.445, vertical_limit=3.065,
+                        drag_per_m=0. if short else .0089)
     t = np.linspace(0., curve.duration, math.ceil(curve.duration/.01)+1)
     return np.column_stack((t, *curve.sample(t)))
 
@@ -47,6 +48,7 @@ def checked_plan(rows, short):
 
 def prepare(run, short):
     plan = checked_plan(route(short), short)
+    PreviewHeading(plan)
     with (run/'stage.npy').open('xb') as f:
         np.save(f, plan.rows)
     print('PWM reference seconds', plan.duration)
@@ -74,6 +76,14 @@ def supervise(state, p, v, short):
     return error
 
 
+def compensate_drag(a, v, body_to_ned):
+    # Directional quadratic resistance acts in body axes. Use reference
+    # velocity to avoid feeding back noisy speed measurements as thrust.
+    body = body_to_ned.T @ v
+    drag = np.array([.0085, .0085, .115])*body*abs(body)
+    return a + body_to_ned @ drag
+
+
 class StereoWatch:
     """Validate stereo pairs on arrival. Image encoding and HUD capture stay off the flight loop."""
 
@@ -83,12 +93,34 @@ class StereoWatch:
         self.fault = None
         self.latest = None
         self.count = 0
+        self.pending = deque(maxlen=1)
+        self.last_saved = -math.inf
+        self.stop = threading.Event()
 
-    def subscribe(self, stack, rospy):
+    def save_samples(self, run):
+        from evaluation.gate_survey.capture import camera_image
+        try:
+            with (run/'pairs.jsonl').open('x', buffering=1) as out:
+                while not self.stop.wait(.02):
+                    if not self.pending:
+                        continue
+                    pair, left, right, arrival = self.pending.pop()
+                    for side, msg in [('left', left), ('right', right)]:
+                        camera_image(msg, side).save(run/('front_%05d_%s.jpg' % (pair, side)), quality=94)
+                    print(json.dumps(dict(pair=pair, left=left.header.stamp.to_sec(),
+                                          right=right.header.stamp.to_sec(), arrival=arrival)), file=out)
+        except Exception as exc:
+            self.fault = 'STEREO_SAVE: '+str(exc)
+
+    def subscribe(self, stack, rospy, run):
         from sensor_msgs.msg import Image
+        writer = threading.Thread(target=self.save_samples, args=(run,), daemon=True)
+        writer.start()
+        stack.callback(writer.join, 2)
+        stack.callback(self.stop.set)
         for side in self.frames:
             sub = rospy.Subscriber('/airsim_node/drone_1/front_'+side+'/Scene', Image, self.receive,
-                                   callback_args=side, queue_size=1, buff_size=2**24)
+                                   callback_args=side, queue_size=1, buff_size=2**22, tcp_nodelay=True)
             stack.callback(sub.unregister)
 
     def receive(self, msg, side):
@@ -102,11 +134,15 @@ class StereoWatch:
             return
         other = 'right' if side == 'left' else 'left'
         with self.lock:
-            self.frames[side].append((stamp, arrival))
-            for t, a in reversed(self.frames[other]):
+            self.frames[side].append((stamp, arrival, msg))
+            for t, a, other_msg in reversed(self.frames[other]):
                 if abs(t-stamp) <= .005:
                     self.latest = (min(a, arrival), min(t, stamp), max(t, stamp))
                     self.count += 1
+                    if stamp-self.last_saved >= .95:
+                        left, right = (msg, other_msg) if side == 'left' else (other_msg, msg)
+                        self.pending.append((self.count, left, right, min(a, arrival)))
+                        self.last_saved = stamp
                     for q in self.frames.values():
                         q.clear()
                     break
@@ -132,6 +168,7 @@ def fly(run, short):
     from control.se3_controller.controller import Se3Controller
 
     plan = checked_plan(np.load(run/'stage.npy', allow_pickle=False), short)
+    heading = PreviewHeading(plan)
     cfg = json.loads(Path('configs/vehicle_identification.json').read_text())
     allocator, controller = MotorAllocator(cfg), Se3Controller(cfg)
     rospy.init_node('local_ol1_pwm', anonymous=True, disable_signals=True)
@@ -158,7 +195,7 @@ def fly(run, short):
         sensors = FlightSensors(track_startup_velocity=True, allow_stationary_bootstrap=True)
         stack.callback(sensors.close)
         capture = StereoWatch()
-        capture.subscribe(stack, rospy)
+        capture.subscribe(stack, rospy, run)
         deadline = time.monotonic()+10
         while time.monotonic() < deadline:
             time.sleep(.02)
@@ -239,10 +276,9 @@ def fly(run, short):
                 if route_start is not None:
                     p, v, a = plan.sample(t)
                 error = supervise(state, p, v, short or route_start is None)
-                feedforward = a.copy()
-                if not short:
-                    feedforward[:2] += .0085*v[:2]*abs(v[:2])
-                wrench = controller.step(state, p, v, feedforward, dt=dt)
+                yaw, yaw_rate = heading.sample(t)
+                feedforward = a if short else compensate_drag(a, v, rotation(state.orientation_wxyz))
+                wrench = controller.step(state, p, v, feedforward, dt=dt, yaw=yaw, yaw_rate=yaw_rate)
                 allocation = allocator.allocate(wrench.thrust, wrench.moment)
                 if allocation.saturated:
                     raise RuntimeError('PWM_SATURATION')
@@ -266,6 +302,7 @@ def fly(run, short):
                                           ned=state.position_ned, velocity=state.velocity_ned,
                                           wxyz=state.orientation_wxyz, omega=state.angular_velocity_body,
                                           reference=p.tolist(), v=v.tolist(), a=a.tolist(), error_m=error,
+                                          yaw=yaw, yaw_rate=yaw_rate, stereo=capture.latest,
                                           pwm=cmd.values, accel=wrench.acceleration_reference)), file=log)
                     if t >= plan.duration+2. and error < .35 and np.linalg.norm(state.velocity_ned) < .4:
                         info['reached_reference_end'] = True

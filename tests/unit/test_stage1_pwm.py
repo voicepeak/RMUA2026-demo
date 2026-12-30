@@ -15,7 +15,7 @@ class StagePwmTests(unittest.TestCase):
             start = np.array([0., 0., .32])
             np.testing.assert_allclose(takeoff(start, rows[0, 1:4], 0.)[0], start)
             np.testing.assert_allclose(takeoff(start, rows[0, 1:4], 6.), plan.sample(0.), atol=1e-8)
-            self.assertLess(np.max(abs(rows[:, 6])), 3.)
+            self.assertLess(np.max(abs(rows[:, 6])), 3.1)
             self.assertLess(np.linalg.norm(plan.sample(plan.duration+1)[1]), 1e-8)
             with self.assertRaises(ValueError):
                 checked_plan(rows, not short)
@@ -66,3 +66,37 @@ class StagePwmTests(unittest.TestCase):
                 CurveTiming(curve, 20., drag_per_m=bad)
             with self.assertRaises(ValueError):
                 CurveTiming(curve, 20., vertical_limit=bad)
+
+
+class CameraPreviewTests(unittest.TestCase):
+    def test_preview_points_into_turn_and_holds_after_braking(self):
+        from planning.spacetime_local.preview_heading import PreviewHeading
+        from tools.diagnostics.stage1_pwm import compensate_drag
+        plan = checked_plan(route(False), False)
+        preview = PreviewHeading(plan)
+        t = np.arange(0., plan.duration, .1)
+        pos = np.array([plan.sample(a)[0] for a in t])
+        s = np.r_[0., np.cumsum(np.linalg.norm(np.diff(pos, axis=0), axis=1))]
+        ahead = np.column_stack([np.interp(s+14., s, x) for x in pos[:, :2].T])-pos[:, :2]
+        yaw = np.array([preview.sample(a)[0] for a in t])
+        error = np.angle(np.exp(1j*(yaw-np.arctan2(ahead[:, 1], ahead[:, 0]))))
+        self.assertLess(max(abs(error[s < s[-1]-14.])), .015)
+        self.assertLess(max(abs(np.diff(yaw))), .045)
+        self.assertGreater(yaw[-1], 2.5)
+        self.assertEqual(preview.sample(plan.duration+1)[1], 0.)
+        with self.assertRaises(ValueError):
+            preview.sample(float('nan'))
+        with self.assertRaises(ValueError):
+            PreviewHeading(plan, 0.)
+        R = np.array([[0.,-1.,0.],[1.,0.,0.],[0.,0.,1.]])
+        v = np.array([2.,3.,-1.])
+        np.testing.assert_allclose(compensate_drag(np.zeros(3), R@v, R),
+                                   R@compensate_drag(np.zeros(3), v, np.eye(3)))
+
+    def test_only_capture_identified_simulator_window(self):
+        from evaluation.metrics.stage_hud import simulator_window
+        line = ' 0xA2 "RMUA  ": ("RMUA-Linux-Shipping" "RMUA-Linux-Shipping")  1280x720+0+0'
+        self.assertEqual(simulator_window(line), 162)
+        for bad in [line.replace('Shipping', 'Other'), line.replace('1280', '800'), line+'\n'+line]:
+            with self.assertRaises(RuntimeError):
+                simulator_window(bad)

@@ -28,7 +28,7 @@ if [[ $mode == pwm-track ]]; then
         control/se3_controller/controller.py control/motor_allocator/allocator.py "$run/probe.npy" >>"$run/inputs.sha256"
 elif [[ $mode == pwm-gate || $mode == pwm-stage ]]; then
     OPENBLAS_NUM_THREADS=1 /usr/bin/python3 -m tools.diagnostics.stage1_pwm prepare "$run" "$mode"
-    sha256sum tools/diagnostics/stage1_pwm.py evaluation/metrics/stage_hud.py planning/spacetime_local/curve_timing.py control/trajectory_reference.py \
+    sha256sum tools/diagnostics/stage1_pwm.py evaluation/metrics/stage_hud.py planning/spacetime_local/preview_heading.py planning/spacetime_local/curve_timing.py control/trajectory_reference.py \
         adapters/ros_noetic/flight_sensors.py evaluation/gate_survey/flight.py configs/vehicle_identification.json \
         control/se3_controller/controller.py control/motor_allocator/allocator.py "$run/stage.npy" >>"$run/inputs.sha256"
     cp tools/diagnostics/stage1_pwm.py "$run/"
