@@ -2,7 +2,13 @@
 
 **开发入口** · [Demo main](../README.md) 已包含 `8938bae` 的 model_3300 运行代码和权重。PWM 是长期主线，3300 的 VEL 诊断独立进行。
 
-## 当前实验 · OL1 全路线离线采集（2026-12-29）
+## 当前实验 · OL1 六赛段离线重建（2026-12-30）
+
+[交互三维图](evidence/ol1_reconstruction_20261230/index.html) · [场景 JSON](evidence/ol1_reconstruction_20261230/scene.json) · [复现、证据和限制](ol1_reconstruction.md)
+
+两次起飞前采集 seed 123，新增 24 条工厂支路的 108 个组件。12 条主路与 363 个根节点的最大曲线偏差为 6.29 cm。471 项按局部 +X 偏移 10 m 后与静态 TriggerEnter 中心一一对应。未验证实际门心、后续队列、枢纽和工厂内部通路，未接入飞控。下一步用已有双目和轨迹核对 road1 根节点与触发区中心的区别。
+
+## 前轮实验 · OL1 全路线离线采集（2026-12-29）
 
 [采集方法与限制](ol1_routes.md) · [俯视图](evidence/ol1_routes_20261229/overview.png) · [坐标 CSV](evidence/ol1_routes_20261229/roots.csv) · [核对报告](evidence/ol1_routes_20261229/verification.json)
 
