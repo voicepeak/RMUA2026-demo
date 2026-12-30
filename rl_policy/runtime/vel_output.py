@@ -8,24 +8,25 @@ from interfaces.contracts import Metadata
 VEL_ACCELERATION = 4
 
 
-def velocity_message(rospy, msg_class, stamp, sequence, values):
+def velocity_message(rospy, msg_class, stamp, sequence, values, *, acceleration=VEL_ACCELERATION, stop=False):
     msg = msg_class()
     msg.header.stamp = rospy.Time.from_sec(stamp)
     msg.header.seq = sequence
     msg.vx, msg.vy, msg.vz, msg.yawRate = values
-    msg.va, msg.stop = VEL_ACCELERATION, 0
+    msg.va, msg.stop = acceleration, int(stop)
     return msg
 
 
 class VelOutput:
-    def __init__(self, rospy, msg_class, publisher, monitor):
+    def __init__(self, rospy, msg_class, publisher, monitor, *, acceleration=VEL_ACCELERATION):
         self.rospy = rospy
         self.msg_class = msg_class
         self.publisher = publisher
         self.monitor = monitor
+        self.acceleration = acceleration
 
     @classmethod
-    def open(cls, stack, rospy, audit_graph):
+    def open(cls, stack, rospy, audit_graph, *, acceleration=VEL_ACCELERATION):
         from airsim_ros.msg import VelCmd
         from control.control_authority.lease import ControlLease
 
@@ -40,12 +41,13 @@ class VelOutput:
         monitor = GraphMonitor(lambda: audit_graph(True))
         stack.callback(monitor.close)
         monitor.start()
-        return cls(rospy, VelCmd, publisher, monitor)
+        return cls(rospy, VelCmd, publisher, monitor, acceleration=acceleration)
 
     def check(self):
         self.monitor.check()
 
-    def publish(self, source: Metadata, sequence, values):
-        message = velocity_message(self.rospy, self.msg_class, source.stamp, sequence, values)
+    def publish(self, source: Metadata, sequence, values, *, stop=False):
+        message = velocity_message(self.rospy, self.msg_class, source.stamp, sequence, values,
+                                   acceleration=self.acceleration, stop=stop)
         self.check()
         self.publisher.publish(message)

@@ -16,9 +16,12 @@ class VelocityCommand:
         if (not math.isfinite(self.stamp) or self.stamp <= 0 or self.epoch < 0
                 or self.sequence < 0 or not isinstance(self.values, tuple) or len(self.values) != 4
                 or not all(math.isfinite(v) for v in self.values)
-                or max(abs(v) for v in self.values[:3]) > 1.
+                or not self._translation_allowed()
                 or abs(self.values[3]) > 30.):
             raise ValueError('invalid bounded VEL command')
+
+    def _translation_allowed(self):
+        return max(abs(v) for v in self.values[:3]) <= 1.
 
 
 def body_velocity(state, position, velocity=(0., 0., 0.), yaw_reference=0., yaw_rate=0.):
