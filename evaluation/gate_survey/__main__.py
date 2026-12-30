@@ -70,14 +70,14 @@ def dashboard(root, flight):
         now = time.monotonic()
         focused = root.focus_displayof() is not None
         pair = flight.capture.preview
-        fresh = pair and now-pair[0] < .4
+        fresh = flight.capture.fresh(now)
         if not focused or not fresh or now-last_tick > .15:
             clear()
         last_tick = now
         flight.intent = now, ZERO if 'x' in keys else motion(keys)
-        if pair and pair[0] != last_preview:
-            last_preview, im = pair
-            ppm = b'P6\n480 360\n255\n' + im.tobytes()
+        if pair and pair.arrival != last_preview:
+            last_preview = pair.arrival
+            ppm = b'P6\n480 360\n255\n' + pair.image.tobytes()
             image.photo = tk.PhotoImage(data=ppm, format='PPM')
             image.configure(image=image.photo)
         if not flight.ready:

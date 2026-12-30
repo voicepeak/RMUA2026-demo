@@ -132,13 +132,11 @@ class Flight:
                     or math.hypot(*state.angular_velocity_body) > 1.):
                 raise RuntimeError('FLIGHT_LIMIT')
             heartbeat, values = self.intent
-            preview = self.capture.preview
             if self.capture.fault:
                 self.error = self.capture.fault
                 self.stop.set()
             if (self.stop.is_set() or tick-heartbeat > .15 or
-                    not preview or tick-preview[0] > .40
-                    or not -.05 <= state.metadata.stamp-self.capture.image_stamp <= .40):
+                    not self.capture.fresh(tick, state.metadata.stamp)):
                 values = ZERO
             if send(out, sensors, guard, self.sent, state, raw, values):
                 self.sent += 1

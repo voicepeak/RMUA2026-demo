@@ -13,7 +13,7 @@ from unittest.mock import Mock, patch
 from PIL import Image
 
 from evaluation.gate_survey.analysis import analyze, crossings, ocr, position_at
-from evaluation.gate_survey.capture import Capture, camera_image, window_id
+from evaluation.gate_survey.capture import Capture, Preview, camera_image, screenshot, window_id
 from evaluation.gate_survey.flight import motion, send, ZERO
 from control.pwm_publisher.guard import CommandGuard
 from estimation.clock import SensorClock
@@ -78,16 +78,70 @@ class GateSurveyTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'one visible'):
                 window_id()
 
+    def test_screenshot_retries_invalid_frame_and_keeps_crop_geometry(self):
+        with patch('evaluation.gate_survey.capture.subprocess.run') as run, \
+                patch('evaluation.gate_survey.capture.decode_xwd') as decode:
+            run.return_value = NS(returncode=0, stdout=b'xwd')
+            valid = Image.new('RGB', (1280, 720))
+            valid.putpixel((1025, 0), (1, 2, 3))
+            decode.side_effect = [ValueError('unsupported XWD format'), valid]
+            crop, _, _, retries = screenshot('0xab')
+        self.assertEqual((crop.size, crop.getpixel((0, 0)), retries), ((255, 320), (1, 2, 3), 1))
+        self.assertEqual(run.call_count, 2)
+
     def test_stereo_pairing_and_colour(self):
         capture = Capture(None, None)
         capture.receive(image(1.), 'left')
         capture.receive(image(1.012), 'right')
         self.assertIsNone(capture.pair())
         capture.receive(image(1.013), 'left')
-        t, u, left, _ = capture.pair()
+        t, u, left, _, _ = capture.pair()
         self.assertAlmostEqual(t-u, .001)
         self.assertIsNone(capture.pair())
         self.assertEqual(camera_image(left, 'left').getpixel((0, 0)), (1, 2, 3))
+
+    def test_camera_unpack_skips_alpha_and_row_padding(self):
+        for encoding, expected in [('bgr8', (3, 2, 1)), ('bgra8', (3, 2, 1)),
+                                   ('rgb8', (1, 2, 3)), ('rgba8', (1, 2, 3)),
+                                   ('mono8', (1, 1, 1))]:
+            with self.subTest(encoding=encoding):
+                msg = image(1.)
+                msg.encoding, msg.step, msg.height = encoding, 5, 2
+                msg.data = bytes([0]*5 + [1, 2, 3, 4, 5])
+                self.assertEqual(camera_image(msg, 'left').getpixel((0, 1)), expected)
+
+    def test_preview_updates_without_writer_and_keeps_only_latest_pair(self):
+        capture = Capture(None, None)
+        worker = threading.Thread(target=capture._preview, daemon=True)
+        worker.start()
+        try:
+            for stamp in (1., 1.06, 1.12):
+                capture.receive(image(stamp), 'left')
+                capture.receive(image(stamp), 'right')
+                deadline = time.monotonic() + 2.
+                while not capture.pending or capture.pending[-1][0] != stamp:
+                    self.assertIsNone(capture.fault)
+                    self.assertLess(time.monotonic(), deadline)
+                    time.sleep(.005)
+                self.assertEqual(capture.preview.stamp, stamp)
+                self.assertEqual(capture.preview.image.size, (480, 360))
+                self.assertEqual(len(capture.pending), 1)
+                self.assertFalse(capture.fresh(time.monotonic(), stamp))
+        finally:
+            capture.stop.set()
+            worker.join(1)
+        self.assertFalse(worker.is_alive())
+
+    def test_preview_cannot_mask_stalled_writer_or_stale_camera(self):
+        capture = Capture(None, None)
+        capture.preview = Preview(10., None, 5.)
+        capture.saved = (9.9, 4.9)
+        self.assertTrue(capture.fresh(10.1, 5.1))
+        self.assertFalse(capture.fresh(10.31, 5.1))
+        self.assertFalse(capture.fresh(10.1, 5.31))
+        self.assertFalse(capture.fresh(10.1, 4.94))
+        capture.preview = Preview(9.6, None, 5.)
+        self.assertFalse(capture.fresh(10.1))
 
     def test_no_auto_acceptance_for_uncertain_changes(self):
         for scores, expected in [([0, 0, 1, 1], 'candidate'), ([1, 1, None, 2, 2], 'hud_gap'),

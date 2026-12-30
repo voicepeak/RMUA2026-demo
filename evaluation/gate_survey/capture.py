@@ -5,6 +5,7 @@ import re
 import subprocess
 import threading
 import time
+from typing import NamedTuple
 
 from PIL import Image
 
@@ -22,20 +23,22 @@ def window_id():
 
 
 def screenshot(window):
-    # Mapping or moving the controller window can transiently invalidate X_GetImage.
+    # During a window transition X_GetImage can fail or return an unusable frame.
     for retries in range(4):
         start = time.monotonic()
-        result = subprocess.run(['xwd', '-silent', '-id', window], capture_output=True, timeout=2)
-        end = time.monotonic()
-        if not result.returncode:
-            break
-        time.sleep(.06)
-    else:
-        raise RuntimeError('xwd: '+result.stderr.decode(errors='replace').strip())
-    img = decode_xwd(result.stdout)
-    if img.size != (1280, 720):
-        raise RuntimeError('RMUA window must be 1280x720, got %s' % (img.size,))
-    return img.crop((1025, 0, 1280, 320)), start, end, retries
+        try:
+            result = subprocess.run(['xwd', '-silent', '-id', window], capture_output=True, timeout=2)
+            end = time.monotonic()
+            if result.returncode:
+                raise RuntimeError('xwd: '+result.stderr.decode(errors='replace').strip())
+            img = decode_xwd(result.stdout)
+            if img.size != (1280, 720):
+                raise RuntimeError('RMUA window must be 1280x720, got %s' % (img.size,))
+            return img.crop((1025, 0, 1280, 320)), start, end, retries
+        except (RuntimeError, ValueError):
+            if retries == 3:
+                raise
+            time.sleep(.06)
 
 
 def camera_image(msg, side):
@@ -43,10 +46,16 @@ def camera_image(msg, side):
     pixels = frame.pixels
     if frame.encoding == 'mono8':
         return Image.fromarray(pixels[:, :, 0]).convert('RGB')
-    rgb = pixels[:, :, :3]
-    if frame.encoding.startswith('bgr'):
-        rgb = rgb[:, :, ::-1]
-    return Image.fromarray(rgb)
+    # Pillow can unpack the validated ROS rows directly, including row padding.
+    raw = {'bgr8': 'BGR', 'rgb8': 'RGB', 'bgra8': 'BGRX', 'rgba8': 'RGBX'}
+    return Image.frombytes('RGB', (msg.width, msg.height), bytes(msg.data),
+                           'raw', raw[frame.encoding], msg.step, 1)
+
+
+class Preview(NamedTuple):
+    arrival: float
+    image: Image.Image
+    stamp: float
 
 
 class Capture:
@@ -55,8 +64,10 @@ class Capture:
         self.frames = {'left': deque(maxlen=5), 'right': deque(maxlen=5)}
         self.lock = threading.Lock()
         self.stop = threading.Event()
+        self.received = threading.Event()
+        self.pending = deque(maxlen=1)
         self.preview = None
-        self.image_stamp = 0.
+        self.saved = None
         self.fault = None
         self.count = {'hud': 0, 'stereo': 0}
 
@@ -69,24 +80,53 @@ class Capture:
             stack.callback(sub.unregister)
         for kind in self.count:
             (self.run/kind).mkdir()
-            worker = threading.Thread(target=self._record, args=(kind,), daemon=True)
-            worker.start()
-            stack.callback(worker.join, 3)
-        stack.callback(self.stop.set)
+        workers = [threading.Thread(target=self._preview, daemon=True)]
+        workers.extend(threading.Thread(target=self._record, args=(kind,), daemon=True)
+                       for kind in self.count)
+        try:
+            for worker in workers:
+                worker.start()
+                stack.callback(worker.join, 3)
+        finally:
+            stack.callback(self.stop.set)
 
     def receive(self, msg, side):
+        arrival = time.monotonic()
         with self.lock:
-            self.frames[side].append((msg.header.stamp.to_sec(), msg))
+            self.frames[side].append((msg.header.stamp.to_sec(), msg, arrival))
+        self.received.set()
 
     def pair(self):
         with self.lock:
-            for t, left in reversed(self.frames['left']):
-                for u, right in reversed(self.frames['right']):
+            for t, left, a in reversed(self.frames['left']):
+                for u, right, b in reversed(self.frames['right']):
                     if abs(t-u) <= .005:
                         for q in self.frames.values():
                             q.clear()
-                        return t, u, left, right
+                        return t, u, left, right, min(a, b)
         return None
+
+    def _preview(self):
+        try:
+            while not self.stop.is_set():
+                if not self.received.wait(.1):
+                    continue
+                self.received.clear()
+                pair = self.pair()
+                if pair:
+                    t, u, left, right, arrival = pair
+                    img = camera_image(left, 'left')
+                    self.preview = Preview(arrival, img.resize((480, 360)), (t+u)/2)
+                    # A slow JPEG write must not queue old frames ahead of the next save.
+                    self.pending.append((t, u, img, right, arrival))
+        except Exception as exc:
+            self.fault = 'preview: %s' % exc
+
+    def fresh(self, now, stamp=None):
+        preview, saved = self.preview, self.saved
+        if not preview or not saved or now - min(preview.arrival, saved[0]) >= .40:
+            return False
+        return stamp is None or all(-.05 <= stamp-t <= .40 for t in (preview.stamp, saved[1]))
 
     def _record(self, kind):
         try:
@@ -99,19 +139,17 @@ class Capture:
                         row = dict(start=start, end=end, file=name+'.png', retries=retries)
                         img.save(self.run/row['file'])
                     else:
-                        pair = self.pair()
-                        if not pair:
+                        if not self.pending:
                             self.stop.wait(.01)
                             continue
-                        t, u, left, right = pair
+                        t, u, img, right, arrival = self.pending.pop()
                         row = dict(stamp=(t+u)/2, left_stamp=t, right_stamp=u,
                                    left=name+'_l.jpg', right=name+'_r.jpg')
-                        img = camera_image(left, 'left')
                         img.save(self.run/row['left'], quality=92)
                         camera_image(right, 'right').save(self.run/row['right'], quality=92)
-                        self.image_stamp = row['stamp']
-                        self.preview = tick, img.resize((480, 360))
                     print(json.dumps(row), file=out)
+                    if kind == 'stereo':
+                        self.saved = arrival, row['stamp']
                     self.count[kind] += 1
                     self.stop.wait(max(0., .10 - (time.monotonic() - tick)))
         except Exception as exc:
