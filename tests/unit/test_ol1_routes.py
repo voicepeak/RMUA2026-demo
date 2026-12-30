@@ -36,7 +36,16 @@ class RouteSurveyTests(unittest.TestCase):
             put(spline + 0x400, 'Q', actor)
             put(actor + 0x130, 'Q', root)
             put(root + 0x1C0, '4f3f4x3f', 0, 0, 0, 1, road, 2, 3, 1, 1, 1)
-        sample = snapshot(read, 123)
+        put(0x10290, 'Qii', 0x14000, 24, 24)
+        for side in range(1, 25):
+            spline = 0x30000 + side * 0x1000
+            put(0x14000 + 16*(side-1), 'i4xQ', side, spline)
+            put(spline + 0x240, 'Qii', spline + 0x400, 1, 1)
+            put(spline + 0x400, 'Q', spline + 0x500)
+            put(spline + 0x630, 'Q', spline + 0x800)
+            put(spline + 0x9C0, '4f3f4x3f', 0, 0, 0, 1, side, 5, 6, 1, 1, 1)
+        sample, sides = snapshot(read, 123)
+        self.assertEqual(sides[-1]['gates'][0]['position_cm'], (24., 5., 6.))
         self.assertEqual(sample[-1]['gates'][0]['position_cm'], (12., 2., 3.))
         with self.assertRaisesRegex(ValueError, 'seed'):
             snapshot(read, 42)

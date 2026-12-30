@@ -53,17 +53,13 @@ def snapshot(read, seed):
         raise ValueError(f'incomplete route table ({size})')
     groups = {}
     roots = set()
-    for row in range(size):
-        route, spline, interval = read(table + 24 * row, 'i4xQi')
-        if route not in range(1, 13) or route in groups or interval != 2100:
-            raise ValueError('unexpected route table')
-        if not spline or read(spline + 0x230, 'i') != (route,):
-            raise ValueError('spline index mismatch')
+
+    def components(spline, label):
         items, count = array(spline + 0x240, 256)
         queue, n = array(spline + 0x2D0, 256)
         order = list(read(queue, f'{n}i')) if n else []
         if not count or (order and sorted(order) != list(range(count))):
-            raise ValueError(f'road{route} incomplete')
+            raise ValueError(f'{label} incomplete')
         gates = []
         for index in range(count):
             actor = pointer(items + 8 * index)
@@ -75,13 +71,34 @@ def snapshot(read, seed):
             quat, xyz, scale = values[:4], values[4:7], values[7:]
             if (not all(map(math.isfinite, values)) or abs(math.hypot(*quat)-1) > 1e-4
                     or min(scale) <= 0 or not any(xyz)):
-                raise ValueError(f'invalid transform road{route}[{index}]')
+                raise ValueError(f'invalid transform {label}[{index}]')
             gates.append(dict(index=index, position_cm=xyz, quaternion_xyzw=quat, scale=scale))
-        groups[route] = dict(route_index=route, segment_interval=interval, count=count,
+        return order, gates
+
+    for row in range(size):
+        route, spline, interval = read(table + 24 * row, 'i4xQi')
+        if route not in range(1, 13) or route in groups or interval != 2100:
+            raise ValueError('unexpected route table')
+        if not spline or read(spline + 0x230, 'i') != (route,):
+            raise ValueError('spline index mismatch')
+        order, gates = components(spline, f'road{route}')
+        groups[route] = dict(route_index=route, segment_interval=interval, count=len(gates),
                              pending_queue=order, gates=gates)
     if {i for i, g in groups.items() if g['pending_queue']} != {1, 3}:
         raise ValueError('unexpected initial queues')
-    return [groups[i] for i in sorted(groups)]
+
+    # SideTrackConfigs has its own 1-based IDs and no SegmentInterval field.
+    table, size = array(config + 0x290, 32)
+    if size != 24:
+        raise ValueError('incomplete side track table')
+    sides = {}
+    for row in range(size):
+        key, spline = read(table + 16 * row, 'i4xQ')
+        if key not in range(1, 25) or key in sides or not spline:
+            raise ValueError('unexpected side track table')
+        order, gates = components(spline, f'side{key}')
+        sides[key] = dict(side_index=key, count=len(gates), pending_queue=order, gates=gates)
+    return [groups[i] for i in sorted(groups)], [sides[i] for i in sorted(sides)]
 
 
 def collect(child, seed):
@@ -125,7 +142,7 @@ def main(seed):
     with log.open('xb') as stream:
         child = subprocess.Popen(command, stdout=stream, stderr=subprocess.STDOUT)
         try:
-            routes = collect(child, seed)
+            routes, sides = collect(child, seed)
         finally:
             # End only our own disposable child. UE teardown after TERM crashed
             # in this build, and INT left it running. Reject any earlier exit.
@@ -142,9 +159,10 @@ def main(seed):
                   status='offline candidate roots only; aperture and scoring unverified',
                   frame='UE world cm, quaternion xyzw', exe_sha256=EXE_HASH, pak_sha256=PAK_HASH,
                   settings_sha256=sha(Path('/settings.json')), rules_sha256=sha(rules),
-                  probe_sha256=sha(Path(__file__)), routes=routes)
+                  probe_sha256=sha(Path(__file__)), routes=routes, side_tracks=sides)
     with (OUT / 'routes.json').open('x') as target:
         json.dump(record, target, allow_nan=False)
+    print('side counts', [g['count'] for g in sides])
     print('seed', seed, 'root counts', [g['count'] for g in routes])
 
 
