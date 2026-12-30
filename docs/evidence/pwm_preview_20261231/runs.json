@@ -1,0 +1,1364 @@
+[
+  {
+    "mode": "PWM",
+    "prerecorded": true,
+    "short": false,
+    "official_result": "UNKNOWN",
+    "route_s": 160.57934862962975,
+    "fault": null,
+    "reached_reference_end": true,
+    "bootstrap": {
+      "position": [
+        -0.00564119986358664,
+        -0.012195309221766997,
+        0.3068018452791118
+      ],
+      "gyro_bias": [
+        4.1445617521399196e-05,
+        9.151610255037929e-05,
+        2.45129728215476e-05
+      ],
+      "imu_samples": 111,
+      "gps_samples": 11,
+      "span_s": 1.0800230503082275,
+      "imu_window_start_stamp": 1798634866.2517993,
+      "imu_window_end_stamp": 1798634867.3318224,
+      "gps_window_start_stamp": 1798634866.2908,
+      "gps_window_end_stamp": 1798634867.2598207,
+      "gps_position_std_m": [
+        0.028549401529622813,
+        0.03269239015818271,
+        0.05550478324138348
+      ],
+      "acceleration_std_m_s2": [
+        0.04297042945941345,
+        0.04233153869495739,
+        0.040991041792671386
+      ],
+      "assumption": "fresh ground-start scene, before any control publisher",
+      "imu_orientation_use": "resting alignment check only; initial_pose supplies attitude"
+    },
+    "topics": [
+      "/airsim_node/drone_1/front_left/Scene",
+      "/airsim_node/drone_1/front_right/Scene",
+      "/airsim_node/drone_1/gps",
+      "/airsim_node/drone_1/imu/imu",
+      "/airsim_node/initial_pose"
+    ],
+    "takeoff_s": 5.511117458343506,
+    "commands": 8438,
+    "wall_s": 177.92286653000338,
+    "last_ned": [
+      548.4470628824042,
+      518.1084847733051,
+      -32.79993556304096
+    ],
+    "last_velocity": [
+      -0.04744467124101673,
+      -0.16265793871252063,
+      0.019876831260623045
+    ],
+    "rate_event": null,
+    "graph": {
+      "successful_checks": 1742,
+      "fault": null,
+      "max_rpc_wall_s": 0.013532989003579132,
+      "stale_after_wall_s": 0.3
+    },
+    "frames": 2463,
+    "scene": "pwm-stage-123-20261230-204735-Y6pr",
+    "seed": 123,
+    "states": [
+      "[2026.12.30-12.47.43:787][110]LogTemp: ChangeState:0",
+      "[2026.12.30-12.47.56:663][310]LogTemp: ChangeState:1",
+      "[2026.12.30-12.50.41:610][553]LogTemp: ChangeState:2"
+    ],
+    "base": "fa00128b32a93ce756e811b28f109ce9380d4cda",
+    "image": "sha256:dd9f7fbf868b25f1249d1b44d8517151d1a1ade422ad9a648c628a519dab2192",
+    "inputs": {
+      "ol1_stage.sh": "33bfb57fbcc40761b3f5ed52aa2845ade32762db4cbbd2a78b0933bb4d87a107",
+      "simulator_settings.json": "0d72886f92b091cbc5ba2ae58d25b4b4bc589045d4e725f483603efdc26c6c17",
+      "pwm_experiment.py": "017204a3903457afd04d234138a15c76fc2139dcda9862b2dbf9120701bc4e94",
+      "stage1_pwm.py": "349db49ceda9b313a3c5f5665ce16ec41e8239d295cdacdade872b8d5a707ab3",
+      "preview_heading.py": "49fd4d1cea6829f6b58789cc52dbd5e66554e1f57686f6a7e27a61ff039bf374",
+      "curve_timing.py": "045226bf2257a7069b6ad5d3a82fc6b78c115b839b6ec4e3d4adeb58fc209226",
+      "trajectory_reference.py": "731d9eb9ea446f769013d10d2c05c4538f4ed191200c2855c0d30c933800e4c1",
+      "flight_sensors.py": "42bcf8d159f8984f18d2cf33a5f0ef1ff6ef7e0af3d469d96801c89459e33107",
+      "flight.py": "16bc79c3b985d348372e1cb53ad1cfa22ef1b6881ea0c25ce0cbe697e5b7e0f7",
+      "vehicle_identification.json": "abe24d08d1361ce8103f324c9832fe1387a37facc9e4144aecb702b3d9a1bdf0",
+      "controller.py": "e7af2be4058f4643bdcbe2af8059b0c3067e56bfcbc8f7b884bc629a11d928d3",
+      "allocator.py": "f4ccd6090c6042f559c590e8a2fa005802e276b47c1bf3dc83ed2bebf76a1e46",
+      "stage.npy": "e085816ccf403937edd0f6ac9d7f750ccdb07103d909d0cb144687e0ab1ebf8a"
+    },
+    "peak_speed": 12.414739746382127,
+    "max_error": 0.8356642624905947,
+    "last_error": 0.08635283069495772,
+    "last_t": 168.0965859889984,
+    "last_route_t": 162.5854685306549,
+    "peak_pwm": 0.2154869186138767,
+    "last_speed": 0.1705980371409283,
+    "trajectory_sha256": "c629b8b2814bf6f4c895431b72734cafb3b816d1acafed20d33013a7629c7f8e",
+    "sim_cpus": "default",
+    "last_hud": "hud_0172.png",
+    "transition_s": 164.947,
+    "stereo_age_ms_p50_p95_max": [
+      231.0049533843994,
+      315.0067329406738,
+      378.0081272125244
+    ],
+    "rms_m": 0.2527408622555927,
+    "peak_rate_rad_s": 0.4085982958427716,
+    "pair_age_at_callback_ms_p50_p95_max": [
+      173.50506782531738,
+      233.85186195373535,
+      284.53993797302246
+    ],
+    "observed_pair_spacing_ms_p50_p95_max": [
+      71.03096799983177,
+      101.9760385977861,
+      142.2068850006326
+    ]
+  },
+  {
+    "mode": "PWM",
+    "prerecorded": true,
+    "short": false,
+    "official_result": "UNKNOWN",
+    "route_s": 160.57934862962975,
+    "fault": "CONTROL_STATE_GAP",
+    "reached_reference_end": false,
+    "bootstrap": {
+      "position": [
+        -0.006085287067035337,
+        -0.001289390993900878,
+        0.3381289080915329
+      ],
+      "gyro_bias": [
+        0.00016584613122118158,
+        -1.3177046545526286e-05,
+        -3.1698457107644386e-05
+      ],
+      "imu_samples": 116,
+      "gps_samples": 12,
+      "span_s": 1.0950233936309814,
+      "imu_window_start_stamp": 1798648162.021833,
+      "imu_window_end_stamp": 1798648163.1168563,
+      "gps_window_start_stamp": 1798648162.078834,
+      "gps_window_end_stamp": 1798648163.107856,
+      "gps_position_std_m": [
+        0.02423004212727565,
+        0.034097173676974214,
+        0.03985324155790034
+      ],
+      "acceleration_std_m_s2": [
+        0.04403567881902971,
+        0.04411012315500317,
+        0.041195875969666944
+      ],
+      "assumption": "fresh ground-start scene, before any control publisher",
+      "imu_orientation_use": "resting alignment check only; initial_pose supplies attitude"
+    },
+    "topics": [
+      "/airsim_node/drone_1/front_left/Scene",
+      "/airsim_node/drone_1/front_right/Scene",
+      "/airsim_node/drone_1/gps",
+      "/airsim_node/drone_1/imu/imu",
+      "/airsim_node/initial_pose"
+    ],
+    "state_gap_s": 0.07500171661376953,
+    "commands": 7,
+    "wall_s": 0.2099475969953346,
+    "last_ned": [
+      0.024707108831312736,
+      0.011263392070064014,
+      0.3422994959596266
+    ],
+    "last_velocity": [
+      0.12730331863398003,
+      0.06575124909260671,
+      0.0029944958202528047
+    ],
+    "rate_event": null,
+    "graph": {
+      "successful_checks": 3,
+      "fault": null,
+      "max_rpc_wall_s": 0.001916551002068445,
+      "stale_after_wall_s": 0.3
+    },
+    "frames": 26,
+    "scene": "pwm-stage-2026-20261231-002910-mepV",
+    "seed": 2026,
+    "states": [
+      "[2026.12.30-16.29.19:441][974]LogTemp: ChangeState:0"
+    ],
+    "base": "fa00128b32a93ce756e811b28f109ce9380d4cda",
+    "image": "sha256:dd9f7fbf868b25f1249d1b44d8517151d1a1ade422ad9a648c628a519dab2192",
+    "inputs": {
+      "ol1_stage.sh": "bda08eefbd7228006c8429bbb35476b3bf7ed3dfac200fec0f875b6f00555e7f",
+      "simulator_settings.json": "0d72886f92b091cbc5ba2ae58d25b4b4bc589045d4e725f483603efdc26c6c17",
+      "pwm_experiment.py": "017204a3903457afd04d234138a15c76fc2139dcda9862b2dbf9120701bc4e94",
+      "stage1_pwm.py": "349db49ceda9b313a3c5f5665ce16ec41e8239d295cdacdade872b8d5a707ab3",
+      "stage_hud.py": "4e4f1a2ebb8a795331fc4b1b022a504d3bc168c5b0cd91de2fde2f28d771b8a1",
+      "preview_heading.py": "49fd4d1cea6829f6b58789cc52dbd5e66554e1f57686f6a7e27a61ff039bf374",
+      "curve_timing.py": "045226bf2257a7069b6ad5d3a82fc6b78c115b839b6ec4e3d4adeb58fc209226",
+      "trajectory_reference.py": "731d9eb9ea446f769013d10d2c05c4538f4ed191200c2855c0d30c933800e4c1",
+      "flight_sensors.py": "42bcf8d159f8984f18d2cf33a5f0ef1ff6ef7e0af3d469d96801c89459e33107",
+      "flight.py": "16bc79c3b985d348372e1cb53ad1cfa22ef1b6881ea0c25ce0cbe697e5b7e0f7",
+      "vehicle_identification.json": "abe24d08d1361ce8103f324c9832fe1387a37facc9e4144aecb702b3d9a1bdf0",
+      "controller.py": "e7af2be4058f4643bdcbe2af8059b0c3067e56bfcbc8f7b884bc629a11d928d3",
+      "allocator.py": "f4ccd6090c6042f559c590e8a2fa005802e276b47c1bf3dc83ed2bebf76a1e46",
+      "stage.npy": "e085816ccf403937edd0f6ac9d7f750ccdb07103d909d0cb144687e0ab1ebf8a"
+    },
+    "peak_speed": 0.05792835039236115,
+    "max_error": 0.008679573863402974,
+    "last_error": 0.008524720997649613,
+    "last_t": 0.12000250816345215,
+    "last_route_t": 0.0,
+    "peak_pwm": 0.18039230777700066,
+    "last_speed": 0.05792835039236115,
+    "trajectory_sha256": "1e5a6ab0afa4eae39af3d24e361820cd32a18bbb146b6d3cc77c1ec65e5f4946",
+    "sim_cpus": "default",
+    "last_hud": "hud_0002.png",
+    "stereo_age_ms_p50_p95_max": [
+      207.00454711914062,
+      233.40497016906738,
+      237.00499534606934
+    ],
+    "rms_m": 0.008049829881904563,
+    "peak_rate_rad_s": 0.0031145838455376796,
+    "pair_age_at_callback_ms_p50_p95_max": [
+      158.91611576080322,
+      160.33307313919067,
+      160.4905128479004
+    ],
+    "observed_pair_spacing_ms_p50_p95_max": [
+      66.78015199577203,
+      66.78015199577203,
+      66.78015199577203
+    ]
+  },
+  {
+    "mode": "PWM",
+    "prerecorded": true,
+    "short": false,
+    "official_result": "UNKNOWN",
+    "route_s": 160.57934862962975,
+    "fault": "CONTROL_STATE_GAP",
+    "reached_reference_end": false,
+    "bootstrap": {
+      "position": [
+        -0.009178824794264266,
+        0.00022697444775603682,
+        0.29485078432318
+      ],
+      "gyro_bias": [
+        -0.00012461736062050477,
+        0.0001590875386834038,
+        0.0002517507725466809
+      ],
+      "imu_samples": 120,
+      "gps_samples": 13,
+      "span_s": 1.0980234146118164,
+      "imu_window_start_stamp": 1798648200.942279,
+      "imu_window_end_stamp": 1798648202.0403025,
+      "gps_window_start_stamp": 1798648200.9632797,
+      "gps_window_end_stamp": 1798648202.0403025,
+      "gps_position_std_m": [
+        0.0362205125184515,
+        0.03784964415243254,
+        0.030649177166982854
+      ],
+      "acceleration_std_m_s2": [
+        0.04387172567707877,
+        0.040562973720545445,
+        0.0427968070570117
+      ],
+      "assumption": "fresh ground-start scene, before any control publisher",
+      "imu_orientation_use": "resting alignment check only; initial_pose supplies attitude"
+    },
+    "topics": [
+      "/airsim_node/drone_1/front_left/Scene",
+      "/airsim_node/drone_1/front_right/Scene",
+      "/airsim_node/drone_1/gps",
+      "/airsim_node/drone_1/imu/imu",
+      "/airsim_node/initial_pose"
+    ],
+    "state_gap_s": 0.07200169563293457,
+    "commands": 6,
+    "wall_s": 0.19946658000117168,
+    "last_ned": [
+      -0.030274448223113634,
+      0.021263225468274936,
+      0.2746901278467793
+    ],
+    "last_velocity": [
+      -0.10331425185408742,
+      -0.0316698882473392,
+      0.006711084629546787
+    ],
+    "rate_event": null,
+    "graph": {
+      "successful_checks": 2,
+      "fault": null,
+      "max_rpc_wall_s": 0.0015763199990033172,
+      "stale_after_wall_s": 0.3
+    },
+    "frames": 48,
+    "scene": "pwm-stage-2026-20261231-002948-heVk",
+    "seed": 2026,
+    "states": [
+      "[2026.12.30-16.29.56:886][987]LogTemp: ChangeState:0"
+    ],
+    "base": "fa00128b32a93ce756e811b28f109ce9380d4cda",
+    "image": "sha256:dd9f7fbf868b25f1249d1b44d8517151d1a1ade422ad9a648c628a519dab2192",
+    "inputs": {
+      "ol1_stage.sh": "bda08eefbd7228006c8429bbb35476b3bf7ed3dfac200fec0f875b6f00555e7f",
+      "simulator_settings.json": "0d72886f92b091cbc5ba2ae58d25b4b4bc589045d4e725f483603efdc26c6c17",
+      "pwm_experiment.py": "017204a3903457afd04d234138a15c76fc2139dcda9862b2dbf9120701bc4e94",
+      "stage1_pwm.py": "0ebc5a300384b94f0f4c2276a18e42ab79a42f83949bd288c79f77556310a43c",
+      "stage_hud.py": "4e4f1a2ebb8a795331fc4b1b022a504d3bc168c5b0cd91de2fde2f28d771b8a1",
+      "preview_heading.py": "49fd4d1cea6829f6b58789cc52dbd5e66554e1f57686f6a7e27a61ff039bf374",
+      "curve_timing.py": "045226bf2257a7069b6ad5d3a82fc6b78c115b839b6ec4e3d4adeb58fc209226",
+      "trajectory_reference.py": "731d9eb9ea446f769013d10d2c05c4538f4ed191200c2855c0d30c933800e4c1",
+      "flight_sensors.py": "42bcf8d159f8984f18d2cf33a5f0ef1ff6ef7e0af3d469d96801c89459e33107",
+      "flight.py": "16bc79c3b985d348372e1cb53ad1cfa22ef1b6881ea0c25ce0cbe697e5b7e0f7",
+      "vehicle_identification.json": "abe24d08d1361ce8103f324c9832fe1387a37facc9e4144aecb702b3d9a1bdf0",
+      "controller.py": "e7af2be4058f4643bdcbe2af8059b0c3067e56bfcbc8f7b884bc629a11d928d3",
+      "allocator.py": "f4ccd6090c6042f559c590e8a2fa005802e276b47c1bf3dc83ed2bebf76a1e46",
+      "stage.npy": "e085816ccf403937edd0f6ac9d7f750ccdb07103d909d0cb144687e0ab1ebf8a"
+    },
+    "peak_speed": 0.09388570807167329,
+    "max_error": 0.05262736717022221,
+    "last_error": 0.050166762804749424,
+    "last_t": 0.09900212287902832,
+    "last_route_t": 0.0,
+    "peak_pwm": 0.17935442045147218,
+    "last_speed": 0.09388570807167329,
+    "trajectory_sha256": "3597d3449218e0fb671fd37fc5344e4b86983310d9bebcdc87503d8f7f633376",
+    "sim_cpus": "default",
+    "last_hud": "hud_0003.png",
+    "stereo_age_ms_p50_p95_max": [
+      195.00422477722168,
+      218.25462579727173,
+      222.00465202331543
+    ],
+    "rms_m": 0.04991179730251262,
+    "peak_rate_rad_s": 0.004246424037396907,
+    "pair_age_at_callback_ms_p50_p95_max": [
+      160.91454029083252,
+      168.72137784957886,
+      169.58880424499512
+    ],
+    "observed_pair_spacing_ms_p50_p95_max": [
+      73.27590200293344,
+      73.27590200293344,
+      73.27590200293344
+    ]
+  },
+  {
+    "mode": "PWM",
+    "prerecorded": true,
+    "short": false,
+    "official_result": "UNKNOWN",
+    "route_s": 160.57934862962975,
+    "fault": "STALE_STEREO",
+    "reached_reference_end": false,
+    "bootstrap": {
+      "position": [
+        -0.0023805147949140415,
+        -0.010651162916500997,
+        0.30809362914343325
+      ],
+      "gyro_bias": [
+        0.00018130509446308686,
+        9.369358827855701e-05,
+        4.298839697237646e-05
+      ],
+      "imu_samples": 121,
+      "gps_samples": 12,
+      "span_s": 1.0980234146118164,
+      "imu_window_start_stamp": 1798648224.868893,
+      "imu_window_end_stamp": 1798648225.9669163,
+      "gps_window_start_stamp": 1798648224.8958936,
+      "gps_window_end_stamp": 1798648225.8799145,
+      "gps_position_std_m": [
+        0.0333538963725651,
+        0.0353455417026291,
+        0.03816246691433675
+      ],
+      "acceleration_std_m_s2": [
+        0.04211400077230434,
+        0.03810979065319035,
+        0.04490144231294262
+      ],
+      "assumption": "fresh ground-start scene, before any control publisher",
+      "imu_orientation_use": "resting alignment check only; initial_pose supplies attitude"
+    },
+    "topics": [
+      "/airsim_node/drone_1/front_left/Scene",
+      "/airsim_node/drone_1/front_right/Scene",
+      "/airsim_node/drone_1/gps",
+      "/airsim_node/drone_1/imu/imu",
+      "/airsim_node/initial_pose"
+    ],
+    "takeoff_s": 5.514117479324341,
+    "stereo_fault": {
+      "now": 64067.200684664,
+      "stamp": 1798648288.2302446,
+      "pair": [
+        64067.072686251,
+        1798648287.8222358,
+        1798648287.8222358
+      ]
+    },
+    "commands": 3149,
+    "wall_s": 65.17828591800208,
+    "last_ned": [
+      455.3464791122641,
+      -141.59887814274228,
+      -93.95090352911976
+    ],
+    "last_velocity": [
+      7.401042930136283,
+      1.0045872272170677,
+      -3.0652843939314387
+    ],
+    "rate_event": null,
+    "graph": {
+      "successful_checks": 638,
+      "fault": null,
+      "max_rpc_wall_s": 0.014019261005159933,
+      "stale_after_wall_s": 0.3
+    },
+    "frames": 920,
+    "scene": "pwm-stage-2026-20261231-003011-WuqD",
+    "seed": 2026,
+    "states": [
+      "[2026.12.30-16.30.20:874][989]LogTemp: ChangeState:0",
+      "[2026.12.30-16.30.34:853][191]LogTemp: ChangeState:1"
+    ],
+    "base": "fa00128b32a93ce756e811b28f109ce9380d4cda",
+    "image": "sha256:dd9f7fbf868b25f1249d1b44d8517151d1a1ade422ad9a648c628a519dab2192",
+    "inputs": {
+      "ol1_stage.sh": "bda08eefbd7228006c8429bbb35476b3bf7ed3dfac200fec0f875b6f00555e7f",
+      "simulator_settings.json": "0d72886f92b091cbc5ba2ae58d25b4b4bc589045d4e725f483603efdc26c6c17",
+      "pwm_experiment.py": "017204a3903457afd04d234138a15c76fc2139dcda9862b2dbf9120701bc4e94",
+      "stage1_pwm.py": "0ebc5a300384b94f0f4c2276a18e42ab79a42f83949bd288c79f77556310a43c",
+      "stage_hud.py": "4e4f1a2ebb8a795331fc4b1b022a504d3bc168c5b0cd91de2fde2f28d771b8a1",
+      "preview_heading.py": "49fd4d1cea6829f6b58789cc52dbd5e66554e1f57686f6a7e27a61ff039bf374",
+      "curve_timing.py": "045226bf2257a7069b6ad5d3a82fc6b78c115b839b6ec4e3d4adeb58fc209226",
+      "trajectory_reference.py": "731d9eb9ea446f769013d10d2c05c4538f4ed191200c2855c0d30c933800e4c1",
+      "flight_sensors.py": "42bcf8d159f8984f18d2cf33a5f0ef1ff6ef7e0af3d469d96801c89459e33107",
+      "flight.py": "16bc79c3b985d348372e1cb53ad1cfa22ef1b6881ea0c25ce0cbe697e5b7e0f7",
+      "vehicle_identification.json": "abe24d08d1361ce8103f324c9832fe1387a37facc9e4144aecb702b3d9a1bdf0",
+      "controller.py": "e7af2be4058f4643bdcbe2af8059b0c3067e56bfcbc8f7b884bc629a11d928d3",
+      "allocator.py": "f4ccd6090c6042f559c590e8a2fa005802e276b47c1bf3dc83ed2bebf76a1e46",
+      "stage.npy": "e085816ccf403937edd0f6ac9d7f750ccdb07103d909d0cb144687e0ab1ebf8a"
+    },
+    "peak_speed": 12.384280262320962,
+    "max_error": 1.4925955739410208,
+    "last_error": 0.20786602869093238,
+    "last_t": 61.9723219871521,
+    "last_route_t": 56.45820450782776,
+    "peak_pwm": 0.2147980450663643,
+    "last_speed": 8.076184388179378,
+    "trajectory_sha256": "2b29cc69910ec4b94529f3624efb4aa24aa24a4d838291892bc611c8508f2eb0",
+    "sim_cpus": "0-11",
+    "last_hud": "hud_0067.png",
+    "stereo_age_ms_p50_p95_max": [
+      240.0050163269043,
+      324.0070343017578,
+      399.00851249694824
+    ],
+    "rms_m": 0.6335869927776787,
+    "peak_rate_rad_s": 0.30655519386099706,
+    "pair_age_at_callback_ms_p50_p95_max": [
+      187.20650672912598,
+      247.44391441345215,
+      287.17899322509766
+    ],
+    "observed_pair_spacing_ms_p50_p95_max": [
+      71.63180150018889,
+      104.42360835113503,
+      136.5226870038896
+    ],
+    "fault_wait_ms": 127.99841300147818,
+    "fault_source_age_ms": 408.0088138580322
+  },
+  {
+    "mode": "PWM",
+    "prerecorded": true,
+    "short": false,
+    "official_result": "UNKNOWN",
+    "route_s": 160.57934862962975,
+    "fault": null,
+    "reached_reference_end": true,
+    "bootstrap": {
+      "position": [
+        -0.0018294085643369127,
+        -0.014470736046727444,
+        0.3205026265996183
+      ],
+      "gyro_bias": [
+        7.063703418046836e-05,
+        2.4268524904463057e-05,
+        -0.00011123010495290535
+      ],
+      "imu_samples": 112,
+      "gps_samples": 12,
+      "span_s": 1.017021656036377,
+      "imu_window_start_stamp": 1798635064.1890833,
+      "imu_window_end_stamp": 1798635065.206105,
+      "gps_window_start_stamp": 1798635064.1890833,
+      "gps_window_end_stamp": 1798635065.155104,
+      "gps_position_std_m": [
+        0.025139136576100243,
+        0.03448711917042196,
+        0.052715936351409386
+      ],
+      "acceleration_std_m_s2": [
+        0.04423897878363499,
+        0.04773942226953425,
+        0.044104201741601866
+      ],
+      "assumption": "fresh ground-start scene, before any control publisher",
+      "imu_orientation_use": "resting alignment check only; initial_pose supplies attitude"
+    },
+    "topics": [
+      "/airsim_node/drone_1/front_left/Scene",
+      "/airsim_node/drone_1/front_right/Scene",
+      "/airsim_node/drone_1/gps",
+      "/airsim_node/drone_1/imu/imu",
+      "/airsim_node/initial_pose"
+    ],
+    "takeoff_s": 5.52011775970459,
+    "commands": 8490,
+    "wall_s": 173.91060422999726,
+    "last_ned": [
+      548.4317364109062,
+      518.1696077323653,
+      -32.808956217912424
+    ],
+    "last_velocity": [
+      0.059099841454967335,
+      0.10468795267517042,
+      -0.005520115475181596
+    ],
+    "rate_event": null,
+    "graph": {
+      "successful_checks": 1704,
+      "fault": null,
+      "max_rpc_wall_s": 0.014149726004689,
+      "stale_after_wall_s": 0.3
+    },
+    "frames": 2455,
+    "scene": "pwm-stage-42-20261230-205053-SwwY",
+    "seed": 42,
+    "states": [
+      "[2026.12.30-12.51.01:765][119]LogTemp: ChangeState:0",
+      "[2026.12.30-12.51.14:005][319]LogTemp: ChangeState:1",
+      "[2026.12.30-12.53.55:578][562]LogTemp: ChangeState:2"
+    ],
+    "base": "fa00128b32a93ce756e811b28f109ce9380d4cda",
+    "image": "sha256:dd9f7fbf868b25f1249d1b44d8517151d1a1ade422ad9a648c628a519dab2192",
+    "inputs": {
+      "ol1_stage.sh": "33bfb57fbcc40761b3f5ed52aa2845ade32762db4cbbd2a78b0933bb4d87a107",
+      "simulator_settings.json": "0d72886f92b091cbc5ba2ae58d25b4b4bc589045d4e725f483603efdc26c6c17",
+      "pwm_experiment.py": "017204a3903457afd04d234138a15c76fc2139dcda9862b2dbf9120701bc4e94",
+      "stage1_pwm.py": "349db49ceda9b313a3c5f5665ce16ec41e8239d295cdacdade872b8d5a707ab3",
+      "preview_heading.py": "49fd4d1cea6829f6b58789cc52dbd5e66554e1f57686f6a7e27a61ff039bf374",
+      "curve_timing.py": "045226bf2257a7069b6ad5d3a82fc6b78c115b839b6ec4e3d4adeb58fc209226",
+      "trajectory_reference.py": "731d9eb9ea446f769013d10d2c05c4538f4ed191200c2855c0d30c933800e4c1",
+      "flight_sensors.py": "42bcf8d159f8984f18d2cf33a5f0ef1ff6ef7e0af3d469d96801c89459e33107",
+      "flight.py": "16bc79c3b985d348372e1cb53ad1cfa22ef1b6881ea0c25ce0cbe697e5b7e0f7",
+      "vehicle_identification.json": "abe24d08d1361ce8103f324c9832fe1387a37facc9e4144aecb702b3d9a1bdf0",
+      "controller.py": "e7af2be4058f4643bdcbe2af8059b0c3067e56bfcbc8f7b884bc629a11d928d3",
+      "allocator.py": "f4ccd6090c6042f559c590e8a2fa005802e276b47c1bf3dc83ed2bebf76a1e46",
+      "stage.npy": "e085816ccf403937edd0f6ac9d7f750ccdb07103d909d0cb144687e0ab1ebf8a"
+    },
+    "peak_speed": 12.401092138122952,
+    "max_error": 0.9861875644099362,
+    "last_error": 0.05681477575185757,
+    "last_t": 168.1055862903595,
+    "last_route_t": 162.5854685306549,
+    "peak_pwm": 0.21505631899570662,
+    "last_speed": 0.12034463166332073,
+    "trajectory_sha256": "a8622813af6b27fc3b240e3a153eb2875cdf23a210dc01e633bba6bb5529d5d8",
+    "sim_cpus": "default",
+    "last_hud": "hud_0167.png",
+    "transition_s": 161.573,
+    "stereo_age_ms_p50_p95_max": [
+      237.00499534606934,
+      318.0067539215088,
+      366.00780487060547
+    ],
+    "rms_m": 0.299104870980582,
+    "peak_rate_rad_s": 0.48259601504906874,
+    "pair_age_at_callback_ms_p50_p95_max": [
+      175.63533782958984,
+      236.0357165336609,
+      267.6687240600586
+    ],
+    "observed_pair_spacing_ms_p50_p95_max": [
+      69.47272700199392,
+      98.55664550195797,
+      131.96938799956115
+    ]
+  },
+  {
+    "mode": "PWM",
+    "prerecorded": true,
+    "short": false,
+    "official_result": "UNKNOWN",
+    "route_s": 160.57934862962975,
+    "fault": "STALE_STEREO",
+    "reached_reference_end": false,
+    "bootstrap": {
+      "position": [
+        0.0019576874195104807,
+        -0.0023529049869321353,
+        0.300009163775121
+      ],
+      "gyro_bias": [
+        3.704504196485388e-05,
+        -7.717471399861525e-05,
+        -3.8879201735248554e-05
+      ],
+      "imu_samples": 119,
+      "gps_samples": 13,
+      "span_s": 1.0920231342315674,
+      "imu_window_start_stamp": 1798647631.3373904,
+      "imu_window_end_stamp": 1798647632.4294136,
+      "gps_window_start_stamp": 1798647631.3763912,
+      "gps_window_end_stamp": 1798647632.4204135,
+      "gps_position_std_m": [
+        0.037919091918996,
+        0.055590938828064804,
+        0.026958872077772093
+      ],
+      "acceleration_std_m_s2": [
+        0.045570622698281486,
+        0.040619442747980725,
+        0.04200182306361947
+      ],
+      "assumption": "fresh ground-start scene, before any control publisher",
+      "imu_orientation_use": "resting alignment check only; initial_pose supplies attitude"
+    },
+    "topics": [
+      "/airsim_node/drone_1/front_left/Scene",
+      "/airsim_node/drone_1/front_right/Scene",
+      "/airsim_node/drone_1/gps",
+      "/airsim_node/drone_1/imu/imu",
+      "/airsim_node/initial_pose"
+    ],
+    "takeoff_s": 5.505117416381836,
+    "stereo_fault": {
+      "now": 63466.805471082,
+      "stamp": 1798647687.6485915,
+      "pair": [
+        63466.66751991,
+        1798647687.246583,
+        1798647687.246583
+      ]
+    },
+    "commands": 2766,
+    "wall_s": 57.714396306997514,
+    "last_ned": [
+      401.5696142070104,
+      -143.64689231626247,
+      -72.32380534078465
+    ],
+    "last_velocity": [
+      7.859365195825498,
+      -0.5389878221830574,
+      -3.046677309838928
+    ],
+    "rate_event": null,
+    "graph": {
+      "successful_checks": 567,
+      "fault": null,
+      "max_rpc_wall_s": 0.014991661999374628,
+      "stale_after_wall_s": 0.3
+    },
+    "frames": 852,
+    "scene": "pwm-stage-456-20261231-002020-xyXQ",
+    "seed": 456,
+    "states": [
+      "[2026.12.30-16.20.28:882][  8]LogTemp: ChangeState:0",
+      "[2026.12.30-16.20.41:491][190]LogTemp: ChangeState:1"
+    ],
+    "base": "fa00128b32a93ce756e811b28f109ce9380d4cda",
+    "image": "sha256:dd9f7fbf868b25f1249d1b44d8517151d1a1ade422ad9a648c628a519dab2192",
+    "inputs": {
+      "ol1_stage.sh": "33bfb57fbcc40761b3f5ed52aa2845ade32762db4cbbd2a78b0933bb4d87a107",
+      "simulator_settings.json": "0d72886f92b091cbc5ba2ae58d25b4b4bc589045d4e725f483603efdc26c6c17",
+      "pwm_experiment.py": "017204a3903457afd04d234138a15c76fc2139dcda9862b2dbf9120701bc4e94",
+      "stage1_pwm.py": "349db49ceda9b313a3c5f5665ce16ec41e8239d295cdacdade872b8d5a707ab3",
+      "preview_heading.py": "49fd4d1cea6829f6b58789cc52dbd5e66554e1f57686f6a7e27a61ff039bf374",
+      "curve_timing.py": "045226bf2257a7069b6ad5d3a82fc6b78c115b839b6ec4e3d4adeb58fc209226",
+      "trajectory_reference.py": "731d9eb9ea446f769013d10d2c05c4538f4ed191200c2855c0d30c933800e4c1",
+      "flight_sensors.py": "42bcf8d159f8984f18d2cf33a5f0ef1ff6ef7e0af3d469d96801c89459e33107",
+      "flight.py": "16bc79c3b985d348372e1cb53ad1cfa22ef1b6881ea0c25ce0cbe697e5b7e0f7",
+      "vehicle_identification.json": "abe24d08d1361ce8103f324c9832fe1387a37facc9e4144aecb702b3d9a1bdf0",
+      "controller.py": "e7af2be4058f4643bdcbe2af8059b0c3067e56bfcbc8f7b884bc629a11d928d3",
+      "allocator.py": "f4ccd6090c6042f559c590e8a2fa005802e276b47c1bf3dc83ed2bebf76a1e46",
+      "stage.npy": "e085816ccf403937edd0f6ac9d7f750ccdb07103d909d0cb144687e0ab1ebf8a"
+    },
+    "peak_speed": 12.405004559980151,
+    "max_error": 1.2664131051713545,
+    "last_error": 0.14959522456937588,
+    "last_t": 54.90117120742798,
+    "last_route_t": 49.39605379104614,
+    "peak_pwm": 0.2144824732085742,
+    "last_speed": 8.445037930526869,
+    "trajectory_sha256": "74ba0f0c416609354cde3cc8f654a35b0fe7b66788bb311e86ab415df8a5352a",
+    "sim_cpus": "default",
+    "last_hud": "hud_0057.png",
+    "stereo_age_ms_p50_p95_max": [
+      231.0049533843994,
+      297.00636863708496,
+      390.00844955444336
+    ],
+    "rms_m": 0.5138684838045853,
+    "peak_rate_rad_s": 0.34229221184579883,
+    "pair_age_at_callback_ms_p50_p95_max": [
+      181.93721771240234,
+      221.82283401489258,
+      265.6886577606201
+    ],
+    "observed_pair_spacing_ms_p50_p95_max": [
+      68.83298650063807,
+      101.76764840070973,
+      180.56064900156343
+    ],
+    "fault_wait_ms": 137.95117200061213,
+    "fault_source_age_ms": 402.0085334777832
+  },
+  {
+    "mode": "PWM",
+    "prerecorded": true,
+    "short": false,
+    "official_result": "UNKNOWN",
+    "route_s": 160.57934862962975,
+    "fault": "STALE_STEREO",
+    "reached_reference_end": false,
+    "bootstrap": {
+      "position": [
+        -0.02016111137182135,
+        -0.006426220656948891,
+        0.2963446058583263
+      ],
+      "gyro_bias": [
+        -0.00014661824345870597,
+        -7.1889388687725e-05,
+        -2.9018612620206865e-05
+      ],
+      "imu_samples": 116,
+      "gps_samples": 12,
+      "span_s": 1.0920231342315674,
+      "imu_window_start_stamp": 1798647717.5765607,
+      "imu_window_end_stamp": 1798647718.6685839,
+      "gps_window_start_stamp": 1798647717.6065612,
+      "gps_window_end_stamp": 1798647718.626583,
+      "gps_position_std_m": [
+        0.023498706225043686,
+        0.02306820924609501,
+        0.05587478085747549
+      ],
+      "acceleration_std_m_s2": [
+        0.0447131126368484,
+        0.04541482384591941,
+        0.042957539109963735
+      ],
+      "assumption": "fresh ground-start scene, before any control publisher",
+      "imu_orientation_use": "resting alignment check only; initial_pose supplies attitude"
+    },
+    "topics": [
+      "/airsim_node/drone_1/front_left/Scene",
+      "/airsim_node/drone_1/front_right/Scene",
+      "/airsim_node/drone_1/gps",
+      "/airsim_node/drone_1/imu/imu",
+      "/airsim_node/initial_pose"
+    ],
+    "takeoff_s": 5.505117416381836,
+    "stereo_fault": {
+      "now": 63593.794704845,
+      "stamp": 1798647814.3616254,
+      "pair": [
+        63593.630224248,
+        1798647813.9596167,
+        1798647813.9596167
+      ]
+    },
+    "commands": 4819,
+    "wall_s": 98.72894758499751,
+    "last_ned": [
+      709.5240873925076,
+      -28.824152078060354,
+      -135.30981543567276
+    ],
+    "last_velocity": [
+      -1.2316087474656874,
+      7.042179240919692,
+      0.05019581219862279
+    ],
+    "rate_event": null,
+    "graph": {
+      "successful_checks": 968,
+      "fault": null,
+      "max_rpc_wall_s": 0.014081638000789098,
+      "stale_after_wall_s": 0.3
+    },
+    "frames": 1255,
+    "scene": "pwm-stage-456-20261231-002146-gErF",
+    "seed": 456,
+    "states": [
+      "[2026.12.30-16.21.55:028][984]LogTemp: ChangeState:0",
+      "[2026.12.30-16.22.07:071][158]LogTemp: ChangeState:1"
+    ],
+    "base": "fa00128b32a93ce756e811b28f109ce9380d4cda",
+    "image": "sha256:dd9f7fbf868b25f1249d1b44d8517151d1a1ade422ad9a648c628a519dab2192",
+    "inputs": {
+      "ol1_stage.sh": "33bfb57fbcc40761b3f5ed52aa2845ade32762db4cbbd2a78b0933bb4d87a107",
+      "simulator_settings.json": "0d72886f92b091cbc5ba2ae58d25b4b4bc589045d4e725f483603efdc26c6c17",
+      "pwm_experiment.py": "017204a3903457afd04d234138a15c76fc2139dcda9862b2dbf9120701bc4e94",
+      "stage1_pwm.py": "349db49ceda9b313a3c5f5665ce16ec41e8239d295cdacdade872b8d5a707ab3",
+      "preview_heading.py": "49fd4d1cea6829f6b58789cc52dbd5e66554e1f57686f6a7e27a61ff039bf374",
+      "curve_timing.py": "045226bf2257a7069b6ad5d3a82fc6b78c115b839b6ec4e3d4adeb58fc209226",
+      "trajectory_reference.py": "731d9eb9ea446f769013d10d2c05c4538f4ed191200c2855c0d30c933800e4c1",
+      "flight_sensors.py": "42bcf8d159f8984f18d2cf33a5f0ef1ff6ef7e0af3d469d96801c89459e33107",
+      "flight.py": "16bc79c3b985d348372e1cb53ad1cfa22ef1b6881ea0c25ce0cbe697e5b7e0f7",
+      "vehicle_identification.json": "abe24d08d1361ce8103f324c9832fe1387a37facc9e4144aecb702b3d9a1bdf0",
+      "controller.py": "e7af2be4058f4643bdcbe2af8059b0c3067e56bfcbc8f7b884bc629a11d928d3",
+      "allocator.py": "f4ccd6090c6042f559c590e8a2fa005802e276b47c1bf3dc83ed2bebf76a1e46",
+      "stage.npy": "e085816ccf403937edd0f6ac9d7f750ccdb07103d909d0cb144687e0ab1ebf8a"
+    },
+    "peak_speed": 12.353151433304197,
+    "max_error": 1.2777981372655844,
+    "last_error": 0.05334009681765744,
+    "last_t": 95.44703602790833,
+    "last_route_t": 89.94191861152649,
+    "peak_pwm": 0.21558671816777114,
+    "last_speed": 7.141246943995199,
+    "trajectory_sha256": "7e45d43fb93a9335235cf4d51f865899610f9942ba7ccf304858d6e3a312e41a",
+    "sim_cpus": "default",
+    "last_hud": "frame0029.png",
+    "stereo_age_ms_p50_p95_max": [
+      258.00538063049316,
+      351.00746154785156,
+      399.00851249694824
+    ],
+    "rms_m": 0.40842671256444374,
+    "peak_rate_rad_s": 0.3979877898676423,
+    "pair_age_at_callback_ms_p50_p95_max": [
+      193.93110275268555,
+      259.80937480926514,
+      284.84272956848145
+    ],
+    "observed_pair_spacing_ms_p50_p95_max": [
+      77.17644700460369,
+      111.982550353423,
+      177.88858599669766
+    ],
+    "fault_wait_ms": 164.4805969990557,
+    "fault_source_age_ms": 402.0087718963623
+  },
+  {
+    "mode": "PWM",
+    "prerecorded": true,
+    "short": false,
+    "official_result": "UNKNOWN",
+    "route_s": 160.57934862962975,
+    "fault": "STALE_STEREO",
+    "reached_reference_end": false,
+    "bootstrap": {
+      "position": [
+        0.004160742642829083,
+        0.014892665858879845,
+        0.3072089901263933
+      ],
+      "gyro_bias": [
+        -6.54014570777097e-05,
+        9.194577860003135e-05,
+        5.2056003218952e-05
+      ],
+      "imu_samples": 115,
+      "gps_samples": 11,
+      "span_s": 1.0980234146118164,
+      "imu_window_start_stamp": 1798647846.5087202,
+      "imu_window_end_stamp": 1798647847.6067436,
+      "gps_window_start_stamp": 1798647846.5777216,
+      "gps_window_end_stamp": 1798647847.5467422,
+      "gps_position_std_m": [
+        0.026201212273098736,
+        0.03470250665953743,
+        0.03587420457660609
+      ],
+      "acceleration_std_m_s2": [
+        0.05093901349118286,
+        0.04146312476906217,
+        0.040491852732986125
+      ],
+      "assumption": "fresh ground-start scene, before any control publisher",
+      "imu_orientation_use": "resting alignment check only; initial_pose supplies attitude"
+    },
+    "topics": [
+      "/airsim_node/drone_1/front_left/Scene",
+      "/airsim_node/drone_1/front_right/Scene",
+      "/airsim_node/drone_1/gps",
+      "/airsim_node/drone_1/imu/imu",
+      "/airsim_node/initial_pose"
+    ],
+    "takeoff_s": 5.511117458343506,
+    "stereo_fault": {
+      "now": 63680.547692124,
+      "stamp": 1798647901.0798843,
+      "pair": [
+        63680.419311476,
+        1798647900.6748757,
+        1798647900.6748757
+      ]
+    },
+    "commands": 2692,
+    "wall_s": 56.360637631005375,
+    "last_ned": [
+      387.832596439716,
+      -142.17345471755425,
+      -67.03942957550382
+    ],
+    "last_velocity": [
+      7.974750957955728,
+      -1.0379287233545365,
+      -3.0638933515740447
+    ],
+    "rate_event": null,
+    "graph": {
+      "successful_checks": 552,
+      "fault": null,
+      "max_rpc_wall_s": 0.014450754002609756,
+      "stale_after_wall_s": 0.3
+    },
+    "frames": 791,
+    "scene": "pwm-stage-456-20261231-002355-Iuuz",
+    "seed": 456,
+    "states": [
+      "[2026.12.30-16.24.03:854][960]LogTemp: ChangeState:0",
+      "[2026.12.30-16.24.16:196][132]LogTemp: ChangeState:1"
+    ],
+    "base": "fa00128b32a93ce756e811b28f109ce9380d4cda",
+    "image": "sha256:dd9f7fbf868b25f1249d1b44d8517151d1a1ade422ad9a648c628a519dab2192",
+    "inputs": {
+      "ol1_stage.sh": "3412a2b33c639c7e8c2f96757a5db448fb5368995d9da1baa6ee4ad1bab56448",
+      "simulator_settings.json": "0d72886f92b091cbc5ba2ae58d25b4b4bc589045d4e725f483603efdc26c6c17",
+      "pwm_experiment.py": "017204a3903457afd04d234138a15c76fc2139dcda9862b2dbf9120701bc4e94",
+      "stage1_pwm.py": "349db49ceda9b313a3c5f5665ce16ec41e8239d295cdacdade872b8d5a707ab3",
+      "stage_hud.py": "a359d509df55cc394925441ab1bf238f0d3e2352649bf9c632de8639025fb03f",
+      "preview_heading.py": "49fd4d1cea6829f6b58789cc52dbd5e66554e1f57686f6a7e27a61ff039bf374",
+      "curve_timing.py": "045226bf2257a7069b6ad5d3a82fc6b78c115b839b6ec4e3d4adeb58fc209226",
+      "trajectory_reference.py": "731d9eb9ea446f769013d10d2c05c4538f4ed191200c2855c0d30c933800e4c1",
+      "flight_sensors.py": "42bcf8d159f8984f18d2cf33a5f0ef1ff6ef7e0af3d469d96801c89459e33107",
+      "flight.py": "16bc79c3b985d348372e1cb53ad1cfa22ef1b6881ea0c25ce0cbe697e5b7e0f7",
+      "vehicle_identification.json": "abe24d08d1361ce8103f324c9832fe1387a37facc9e4144aecb702b3d9a1bdf0",
+      "controller.py": "e7af2be4058f4643bdcbe2af8059b0c3067e56bfcbc8f7b884bc629a11d928d3",
+      "allocator.py": "f4ccd6090c6042f559c590e8a2fa005802e276b47c1bf3dc83ed2bebf76a1e46",
+      "stage.npy": "e085816ccf403937edd0f6ac9d7f750ccdb07103d909d0cb144687e0ab1ebf8a"
+    },
+    "peak_speed": 12.390764075151884,
+    "max_error": 0.9520984514435562,
+    "last_error": 0.09744709449341142,
+    "last_t": 53.15813398361206,
+    "last_route_t": 47.647016525268555,
+    "peak_pwm": 0.21456506789103447,
+    "last_speed": 8.606817928403116,
+    "trajectory_sha256": "b33507245517444e847cbdff86cc0d41d7d6808faf4edf865b9159d3a0f8c22e",
+    "sim_cpus": "default",
+    "last_hud": "hud_0056.png",
+    "stereo_age_ms_p50_p95_max": [
+      240.0050163269043,
+      297.00636863708496,
+      396.0084915161133
+    ],
+    "rms_m": 0.37535597395347176,
+    "peak_rate_rad_s": 0.2767749352815314,
+    "pair_age_at_callback_ms_p50_p95_max": [
+      190.54627418518066,
+      226.54016017913818,
+      316.11180305480957
+    ],
+    "observed_pair_spacing_ms_p50_p95_max": [
+      72.39605900031165,
+      99.84974675353442,
+      194.04762499470962
+    ],
+    "fault_wait_ms": 128.38064799871063,
+    "fault_source_age_ms": 405.00855445861816
+  },
+  {
+    "mode": "PWM",
+    "prerecorded": true,
+    "short": false,
+    "official_result": "UNKNOWN",
+    "route_s": 160.57934862962975,
+    "fault": "STALE_STEREO",
+    "reached_reference_end": false,
+    "bootstrap": {
+      "position": [
+        0.002348296785445568,
+        0.013840316108745072,
+        0.3024602832229848
+      ],
+      "gyro_bias": [
+        -5.724830019821407e-05,
+        9.15357837985246e-06,
+        0.0001989850157843201
+      ],
+      "imu_samples": 118,
+      "gps_samples": 12,
+      "span_s": 1.0950233936309814,
+      "imu_window_start_stamp": 1798647924.178484,
+      "imu_window_end_stamp": 1798647925.2735074,
+      "gps_window_start_stamp": 1798647924.2174847,
+      "gps_window_end_stamp": 1798647925.213506,
+      "gps_position_std_m": [
+        0.04363490085764806,
+        0.057118379238287054,
+        0.03542494481503476
+      ],
+      "acceleration_std_m_s2": [
+        0.043590166615259975,
+        0.04221270625302019,
+        0.04448722679170932
+      ],
+      "assumption": "fresh ground-start scene, before any control publisher",
+      "imu_orientation_use": "resting alignment check only; initial_pose supplies attitude"
+    },
+    "topics": [
+      "/airsim_node/drone_1/front_left/Scene",
+      "/airsim_node/drone_1/front_right/Scene",
+      "/airsim_node/drone_1/gps",
+      "/airsim_node/drone_1/imu/imu",
+      "/airsim_node/initial_pose"
+    ],
+    "takeoff_s": 5.508117437362671,
+    "stereo_fault": {
+      "now": 63760.760427007,
+      "stamp": 1798647981.134699,
+      "pair": [
+        63760.614420799,
+        1798647980.7326903,
+        1798647980.7326903
+      ]
+    },
+    "commands": 2819,
+    "wall_s": 59.10343938099686,
+    "last_ned": [
+      407.26404397455775,
+      -143.99273619028338,
+      -74.52449254039125
+    ],
+    "last_velocity": [
+      7.766750776115031,
+      -0.36084623737183485,
+      -3.131019073292208
+    ],
+    "rate_event": null,
+    "graph": {
+      "successful_checks": 577,
+      "fault": null,
+      "max_rpc_wall_s": 0.01395743099419633,
+      "stale_after_wall_s": 0.3
+    },
+    "frames": 815,
+    "scene": "pwm-stage-789-20261231-002513-ppgV",
+    "seed": 789,
+    "states": [
+      "[2026.12.30-16.25.21:599][951]LogTemp: ChangeState:0",
+      "[2026.12.30-16.25.33:851][126]LogTemp: ChangeState:1"
+    ],
+    "base": "fa00128b32a93ce756e811b28f109ce9380d4cda",
+    "image": "sha256:dd9f7fbf868b25f1249d1b44d8517151d1a1ade422ad9a648c628a519dab2192",
+    "inputs": {
+      "ol1_stage.sh": "3412a2b33c639c7e8c2f96757a5db448fb5368995d9da1baa6ee4ad1bab56448",
+      "simulator_settings.json": "0d72886f92b091cbc5ba2ae58d25b4b4bc589045d4e725f483603efdc26c6c17",
+      "pwm_experiment.py": "017204a3903457afd04d234138a15c76fc2139dcda9862b2dbf9120701bc4e94",
+      "stage1_pwm.py": "349db49ceda9b313a3c5f5665ce16ec41e8239d295cdacdade872b8d5a707ab3",
+      "stage_hud.py": "a359d509df55cc394925441ab1bf238f0d3e2352649bf9c632de8639025fb03f",
+      "preview_heading.py": "49fd4d1cea6829f6b58789cc52dbd5e66554e1f57686f6a7e27a61ff039bf374",
+      "curve_timing.py": "045226bf2257a7069b6ad5d3a82fc6b78c115b839b6ec4e3d4adeb58fc209226",
+      "trajectory_reference.py": "731d9eb9ea446f769013d10d2c05c4538f4ed191200c2855c0d30c933800e4c1",
+      "flight_sensors.py": "42bcf8d159f8984f18d2cf33a5f0ef1ff6ef7e0af3d469d96801c89459e33107",
+      "flight.py": "16bc79c3b985d348372e1cb53ad1cfa22ef1b6881ea0c25ce0cbe697e5b7e0f7",
+      "vehicle_identification.json": "abe24d08d1361ce8103f324c9832fe1387a37facc9e4144aecb702b3d9a1bdf0",
+      "controller.py": "e7af2be4058f4643bdcbe2af8059b0c3067e56bfcbc8f7b884bc629a11d928d3",
+      "allocator.py": "f4ccd6090c6042f559c590e8a2fa005802e276b47c1bf3dc83ed2bebf76a1e46",
+      "stage.npy": "e085816ccf403937edd0f6ac9d7f750ccdb07103d909d0cb144687e0ab1ebf8a"
+    },
+    "peak_speed": 12.362747789064931,
+    "max_error": 0.6733952276325378,
+    "last_error": 0.18272427775756162,
+    "last_t": 55.624186515808105,
+    "last_route_t": 50.116069078445435,
+    "peak_pwm": 0.21454826926519888,
+    "last_speed": 8.397395732146837,
+    "trajectory_sha256": "046369817ca2259fe74127036eb365fb79777c99eb7f13ec306a126226fc2870",
+    "sim_cpus": "default",
+    "last_hud": "hud_0059.png",
+    "stereo_age_ms_p50_p95_max": [
+      243.00527572631836,
+      315.0067329406738,
+      393.0084705352783
+    ],
+    "rms_m": 0.2275494705780408,
+    "peak_rate_rad_s": 0.3179397679401781,
+    "pair_age_at_callback_ms_p50_p95_max": [
+      194.2969560623169,
+      238.96000385284424,
+      292.1147346496582
+    ],
+    "observed_pair_spacing_ms_p50_p95_max": [
+      73.00075700186426,
+      107.53006420272858,
+      141.75168400106486
+    ],
+    "fault_wait_ms": 146.00620800047182,
+    "fault_source_age_ms": 402.0087718963623
+  },
+  {
+    "mode": "PWM",
+    "prerecorded": true,
+    "short": false,
+    "official_result": "UNKNOWN",
+    "route_s": 160.57934862962975,
+    "fault": "STALE_STEREO",
+    "reached_reference_end": false,
+    "bootstrap": {
+      "position": [
+        -0.0017216921991649425,
+        -0.0022330081234090584,
+        0.2967238588819124
+      ],
+      "gyro_bias": [
+        6.300166566598661e-05,
+        9.881762231119007e-05,
+        -0.00015718499725912545
+      ],
+      "imu_samples": 121,
+      "gps_samples": 12,
+      "span_s": 1.0950233936309814,
+      "imu_window_start_stamp": 1798648017.2238533,
+      "imu_window_end_stamp": 1798648018.3188767,
+      "gps_window_start_stamp": 1798648017.301855,
+      "gps_window_end_stamp": 1798648018.2648754,
+      "gps_position_std_m": [
+        0.0386613997070292,
+        0.044694080124978816,
+        0.037918116058917206
+      ],
+      "acceleration_std_m_s2": [
+        0.044232353233691894,
+        0.043249326293978846,
+        0.04371244264739595
+      ],
+      "assumption": "fresh ground-start scene, before any control publisher",
+      "imu_orientation_use": "resting alignment check only; initial_pose supplies attitude"
+    },
+    "topics": [
+      "/airsim_node/drone_1/front_left/Scene",
+      "/airsim_node/drone_1/front_right/Scene",
+      "/airsim_node/drone_1/gps",
+      "/airsim_node/drone_1/imu/imu",
+      "/airsim_node/initial_pose"
+    ],
+    "takeoff_s": 5.51411771774292,
+    "stereo_fault": {
+      "now": 63865.611139542,
+      "stamp": 1798648085.409308,
+      "pair": [
+        63865.48929851,
+        1798648085.0012991,
+        1798648085.0012991
+      ]
+    },
+    "commands": 3403,
+    "wall_s": 70.80865004999941,
+    "last_ned": [
+      491.10705000515384,
+      -134.48116413037494,
+      -108.76762615430818
+    ],
+    "last_velocity": [
+      7.622774809330314,
+      1.859329288464671,
+      -2.984910653191594
+    ],
+    "rate_event": null,
+    "graph": {
+      "successful_checks": 692,
+      "fault": null,
+      "max_rpc_wall_s": 0.016517320997081697,
+      "stale_after_wall_s": 0.3
+    },
+    "frames": 956,
+    "scene": "pwm-stage-789-20261231-002646-TXdp",
+    "seed": 789,
+    "states": [
+      "[2026.12.30-16.26.54:719][992]LogTemp: ChangeState:0",
+      "[2026.12.30-16.27.06:977][167]LogTemp: ChangeState:1"
+    ],
+    "base": "fa00128b32a93ce756e811b28f109ce9380d4cda",
+    "image": "sha256:dd9f7fbf868b25f1249d1b44d8517151d1a1ade422ad9a648c628a519dab2192",
+    "inputs": {
+      "ol1_stage.sh": "bda08eefbd7228006c8429bbb35476b3bf7ed3dfac200fec0f875b6f00555e7f",
+      "simulator_settings.json": "0d72886f92b091cbc5ba2ae58d25b4b4bc589045d4e725f483603efdc26c6c17",
+      "pwm_experiment.py": "017204a3903457afd04d234138a15c76fc2139dcda9862b2dbf9120701bc4e94",
+      "stage1_pwm.py": "349db49ceda9b313a3c5f5665ce16ec41e8239d295cdacdade872b8d5a707ab3",
+      "stage_hud.py": "a359d509df55cc394925441ab1bf238f0d3e2352649bf9c632de8639025fb03f",
+      "preview_heading.py": "49fd4d1cea6829f6b58789cc52dbd5e66554e1f57686f6a7e27a61ff039bf374",
+      "curve_timing.py": "045226bf2257a7069b6ad5d3a82fc6b78c115b839b6ec4e3d4adeb58fc209226",
+      "trajectory_reference.py": "731d9eb9ea446f769013d10d2c05c4538f4ed191200c2855c0d30c933800e4c1",
+      "flight_sensors.py": "42bcf8d159f8984f18d2cf33a5f0ef1ff6ef7e0af3d469d96801c89459e33107",
+      "flight.py": "16bc79c3b985d348372e1cb53ad1cfa22ef1b6881ea0c25ce0cbe697e5b7e0f7",
+      "vehicle_identification.json": "abe24d08d1361ce8103f324c9832fe1387a37facc9e4144aecb702b3d9a1bdf0",
+      "controller.py": "e7af2be4058f4643bdcbe2af8059b0c3067e56bfcbc8f7b884bc629a11d928d3",
+      "allocator.py": "f4ccd6090c6042f559c590e8a2fa005802e276b47c1bf3dc83ed2bebf76a1e46",
+      "stage.npy": "e085816ccf403937edd0f6ac9d7f750ccdb07103d909d0cb144687e0ab1ebf8a"
+    },
+    "peak_speed": 12.381042719602616,
+    "max_error": 0.8408887206080289,
+    "last_error": 0.2546959718650516,
+    "last_t": 66.82342576980591,
+    "last_route_t": 61.30930805206299,
+    "peak_pwm": 0.21459076726930415,
+    "last_speed": 8.393188468080343,
+    "trajectory_sha256": "7e2c9cf95078e4a7de6f349a97d021b9bf35100ed74a5834ea6850f2a78f20a4",
+    "sim_cpus": "0-11",
+    "last_hud": "hud_0070.png",
+    "stereo_age_ms_p50_p95_max": [
+      243.00527572631836,
+      333.0070972442627,
+      396.0084915161133
+    ],
+    "rms_m": 0.28269418705653926,
+    "peak_rate_rad_s": 0.25555457901123074,
+    "pair_age_at_callback_ms_p50_p95_max": [
+      188.1847381591797,
+      250.29346942901608,
+      289.95561599731445
+    ],
+    "observed_pair_spacing_ms_p50_p95_max": [
+      73.47271399339661,
+      105.25238950140192,
+      144.52435799466912
+    ],
+    "fault_wait_ms": 121.8410319997929,
+    "fault_source_age_ms": 408.0088138580322
+  },
+  {
+    "mode": "PWM",
+    "prerecorded": true,
+    "short": false,
+    "official_result": "UNKNOWN",
+    "route_s": 160.57934862962975,
+    "fault": "CONTROL_STATE_GAP",
+    "reached_reference_end": false,
+    "bootstrap": {
+      "position": [
+        0.0063706917674443584,
+        0.006842670821499973,
+        0.3175110638709561
+      ],
+      "gyro_bias": [
+        -3.3118138560439547e-06,
+        6.521041520249253e-05,
+        -0.00011637957662311112
+      ],
+      "imu_samples": 116,
+      "gps_samples": 12,
+      "span_s": 1.0980234146118164,
+      "imu_window_start_stamp": 1798648127.4988866,
+      "imu_window_end_stamp": 1798648128.59691,
+      "gps_window_start_stamp": 1798648127.5198872,
+      "gps_window_end_stamp": 1798648128.5309086,
+      "gps_position_std_m": [
+        0.03832125352751102,
+        0.05302696881327294,
+        0.049191271988710955
+      ],
+      "acceleration_std_m_s2": [
+        0.04058783005495855,
+        0.04156848852062803,
+        0.04102944097694807
+      ],
+      "assumption": "fresh ground-start scene, before any control publisher",
+      "imu_orientation_use": "resting alignment check only; initial_pose supplies attitude"
+    },
+    "topics": [
+      "/airsim_node/drone_1/front_left/Scene",
+      "/airsim_node/drone_1/front_right/Scene",
+      "/airsim_node/drone_1/gps",
+      "/airsim_node/drone_1/imu/imu",
+      "/airsim_node/initial_pose"
+    ],
+    "state_gap_s": 0.06900143623352051,
+    "commands": 6,
+    "wall_s": 0.188031311998202,
+    "last_ned": [
+      0.012776359859461685,
+      -0.0024962863955428722,
+      0.3045537600715329
+    ],
+    "last_velocity": [
+      -0.03156243849399462,
+      -0.07622489024957103,
+      -0.0015382152258686908
+    ],
+    "rate_event": null,
+    "graph": {
+      "successful_checks": 2,
+      "fault": null,
+      "max_rpc_wall_s": 0.0021759660012321547,
+      "stale_after_wall_s": 0.3
+    },
+    "frames": 26,
+    "scene": "pwm-stage-789-20261231-002836-q2hg",
+    "seed": 789,
+    "states": [
+      "[2026.12.30-16.28.44:948][  6]LogTemp: ChangeState:0"
+    ],
+    "base": "fa00128b32a93ce756e811b28f109ce9380d4cda",
+    "image": "sha256:dd9f7fbf868b25f1249d1b44d8517151d1a1ade422ad9a648c628a519dab2192",
+    "inputs": {
+      "ol1_stage.sh": "937d436176886ed09bd129179e2ced9f18fae90e027caed707d73a22200fc7aa",
+      "simulator_settings.json": "0d72886f92b091cbc5ba2ae58d25b4b4bc589045d4e725f483603efdc26c6c17",
+      "pwm_experiment.py": "017204a3903457afd04d234138a15c76fc2139dcda9862b2dbf9120701bc4e94",
+      "stage1_pwm.py": "349db49ceda9b313a3c5f5665ce16ec41e8239d295cdacdade872b8d5a707ab3",
+      "stage_hud.py": "460e0c514e98c90250cf8e48ac8edeee5879febc06b17d95c65482eaf2699af0",
+      "preview_heading.py": "49fd4d1cea6829f6b58789cc52dbd5e66554e1f57686f6a7e27a61ff039bf374",
+      "curve_timing.py": "045226bf2257a7069b6ad5d3a82fc6b78c115b839b6ec4e3d4adeb58fc209226",
+      "trajectory_reference.py": "731d9eb9ea446f769013d10d2c05c4538f4ed191200c2855c0d30c933800e4c1",
+      "flight_sensors.py": "42bcf8d159f8984f18d2cf33a5f0ef1ff6ef7e0af3d469d96801c89459e33107",
+      "flight.py": "16bc79c3b985d348372e1cb53ad1cfa22ef1b6881ea0c25ce0cbe697e5b7e0f7",
+      "vehicle_identification.json": "abe24d08d1361ce8103f324c9832fe1387a37facc9e4144aecb702b3d9a1bdf0",
+      "controller.py": "e7af2be4058f4643bdcbe2af8059b0c3067e56bfcbc8f7b884bc629a11d928d3",
+      "allocator.py": "f4ccd6090c6042f559c590e8a2fa005802e276b47c1bf3dc83ed2bebf76a1e46",
+      "stage.npy": "e085816ccf403937edd0f6ac9d7f750ccdb07103d909d0cb144687e0ab1ebf8a"
+    },
+    "peak_speed": 0.0833996725923039,
+    "max_error": 0.024774468413502733,
+    "last_error": 0.017684272288460326,
+    "last_t": 0.10200238227844238,
+    "last_route_t": 0.0,
+    "peak_pwm": 0.17981488128451223,
+    "last_speed": 0.0833996725923039,
+    "trajectory_sha256": "0ba28f82c412cc2c1d1af456f1e13071616717c8c8b26232fdcfd4af6e91bbac",
+    "sim_cpus": "0-11",
+    "last_hud": null,
+    "stereo_age_ms_p50_p95_max": [
+      247.50518798828125,
+      276.755690574646,
+      282.00578689575195
+    ],
+    "rms_m": 0.021584318732937605,
+    "peak_rate_rad_s": 0.005782787496248099
+  }
+]
