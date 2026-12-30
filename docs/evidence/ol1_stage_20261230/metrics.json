@@ -1,0 +1,499 @@
+{
+  "scene": "vel-123-20261230-152710-GXNd",
+  "elapsed_imu": 173.21469521522522,
+  "peak_speed_m_s": 14.89035516803564,
+  "path_m": 1495.5882202377104,
+  "max_sampled_error_m": 1.0284324742109083,
+  "close_roots": 63,
+  "max_close_m": 0.739,
+  "last_ned": [
+    547.6002597305874,
+    518.6407228705746,
+    -33.156613871832796
+  ],
+  "last_station": 1485.969006335995,
+  "summary": {
+    "mode": "local_vel_map_diagnostic",
+    "official_result": "UNKNOWN",
+    "topics": [
+      "/airsim_node/drone_1/front_left/Scene",
+      "/airsim_node/drone_1/front_right/Scene",
+      "/airsim_node/drone_1/gps",
+      "/airsim_node/drone_1/imu/imu",
+      "/airsim_node/initial_pose"
+    ],
+    "reached_reference_end": true,
+    "commands": 7356,
+    "elapsed": 186.76018792399555,
+    "station_m": 1485.969006335995,
+    "frames": {
+      "hud": 1867,
+      "stereo": 1859
+    },
+    "last_ned": [
+      547.6002597305874,
+      518.6407228705746,
+      -33.156613871832796
+    ],
+    "last_velocity": [
+      0.15457444630449613,
+      -0.029915998932534757,
+      -0.04977782383981204
+    ]
+  },
+  "estimated_approaches": [
+    {
+      "route": 1,
+      "index": 32,
+      "t_s": 6.698,
+      "error_m": 0.052
+    },
+    {
+      "route": 1,
+      "index": 31,
+      "t_s": 12.156,
+      "error_m": 0.107
+    },
+    {
+      "route": 1,
+      "index": 30,
+      "t_s": 14.964,
+      "error_m": 0.257
+    },
+    {
+      "route": 1,
+      "index": 29,
+      "t_s": 17.132,
+      "error_m": 0.308
+    },
+    {
+      "route": 1,
+      "index": 28,
+      "t_s": 18.968,
+      "error_m": 0.394
+    },
+    {
+      "route": 1,
+      "index": 27,
+      "t_s": 20.595,
+      "error_m": 0.423
+    },
+    {
+      "route": 1,
+      "index": 26,
+      "t_s": 22.065,
+      "error_m": 0.456
+    },
+    {
+      "route": 1,
+      "index": 25,
+      "t_s": 23.49,
+      "error_m": 0.267
+    },
+    {
+      "route": 1,
+      "index": 24,
+      "t_s": 25.014,
+      "error_m": 0.58
+    },
+    {
+      "route": 1,
+      "index": 23,
+      "t_s": 26.692,
+      "error_m": 0.739
+    },
+    {
+      "route": 1,
+      "index": 22,
+      "t_s": 28.58,
+      "error_m": 0.556
+    },
+    {
+      "route": 1,
+      "index": 21,
+      "t_s": 30.769,
+      "error_m": 0.675
+    },
+    {
+      "route": 1,
+      "index": 20,
+      "t_s": 33.201,
+      "error_m": 0.682
+    },
+    {
+      "route": 1,
+      "index": 19,
+      "t_s": 35.622,
+      "error_m": 0.54
+    },
+    {
+      "route": 1,
+      "index": 18,
+      "t_s": 37.742,
+      "error_m": 0.596
+    },
+    {
+      "route": 1,
+      "index": 17,
+      "t_s": 39.578,
+      "error_m": 0.545
+    },
+    {
+      "route": 1,
+      "index": 16,
+      "t_s": 41.293,
+      "error_m": 0.223
+    },
+    {
+      "route": 1,
+      "index": 15,
+      "t_s": 43.132,
+      "error_m": 0.454
+    },
+    {
+      "route": 1,
+      "index": 14,
+      "t_s": 45.149,
+      "error_m": 0.57
+    },
+    {
+      "route": 1,
+      "index": 13,
+      "t_s": 47.391,
+      "error_m": 0.456
+    },
+    {
+      "route": 1,
+      "index": 12,
+      "t_s": 49.827,
+      "error_m": 0.316
+    },
+    {
+      "route": 1,
+      "index": 11,
+      "t_s": 52.33,
+      "error_m": 0.235
+    },
+    {
+      "route": 1,
+      "index": 10,
+      "t_s": 54.98,
+      "error_m": 0.162
+    },
+    {
+      "route": 1,
+      "index": 9,
+      "t_s": 57.737,
+      "error_m": 0.129
+    },
+    {
+      "route": 1,
+      "index": 8,
+      "t_s": 60.568,
+      "error_m": 0.171
+    },
+    {
+      "route": 1,
+      "index": 7,
+      "t_s": 63.451,
+      "error_m": 0.127
+    },
+    {
+      "route": 1,
+      "index": 6,
+      "t_s": 66.339,
+      "error_m": 0.079
+    },
+    {
+      "route": 1,
+      "index": 5,
+      "t_s": 69.198,
+      "error_m": 0.104
+    },
+    {
+      "route": 1,
+      "index": 4,
+      "t_s": 71.978,
+      "error_m": 0.134
+    },
+    {
+      "route": 1,
+      "index": 3,
+      "t_s": 74.703,
+      "error_m": 0.24
+    },
+    {
+      "route": 1,
+      "index": 2,
+      "t_s": 77.042,
+      "error_m": 0.185
+    },
+    {
+      "route": 1,
+      "index": 1,
+      "t_s": 79.374,
+      "error_m": 0.28
+    },
+    {
+      "route": 1,
+      "index": 0,
+      "t_s": 81.361,
+      "error_m": 0.389
+    },
+    {
+      "route": 3,
+      "index": 0,
+      "t_s": 104.132,
+      "error_m": 0.304
+    },
+    {
+      "route": 3,
+      "index": 1,
+      "t_s": 106.43,
+      "error_m": 0.401
+    },
+    {
+      "route": 3,
+      "index": 2,
+      "t_s": 108.397,
+      "error_m": 0.437
+    },
+    {
+      "route": 3,
+      "index": 3,
+      "t_s": 110.287,
+      "error_m": 0.666
+    },
+    {
+      "route": 3,
+      "index": 4,
+      "t_s": 112.407,
+      "error_m": 0.59
+    },
+    {
+      "route": 3,
+      "index": 5,
+      "t_s": 114.644,
+      "error_m": 0.342
+    },
+    {
+      "route": 3,
+      "index": 6,
+      "t_s": 116.679,
+      "error_m": 0.154
+    },
+    {
+      "route": 3,
+      "index": 7,
+      "t_s": 118.478,
+      "error_m": 0.22
+    },
+    {
+      "route": 3,
+      "index": 8,
+      "t_s": 120.11,
+      "error_m": 0.214
+    },
+    {
+      "route": 3,
+      "index": 9,
+      "t_s": 121.817,
+      "error_m": 0.317
+    },
+    {
+      "route": 3,
+      "index": 10,
+      "t_s": 123.754,
+      "error_m": 0.441
+    },
+    {
+      "route": 3,
+      "index": 11,
+      "t_s": 126.111,
+      "error_m": 0.251
+    },
+    {
+      "route": 3,
+      "index": 12,
+      "t_s": 129.185,
+      "error_m": 0.039
+    },
+    {
+      "route": 3,
+      "index": 13,
+      "t_s": 132.631,
+      "error_m": 0.102
+    },
+    {
+      "route": 3,
+      "index": 14,
+      "t_s": 136.064,
+      "error_m": 0.112
+    },
+    {
+      "route": 3,
+      "index": 15,
+      "t_s": 139.425,
+      "error_m": 0.146
+    },
+    {
+      "route": 3,
+      "index": 16,
+      "t_s": 142.602,
+      "error_m": 0.161
+    },
+    {
+      "route": 3,
+      "index": 17,
+      "t_s": 145.502,
+      "error_m": 0.187
+    },
+    {
+      "route": 3,
+      "index": 18,
+      "t_s": 148.014,
+      "error_m": 0.151
+    },
+    {
+      "route": 3,
+      "index": 19,
+      "t_s": 150.299,
+      "error_m": 0.325
+    },
+    {
+      "route": 3,
+      "index": 20,
+      "t_s": 152.689,
+      "error_m": 0.38
+    },
+    {
+      "route": 3,
+      "index": 21,
+      "t_s": 154.8,
+      "error_m": 0.301
+    },
+    {
+      "route": 3,
+      "index": 22,
+      "t_s": 156.654,
+      "error_m": 0.457
+    },
+    {
+      "route": 3,
+      "index": 23,
+      "t_s": 158.325,
+      "error_m": 0.381
+    },
+    {
+      "route": 3,
+      "index": 24,
+      "t_s": 159.853,
+      "error_m": 0.41
+    },
+    {
+      "route": 3,
+      "index": 25,
+      "t_s": 161.374,
+      "error_m": 0.336
+    },
+    {
+      "route": 3,
+      "index": 26,
+      "t_s": 163.049,
+      "error_m": 0.179
+    },
+    {
+      "route": 3,
+      "index": 27,
+      "t_s": 164.964,
+      "error_m": 0.227
+    },
+    {
+      "route": 3,
+      "index": 28,
+      "t_s": 167.365,
+      "error_m": 0.097
+    },
+    {
+      "route": 3,
+      "index": 29,
+      "t_s": 171.262,
+      "error_m": 0.177
+    }
+  ],
+  "run_inputs": {
+    "ol1_stage.sh": "ea40c7808c2efea46e1bc01a35c9775c4511718355f3ad97f18016a1f4086ef9",
+    "simulator_settings.json": "0d72886f92b091cbc5ba2ae58d25b4b4bc589045d4e725f483603efdc26c6c17",
+    "pwm_experiment.py": "8fdf61cee4075bb3385cea0f87f4b00586f632b2f8727f07bfc7d81cc7914cb2",
+    "stage1_vel.py": "4ed404d62d3bcf410f32fa7818b33645726bf6129d27a83c611eee11084af330",
+    "flight.py": "16bc79c3b985d348372e1cb53ad1cfa22ef1b6881ea0c25ce0cbe697e5b7e0f7",
+    "reference.npy": "da72a9387dae3c6aedd590fbf08230a2fd9ff166220b03f449e3de7b4e41b00e"
+  },
+  "seed": 123,
+  "base": "df4318a9c4c30edb727e31763bd894906f241025",
+  "image": "sha256:dd9f7fbf868b25f1249d1b44d8517151d1a1ade422ad9a648c628a519dab2192",
+  "hud": {
+    "state": "Pending2",
+    "score": 64,
+    "elapsed_s": 177.459,
+    "source": "hud/001865.png"
+  },
+  "pwm": {
+    "scene": "pwm-123-20261230-152528-2rjY",
+    "commands": 1245,
+    "fault": null,
+    "initial": {
+      "position_ned": [
+        0.00772333969541584,
+        0.01197252404127466,
+        0.2926070970946169
+      ],
+      "velocity_ned": [
+        0.036821519190860824,
+        -0.018773594766776966,
+        -0.017499204461175397
+      ],
+      "orientation_wxyz": [
+        0.9997813552161676,
+        -0.004834748684054723,
+        -0.007713008720113461,
+        -0.018824889475609497
+      ],
+      "angular_velocity_body": [
+        0.0027315207367423844,
+        -0.0006387112320241214,
+        -0.0011015022824339806
+      ],
+      "health": "OK"
+    },
+    "final": {
+      "position_ned": [
+        0.836308192431244,
+        -0.11171620427217978,
+        -0.6922896494896973
+      ],
+      "velocity_ned": [
+        0.02639455635521644,
+        0.09322686891528692,
+        -0.01131112785266936
+      ],
+      "orientation_wxyz": [
+        0.9999148201307678,
+        0.011939922548326739,
+        0.004452617960227844,
+        -0.0028222199940190888
+      ],
+      "angular_velocity_body": [
+        -0.1023459578956608,
+        0.02996317958019003,
+        0.002565664546841622
+      ],
+      "health": "OK"
+    },
+    "topics": [
+      "/airsim_node/drone_1/gps",
+      "/airsim_node/drone_1/imu/imu",
+      "/airsim_node/initial_pose"
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+[2026.12.30-07.27.18:497][ 93]LogTemp: ChangeState:0
+[2026.12.30-07.27.28:676][250]LogTemp: ChangeState:1
+[2026.12.30-07.30.26:135][910]LogTemp: ChangeState:2
