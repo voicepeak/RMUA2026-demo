@@ -1,0 +1,110 @@
+[
+  {
+    "scene": "pwm-track-123-20261230-200555-Wbs2",
+    "seed": 123,
+    "fault": null,
+    "official_result": "UNKNOWN",
+    "commands": 1276,
+    "config": {
+      "IgnoreAllHitCollision": false,
+      "IgnoreOverTime": false
+    },
+    "telemetry_sha256": "b62bbe853e1d7e62d1dfeb1d529f3425b76b049025c90b15622cc49145a083c4",
+    "inputs": {
+      "ol1_stage.sh": "1dc9a15defb889ab16419a067e6f5b9e7f78f03832d1d37110de92d2e6ca455b",
+      "simulator_settings.json": "0d72886f92b091cbc5ba2ae58d25b4b4bc589045d4e725f483603efdc26c6c17",
+      "pwm_experiment.py": "017204a3903457afd04d234138a15c76fc2139dcda9862b2dbf9120701bc4e94",
+      "trajectory_reference.py": "731d9eb9ea446f769013d10d2c05c4538f4ed191200c2855c0d30c933800e4c1",
+      "pwm_migration.py": "cc6409574abd7894af6b748ec3f3da6e3fc0cc9bf13e7844784c6148891ea1db",
+      "vehicle_identification.json": "abe24d08d1361ce8103f324c9832fe1387a37facc9e4144aecb702b3d9a1bdf0",
+      "controller.py": "e7af2be4058f4643bdcbe2af8059b0c3067e56bfcbc8f7b884bc629a11d928d3",
+      "allocator.py": "f4ccd6090c6042f559c590e8a2fa005802e276b47c1bf3dc83ed2bebf76a1e46",
+      "probe.npy": "f5946f63b1121d3863af73cc4e81ef78ef037417a02031bf272f5ee3e84906f2"
+    },
+    "elapsed_imu_s": 16.32334804534912,
+    "max_tracking_m": 0.33260478666512716,
+    "rms_tracking_m": 0.11200340723767986,
+    "max_east_error_m": 0.17421597111950535,
+    "max_radius_m": 1.34731281021852,
+    "peak_pwm": 0.19543800203678807,
+    "saturated_ticks": 0,
+    "peak_speed_m_s": 0.6734870785864685,
+    "callback_to_publish_ms_p50_p95_p99_max": [
+      7.102865998604102,
+      12.749683248330257,
+      17.153808750663302,
+      21.629649003443774
+    ],
+    "final_error_m": 0.04889227523095229,
+    "final_speed_m_s": 0.11856098451708286,
+    "last_second_max_error_m": 0.09989233919063517,
+    "last_second_mean_speed_m_s": 0.11100785906795914,
+    "outbound_north_m": 0.7891375090826115,
+    "return_north_m": -0.01915641879947398,
+    "hud": "pwm-track-123-20261230-200555-Wbs2.png",
+    "version": "12.0.0.5",
+    "topics": [
+      "/airsim_node/drone_1/gps",
+      "/airsim_node/drone_1/imu/imu",
+      "/airsim_node/initial_pose"
+    ],
+    "image": "sha256:dd9f7fbf868b25f1249d1b44d8517151d1a1ade422ad9a648c628a519dab2192",
+    "base": "fa00128b32a93ce756e811b28f109ce9380d4cda",
+    "peak_logged_rate_rad_s": 0.35912366537112506,
+    "peak_tracking_time_s": 1.584033727645874
+  },
+  {
+    "scene": "pwm-track-2026-20261230-200637-zdGX",
+    "seed": 2026,
+    "fault": null,
+    "official_result": "UNKNOWN",
+    "commands": 1304,
+    "config": {
+      "IgnoreAllHitCollision": false,
+      "IgnoreOverTime": false
+    },
+    "telemetry_sha256": "820f35c867a76e7cab9e571866ea39c9161cb601781ea3737af5f11c20aeb174",
+    "inputs": {
+      "ol1_stage.sh": "1dc9a15defb889ab16419a067e6f5b9e7f78f03832d1d37110de92d2e6ca455b",
+      "simulator_settings.json": "0d72886f92b091cbc5ba2ae58d25b4b4bc589045d4e725f483603efdc26c6c17",
+      "pwm_experiment.py": "017204a3903457afd04d234138a15c76fc2139dcda9862b2dbf9120701bc4e94",
+      "trajectory_reference.py": "731d9eb9ea446f769013d10d2c05c4538f4ed191200c2855c0d30c933800e4c1",
+      "pwm_migration.py": "cc6409574abd7894af6b748ec3f3da6e3fc0cc9bf13e7844784c6148891ea1db",
+      "vehicle_identification.json": "abe24d08d1361ce8103f324c9832fe1387a37facc9e4144aecb702b3d9a1bdf0",
+      "controller.py": "e7af2be4058f4643bdcbe2af8059b0c3067e56bfcbc8f7b884bc629a11d928d3",
+      "allocator.py": "f4ccd6090c6042f559c590e8a2fa005802e276b47c1bf3dc83ed2bebf76a1e46",
+      "probe.npy": "f5946f63b1121d3863af73cc4e81ef78ef037417a02031bf272f5ee3e84906f2"
+    },
+    "elapsed_imu_s": 16.57835364341736,
+    "max_tracking_m": 0.20636510765476884,
+    "rms_tracking_m": 0.09043023522670854,
+    "max_east_error_m": 0.16421424004589055,
+    "max_radius_m": 1.364529849473281,
+    "peak_pwm": 0.19351487587913357,
+    "saturated_ticks": 0,
+    "peak_speed_m_s": 0.6659007567767291,
+    "callback_to_publish_ms_p50_p95_p99_max": [
+      6.841503498435486,
+      11.360245752439338,
+      17.09549747189158,
+      22.523314000864048
+    ],
+    "final_error_m": 0.027225209681092453,
+    "final_speed_m_s": 0.17783457308401776,
+    "last_second_max_error_m": 0.12856229188692467,
+    "last_second_mean_speed_m_s": 0.14565376212725456,
+    "outbound_north_m": 0.8656558679212427,
+    "return_north_m": 0.05742305618104858,
+    "hud": "pwm-track-2026-20261230-200637-zdGX.png",
+    "version": "12.0.0.5",
+    "topics": [
+      "/airsim_node/drone_1/gps",
+      "/airsim_node/drone_1/imu/imu",
+      "/airsim_node/initial_pose"
+    ],
+    "image": "sha256:dd9f7fbf868b25f1249d1b44d8517151d1a1ade422ad9a648c628a519dab2192",
+    "base": "fa00128b32a93ce756e811b28f109ce9380d4cda",
+    "peak_logged_rate_rad_s": 0.2644446424692185,
+    "peak_tracking_time_s": 1.9290411472320557
+  }
+]
