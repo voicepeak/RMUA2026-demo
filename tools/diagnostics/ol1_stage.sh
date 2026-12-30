@@ -3,13 +3,13 @@
 set -eo pipefail
 cd "$(dirname "$0")/../.."
 if [[ $# -lt 2 || $# -gt 3 ]]; then
-    echo "Usage: bash tools/diagnostics/ol1_stage.sh SIMULATOR_DIR pwm|vel [seed]" >&2
+    echo "Usage: bash tools/diagnostics/ol1_stage.sh SIMULATOR_DIR pwm|pwm-track|vel [seed]" >&2
     exit 2
 fi
 sim=$(realpath "$1")
 mode=$2
 seed=${3:-123}
-[[ "$mode" == pwm || "$mode" == vel ]] && [[ "$seed" =~ ^[0-9]+$ ]] || exit 2
+[[ "$mode" == pwm || "$mode" == pwm-track || "$mode" == vel ]] && [[ "$seed" =~ ^[0-9]+$ ]] || exit 2
 [[ -x "$sim/Build/LinuxNoEditor/RMUA.sh" && -r "$XAUTHORITY" ]] || exit 2
 exec 9>/tmp/rmua-next-simulator.lock
 flock -n 9 || exit 1
@@ -22,7 +22,11 @@ icd=/usr/share/vulkan/icd.d/nvidia_icd.json
 git rev-parse HEAD > "$run/base.txt"
 docker image inspect "$image" -f '{{.Id}}' > "$run/image.txt"
 sha256sum tools/diagnostics/ol1_stage.sh configs/simulator_settings.json adapters/ros_noetic/pwm_experiment.py > "$run/inputs.sha256" || exit 1
-if [[ $mode == vel ]]; then
+if [[ $mode == pwm-track ]]; then
+    OPENBLAS_NUM_THREADS=1 /usr/bin/python3 -m tools.diagnostics.pwm_migration prepare --out "$run"
+    sha256sum control/trajectory_reference.py tools/diagnostics/pwm_migration.py configs/vehicle_identification.json \
+        control/se3_controller/controller.py control/motor_allocator/allocator.py "$run/probe.npy" >>"$run/inputs.sha256"
+elif [[ $mode == vel ]]; then
     OPENBLAS_NUM_THREADS=1 /usr/bin/python3 -m tools.diagnostics.stage1_vel prepare "$run"
     sha256sum tools/diagnostics/stage1_vel.py evaluation/gate_survey/flight.py "$run/reference.npy" >>"$run/inputs.sha256"
 fi
@@ -58,10 +62,12 @@ docker run --rm --pull never --init --network none --hostname "$(hostname)" \
     /usr/bin/python3 -c "import rospy; from sensor_msgs.msg import Image; rospy.init_node(\"stage_ready\"); rospy.wait_for_message(\"/airsim_node/drone_1/front_left/Scene\", Image, timeout=45)"
     sleep 1
     status=0
-    if [[ $2 == pwm ]]; then
+    if [[ $2 == pwm || $2 == pwm-track ]]; then
+        profile=--departure-probe
+        if [[ $2 == pwm-track ]]; then profile=--trajectory-probe; fi
         /usr/bin/python3 -m evaluation.metrics.hud_capture --run-dir /out >/out/hud.log 2>&1 &
         hud=$!
-        timeout 35 /usr/bin/python3 -m adapters.ros_noetic.pwm_experiment --run-dir /out --hover-seconds 18 --departure-probe --stationary-bootstrap >/out/control.log 2>&1 || status=$?
+        timeout 35 /usr/bin/python3 -m adapters.ros_noetic.pwm_experiment --run-dir /out --hover-seconds 18 "$profile" --stationary-bootstrap >/out/control.log 2>&1 || status=$?
         touch /out/hud_stop
     else
         timeout 240 /usr/bin/python3 -m tools.diagnostics.stage1_vel fly /out >/out/control.log 2>&1 || status=$?

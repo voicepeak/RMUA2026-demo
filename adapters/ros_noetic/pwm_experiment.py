@@ -53,7 +53,21 @@ def run_experiment(run, levels, pulse_seconds, motor_pulses=False, hover_seconds
                    stationary_bootstrap=False,angular_recovery=False,angular_pulse=False,
                    isolated_reference=False,reference_stall_seconds=0.,collective_pulse_pwm=None,
                    angular_pulse_moment=.5,angular_recovery_profile='standard',control_hz=80,
-                   control_stall_seconds=0.,control_stall_stage='before-check',round_trip=False,departure=False):
+                   control_stall_seconds=0.,control_stall_stage='before-check',round_trip=False,departure=False,
+                   trajectory_probe=False):
+    trajectory = None
+    if trajectory_probe:
+        import socket
+        from control.trajectory_reference import bounded_round_trip
+        if (hover_seconds != 18 or control_hz != 80 or not stationary_bootstrap or motor_pulses
+                or step or sensor_fault or gps_bridge or yaw_motion or braking or angular_recovery
+                or angular_pulse or isolated_reference or collective_pulse_pwm is not None
+                or control_stall_seconds or round_trip or departure):
+            raise ValueError('trajectory probe requires its own bounded 18 s PWM scene')
+        if (any(name != 'lo' for _, name in socket.if_nameindex())
+                or not Path('/sim/Build/LinuxNoEditor/RMUA.sh').is_file()):
+            raise RuntimeError('isolated simulator container required')
+        trajectory = bounded_round_trip(np.load(run/'probe.npy', allow_pickle=False))
     if type(control_hz) is not int or control_hz not in (50, 80):
         raise ValueError('experimental control rate must be 50 or 80 Hz')
     if control_stall_seconds not in (0., .15):
@@ -195,7 +209,11 @@ def run_experiment(run, levels, pulse_seconds, motor_pulses=False, hover_seconds
                 if hover_seconds:
                     sim_elapsed = state.metadata.stamp-start_stamp
                     if reference_worker is None:
-                        reference, velocity, acceleration = benchmark_reference(origin, sim_elapsed, step,braking,round_trip,departure)
+                        if trajectory is None:
+                            reference, velocity, acceleration = benchmark_reference(origin, sim_elapsed, step,braking,round_trip,departure)
+                        else:
+                            relative, velocity, acceleration = trajectory.sample(sim_elapsed)
+                            reference = origin + relative
                         yaw_command,yaw_rate = benchmark_yaw(yaw_reference,sim_elapsed,yaw_motion)
                     allow_integral = not previous_saturated
                     phase = 'NORMAL'
@@ -250,6 +268,10 @@ def run_experiment(run, levels, pulse_seconds, motor_pulses=False, hover_seconds
                     details = {'reference': tuple(reference), 'wrench': asdict(wrench),
                                'allocation': asdict(allocation), 'sim_elapsed': sim_elapsed,'supervisor_phase':phase,
                                'yaw_reference':yaw_command,'yaw_rate_reference':yaw_rate}
+                    if trajectory is not None:
+                        if allocation.saturated:
+                            raise RuntimeError('TRAJECTORY_ALLOCATION_SATURATED')
+                        details.update(reference_velocity=tuple(velocity), reference_acceleration=tuple(acceleration))
                     details['angular_pulse_applied']=pulse_this_tick
                     details['rate_gain_scale']=rate_gain_scale
                     details['attitude_gain_scale']=attitude_gain_scale
@@ -311,6 +333,8 @@ def run_experiment(run, levels, pulse_seconds, motor_pulses=False, hover_seconds
                 if delay < -.1:
                     raise RuntimeError('CONTROL_DEADLINE')
                 time.sleep(max(0., delay))
+            if trajectory is not None and (not rows or rows[-1]['sim_elapsed'] < trajectory.duration+1.):
+                raise RuntimeError('TRAJECTORY_INCOMPLETE')
             if collective_pulse is not None and not collective_pulse.sent:
                 raise RuntimeError('COLLECTIVE_EXCITATION_NOT_SENT')
             if control_stall_seconds and control_stall is None:
@@ -366,6 +390,9 @@ def run_experiment(run, levels, pulse_seconds, motor_pulses=False, hover_seconds
               'pulse_seconds': pulse_seconds,
               'stage': 'LOCAL_PWM_CLOSED_LOOP_HOVER' if hover_seconds else 'LOCAL_OPEN_LOOP_IDENTIFICATION',
               'official_result': 'UNKNOWN', 'host_scene_stop_required': True}
+    if trajectory is not None:
+        result.update(stage='LOCAL_PWM_BOUNDED_TRAJECTORY', reference_duration_s=trajectory.duration,
+                      origin_ned=origin.tolist() if rows else None)
     (run/'pwm_summary.json').write_text(json.dumps(result, indent=2)+'\n')
     print(json.dumps(result), flush=True)
     return 0 if rows and fault is None else 2
@@ -388,6 +415,7 @@ def main():
     parser.add_argument('--yaw-motion',action='store_true')
     parser.add_argument('--braking',action='store_true')
     parser.add_argument('--round-trip',action='store_true')
+    parser.add_argument('--trajectory-probe', action='store_true')
     parser.add_argument('--departure-probe',action='store_true')
     parser.add_argument('--stationary-bootstrap',action='store_true')
     parser.add_argument('--angular-recovery',action='store_true')
@@ -447,7 +475,7 @@ def main():
                           args.isolated_reference,args.reference_stall_seconds,args.collective_pulse_pwm,
                           .5 if args.angular_pulse_moment is None else args.angular_pulse_moment,
                           args.angular_recovery_profile,args.control_hz,args.control_stall_seconds,
-                          args.control_stall_stage,args.round_trip,args.departure_probe)
+                          args.control_stall_stage,args.round_trip,args.departure_probe,args.trajectory_probe)
 
 
 if __name__ == '__main__':
