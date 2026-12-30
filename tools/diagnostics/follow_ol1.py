@@ -25,17 +25,19 @@ NOISE = dict(accel_m_s2=.025, gyro_rad_s=.001, gps_m=.03, attitude_rad=.002)
 
 
 class Sensors:
-    """Synthetic IMU at 100 Hz and GPS pose at 10 Hz driving the existing ESKF."""
-    def __init__(self, seed, gravity):
+    """Synthetic IMU at the control rate and GPS pose at 10 Hz for the ESKF."""
+    def __init__(self, seed, gravity, dt=DT):
+        self.dt = dt
+        self.gps_ticks = round(.1/dt)
         self.rng = np.random.default_rng(seed)
         self.gravity = np.array([0., 0., gravity])
         self.filter = ImuGpsEstimator()
 
     def observe(self, frame, tick):
         rot = Rotation.from_quat(frame['quaternion_wxyz'][[1, 2, 3, 0]])
-        stamp = 1. + tick*DT
+        stamp = 1. + tick*self.dt
         noise = lambda key: self.rng.normal(0, NOISE[key], 3)
-        if tick % 10 == 0:
+        if tick % self.gps_ticks == 0:
             position = frame['position'] + noise('gps_m')
             attitude = (rot * Rotation.from_rotvec(noise('attitude_rad'))).as_quat()[[3, 0, 1, 2]]
         if tick == 0:
@@ -43,12 +45,12 @@ class Sensors:
             accel = -self.gravity
             omega = np.zeros(3)
         else:
-            accel = self.previous_rot.inv().apply((frame['velocity']-self.previous_v)/DT - self.gravity)
-            omega = (self.previous_rot.inv()*rot).as_rotvec()/DT
+            accel = self.previous_rot.inv().apply((frame['velocity']-self.previous_v)/self.dt - self.gravity)
+            omega = (self.previous_rot.inv()*rot).as_rotvec()/self.dt
         self.previous_rot = rot
         self.previous_v = frame['velocity'].copy()
         self.filter.propagate(stamp, accel + noise('accel_m_s2'), omega + noise('gyro_rad_s'))
-        if tick % 10 == 0:
+        if tick % self.gps_ticks == 0:
             self.filter.update_gps(stamp, position, attitude)
         return self.filter.snapshot()
 
