@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OL1 · 六赛段三维重建</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0a1623;color:#eef6f9;font:14px/1.6 system-ui,"Noto Sans CJK SC",sans-serif}
+main{height:100dvh;display:grid;grid-template:76px 1fr / minmax(0,1fr) 300px}
+header,nav,.tools,.row,footer{display:flex;align-items:center;gap:8px}
+header{grid-column:1/-1;padding:0 24px;justify-content:space-between;border-bottom:1px solid #253749}
+h1,h2,p{margin:0}h1{font-size:20px}h2{font-size:21px;margin:6px 0}
+small,.note,footer{color:#a2b9ca;font-size:13px}
+button,select{font:inherit;color:#cedee9;background:#14273a;border:1px solid #32495e;padding:6px 12px;border-radius:7px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}button:enabled:hover,select:hover{border-color:#62d7cc}
+button.on{color:#092831;background:#70e4d3;border-color:#70e4d3;font-weight:650}
+section{position:relative;min-height:0;overflow:hidden;background:radial-gradient(ellipse at center,#142c40,#091521)}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.tools,footer{position:absolute;left:20px} .tools{top:18px}footer{bottom:14px;pointer-events:none}
+aside{background:#0f1f30;border-left:1px solid #253749;padding:20px 22px;overflow:auto}
+article{padding:16px 0;border-bottom:1px solid #294053} article:first-child{padding-top:0}
+.row{justify-content:space-between;margin:8px 0}.tag{font-size:12px;color:#73ddcf;letter-spacing:1px}
+b{font-weight:600} .mono{font:14px/1.8 ui-monospace,monospace}
+i{display:inline-block;width:9px;height:9px;margin-right:9px;border-radius:50%}
+label{display:block;margin:8px 0;cursor:pointer}input{accent-color:#70e4d3;vertical-align:middle}
+#tip{position:absolute;display:none;background:#06101ef2;border:1px solid #557289;border-radius:8px;pointer-events:none;white-space:pre;padding:8px 12px;font-size:13px}
+#route{width:100%;margin:6px 0}#info .note{margin-top:9px}
+@media(max-width:950px){main{grid-template:110px minmax(400px,60vh) auto/1fr;height:auto}header{flex-wrap:wrap;justify-content:center;gap:4px;padding:8px}header small{display:none}nav{gap:4px}button{padding:5px 8px;font-size:13px}aside{border-top:1px solid #294053} .tools,footer{left:10px}footer{font-size:11px}}
+</style>
+<main>
+<header><div><h1>OL1 · 六赛段三维重建</h1><small>RMUA 2026　/　12.0.0.5　/　离线几何核对</small></div><nav id="stages"></nav></header>
+<section>
+<canvas id="map" aria-label="OL1 正交投影地图"></canvas>
+<div class="tools"><button id="fit">重置视角</button><button id="top">俯视</button><button id="tilt">斜视</button><button id="hub">枢纽特写</button></div>
+<footer>拖动旋转　·　滚轮缩放　·　Shift 拖动平移　·　指向节点查看坐标</footer>
+<div id="tip"></div>
+</section>
+<aside>
+<article id="info"></article>
+<article><div class="tag">单路检查</div><select id="route" aria-label="选择单条路线"></select>
+<div class="row"><button id="factory">工厂特写</button><button id="save">下载 JSON</button></div></article>
+<article>
+<div class="row"><b>显示位置</b><select id="position" aria-label="显示位置"><option value="roots">组件根节点</option><option value="enter">TriggerEnter</option></select></div>
+<label><input type="checkbox" id="branches" checked> 工厂支路与候选范围</label>
+<label><input type="checkbox" id="height" checked> 高度放大 2 倍</label>
+<div id="legend"></div>
+</article>
+<article class="note">UE 世界坐标，单位为米。静态触发区中心与门洞中心的关系待验证。虚线只标出枢纽缺口，工厂内部路径未知。图中几何仅供离线分析。</article>
+</aside>
+</main>
+<script>
+const scene=/*SCENE*/null;
+if(!scene){ document.querySelector("main").textContent="请使用重建脚本生成的 index.html 打开地图。"; }else{
+const $=id=>document.getElementById(id), cv=$('map'), ctx=cv.getContext('2d');
+const cyan='#61e0d4', blue='#78a7ff', gold='#ffba68', pink='#ee8ab3';
+const ids=Object.keys(scene.routes).map(Number);
+let factoryIndex=0,stage=0,solo=0,yaw=-.23,pitch=.90,zoom=1,pan=[0,0],focus=null,targets=[],drag=null;
+const all=()=>solo?[solo]:stage?scene.stages[stage-1].legs.map(g=>g.route):ids;
+function spline(a,b,t){
+ return a.p.map((x,i)=>(1-t)**2*((1+2*t)*x+t*a.leave[i])+t*t*((3-2*t)*b.p[i]+(t-1)*b.arrive[i]));
+}
+const lines={};
+for(const i of ids){
+ const r=scene.routes[i],p=lines[i]=[];
+ r.knots.slice(1).forEach((b,j)=>{for(let k=0;k<80;k++)p.push(spline(r.knots[j],b,k/80))});
+ p.push(r.knots.at(-1).p);
+ $('route').add(new Option('R'+i+'   ·   '+r.name+'　/　'+r.roots.length+' 项',i));
+}
+$('route').insertBefore(new Option('选择路线…','0'),$('route').firstChild);
+function select(s,n=0){
+ stage=s;solo=n;factoryIndex=0;focus=null;zoom=1;pan=[0,0];$('route').value=solo;
+ [...$('stages').children].forEach((b,i)=>b.classList.toggle('on',!solo&&stage===i));
+ const ids=all(),r=scene.routes[ids[0]],g=scene.stages[stage-1];
+ const row=(k,v)=>'<div class="row"><span>'+k+'</span><b class="mono">'+v+'</b></div>';
+ let title=solo?'R'+solo+' · '+r.name:stage?'R'+ids[0]+' → R'+ids[1]:'12 条主路 · 24 条支路';
+ let text='<div class="tag">'+(solo?'单路视图':stage?'第 '+stage+' 赛段':'全图概览')+'</div><h2>'+title+'</h2>';
+ const count=ids.reduce((a,i)=>a+scene.routes[i].roots.length,0);
+ text+=row('主路样条',ids.reduce((a,i)=>a+scene.routes[i].length_m,0).toFixed(1)+' m')+row('主路根节点',count);
+ if(g){
+  text+=row('枢纽缺口直线距离',g.hub_chord_m.toFixed(1)+' m')+row('巡检涉及路线',g.factory_routes.map(i=>'R'+i).join(' / ')||'无');
+  text+='<p class="note">'+(stage===1?'初始队列已观测。':'按赛段参数推定，队列待验证。')+'主路长度未计枢纽和巡检绕行。</p>';
+ }else if(solo){
+  text+=row('最大曲线偏差',(r.max_error_m*100).toFixed(2)+' cm')+row('两侧支路节点',['I','O'].map(t=>scene.sides[r.name+'_'+t].roots.length).join(' / '));
+ }else{text+=row('支路根节点',scene.checks.side_count)+row('最大曲线偏差',(100*scene.checks.max_root_curve_m).toFixed(2)+' cm')}
+ $('info').innerHTML=text;
+ $('legend').innerHTML=[[cyan,stage?'入枢纽主路':solo?'主路':'R1–6'],...(!solo?[[blue,stage?'出枢纽主路':'R7–12']]:[]),[gold,'工厂与支路'],[pink,'枢纽缺口']].map(([c,k])=>'<div><i style="background:'+c+'"></i>'+k+'</div>').join('');
+ $('factory').disabled=!solo&&(!g||!g.factory_routes.length);
+ $('factory').textContent=g?.factory_routes.length>1?'轮换工厂特写':'工厂特写';
+ draw();
+}
+function draw(){
+ const w=cv.clientWidth,h=cv.clientHeight,d=devicePixelRatio||1;
+ if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+ ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);targets=[];$('tip').style.display='none';
+ const selected=all(),g=scene.stages[stage-1],ex=$('height').checked?2:1,field=$('position').value;
+ const rot=([x,y,z])=>[x*Math.cos(yaw)-y*Math.sin(yaw),-(x*Math.sin(yaw)+y*Math.cos(yaw))*Math.sin(pitch)-z*ex*Math.cos(pitch)];
+ const fit=selected.flatMap(i=>lines[i].map(rot));
+ const bounds=i=>[Math.min(...fit.map(p=>p[i])),Math.max(...fit.map(p=>p[i]))];
+ const [l,r]=bounds(0),[t,b]=bounds(1),center=focus?rot(focus):[(l+r)/2,(t+b)/2];
+ const scale=zoom*(focus?Math.min(w,h)/310:Math.min((w-112)/(r-l),(h-164)/(b-t)));
+ const project=p=>rot(p).map((v,i)=>(v-center[i])*scale+pan[i]+(i?h/2+10:w/2));
+ function line(points,color,width=1,dash=[]){
+  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();
+  points.forEach((p,i)=>{const [x,y]=project(p);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)});
+  ctx.stroke();ctx.setLineDash([]);
+ }
+ function label(p,txt,color,dy=-13){
+  const [x,y]=project(p);ctx.font='600 12px system-ui';ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='#0c1c2c';
+  ctx.strokeText(txt,x,y+dy);ctx.fillStyle=color;ctx.fillText(txt,x,y+dy);
+ }
+ function dot(p,color,size,txt){
+  const [x,y]=project(p);ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,size,0,Math.PI*2);ctx.fill();
+  targets.push({x,y,txt:txt+'\n'+p.map(v=>v.toFixed(2)).join('   ')+' m'});
+ }
+ function arrow(p,q,color){
+  const [x,y]=project(p),[u,v]=project(q),a=Math.atan2(v-y,u-x);
+  ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(8,0);ctx.lineTo(-6,-5);ctx.lineTo(-3,0);ctx.lineTo(-6,5);ctx.closePath();ctx.fill();ctx.restore();
+ }
+ for(let i=-1000;i<=2000;i+=100){
+  line([[i,-1000,0],[i,1000,0]],'#68859d25');line([[-500,i,0],[1900,i,0]],'#68859d25');
+ }
+ if(stage||solo)for(const i of ids)if(!selected.includes(i))line(lines[i],'#6786a33a',1.5);
+ for(const [j,id] of selected.entries()){
+  const a=scene.routes[id],c=(stage?j:!solo&&id>6)?blue:cyan,pts=lines[id];
+  line(pts,c+'28',7);line(pts,c,1.6);
+  a[field].forEach((p,i)=>dot(p,c,stage||solo?3.2:2.3,'R'+id+'  /  '+i+(i===a.arrows.ArrowIn?'  ArrowIn':i===a.arrows.ArrowOut?'  ArrowOut':'')));
+  if(stage){const k=Math.floor(pts.length*.44);arrow(pts[k],pts[k+(j?-1:1)],c)}
+  if($('branches').checked&&(!g||g.factory_routes.includes(id))){
+   for(const suffix of ['I','O']){
+    const s=scene.sides[a.name+'_'+suffix],branch=s[field];
+    line(branch,gold,1.6);
+    branch.forEach((p,i)=>dot(p,gold,2.4,s.name+'  /  '+i));
+    if(stage){
+     const order=g.legs[j].inspection_branches.find(b=>b.name===s.name).indices;
+     const k=Math.floor((order.length-1)/2);arrow(branch[order[k]],branch[order[k+1]],gold);
+    }
+   }
+   if(stage||solo)for(const index of Object.values(a.arrows))dot(a[field][index],gold,4,'R'+id+' / '+index+(index===a.arrows.ArrowIn?'  ArrowIn':'  ArrowOut'));
+   const [x,y,z]=a.factory,[dx,dy,dz]=a.factory_half_m,[,,q,u]=a.factory_xyzw;
+   const corners=[];
+   for(const height of [-dz,dz]){
+    const face=[[-dx,-dy],[dx,-dy],[dx,dy],[-dx,dy]].map(([v,w])=>[x+(1-2*q*q)*v-2*q*u*w,y+2*q*u*v+(1-2*q*q)*w,z+height]);
+    line([...face,face[0]],gold+'aa');corners.push(face);
+   }
+   corners[0].forEach((p,k)=>line([p,corners[1][k]],gold+'aa'));
+   dot(a.factory,gold,3,'R'+id+' 工厂范围中心');
+   if(stage||solo)label(a.factory,'工厂 R'+id,gold,-22);
+  }
+  dot(a.port,'#fff',3.6,'R'+id+' 端口范围中心');
+  label(a.port,(stage?(j?'终端  ':'起端  '):'')+'R'+id,c);
+ }
+ if(g){line(g.hub_gap,pink,2,[6,5]);label(g.hub_gap[0].map((v,i)=>(v+g.hub_gap[1][i])/2),g.hub_chord_m.toFixed(1)+' m',pink)}
+ const m=[1,2,5,10,20,50,100,200,500].filter(v=>v*scale<115).at(-1)||1;
+ ctx.strokeStyle='#a7bccc';ctx.lineWidth=1.3;ctx.strokeRect(20,h-52,m*scale,3);ctx.fillStyle='#b3cada';ctx.textAlign='left';ctx.font='12px system-ui';ctx.fillText(m+' m',20,h-59);
+}
+for(let i=0;i<=6;i++){
+ const b=document.createElement('button');b.textContent=i?'段 '+i:'全图';b.onclick=()=>select(i);$('stages').appendChild(b);
+}
+$('route').onchange=e=>select(0,+e.target.value);
+$('fit').onclick=()=>{yaw=-.23;pitch=.90;select(stage,solo)};
+$('top').onclick=()=>{pitch=Math.PI/2;yaw=0;draw()};
+$('tilt').onclick=()=>{pitch=.65;yaw=-.4;draw()};
+$('hub').onclick=()=>{focus=[665,-90,148];zoom=1;pan=[0,0];draw()};
+$('factory').onclick=()=>{const r=solo||scene.stages[stage-1].factory_routes[factoryIndex++%scene.stages[stage-1].factory_routes.length];focus=scene.routes[r].factory;zoom=1;pan=[0,0];$('branches').checked=true;draw()};
+for(const id of ['height','branches','position'])$(id).onchange=draw;
+$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(scene)],{type:'application/json'}));a.download='OL1.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
+cv.onlostpointercapture=()=>drag=null;
+cv.onpointermove=e=>{
+ if(drag){
+  const dx=e.clientX-drag[0],dy=e.clientY-drag[1];drag=[e.clientX,e.clientY];
+  if(e.shiftKey)pan=[pan[0]+dx,pan[1]+dy];
+  else{yaw+=dx*.007;pitch=Math.max(.08,Math.min(Math.PI/2,pitch+dy*.006))}
+  draw();return;
+ }
+ const tip=$('tip'),x=e.offsetX,y=e.offsetY;
+ let hit=null,best=11;
+ for(const t of targets){const dist=Math.hypot(x-t.x,y-t.y);if(dist<=best){hit=t;best=dist}}
+ tip.style.display=hit?'block':'none';
+ if(hit){tip.textContent=hit.txt;tip.style.left=Math.min(x+12,cv.clientWidth-235)+'px';tip.style.top=Math.max(4,y-72)+'px'}
+};
+cv.onpointerleave=()=>$('tip').style.display='none';
+cv.onwheel=e=>{e.preventDefault();const z=Math.max(.4,Math.min(24,zoom*Math.exp(-e.deltaY*.0016)));
+ pan=pan.map((p,i)=>{const a=i?e.offsetY-cv.clientHeight/2-10:e.offsetX-cv.clientWidth/2;return a+(p-a)*z/zoom});zoom=z;draw()};
+window.onresize=draw;select(0);
+}
+</script>
+</html>
