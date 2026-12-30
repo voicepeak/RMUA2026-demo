@@ -93,6 +93,19 @@ class CameraPreviewTests(unittest.TestCase):
         np.testing.assert_allclose(compensate_drag(np.zeros(3), R@v, R),
                                    R@compensate_drag(np.zeros(3), v, np.eye(3)))
 
+    def test_missing_stereo_does_not_count_as_visibility(self):
+        from tools.diagnostics.stage1_view import longest_window
+        t = np.array([0.,.1,.2,.41,.51,.61,.71])
+        self.assertAlmostEqual(longest_window(t, np.ones(len(t), dtype=bool), .15), .3)
+        self.assertAlmostEqual(longest_window(t, np.array([1,0,1,1,0,1,1],dtype=bool), .15), .1)
+
+    def test_horizontal_overlap_ignores_only_vertical_clipping(self):
+        from tools.diagnostics.stage1_view import horizontal_overlap
+        camera = SimpleNamespace(fx=50., cx=50., width=100, body_to_optical=lambda p: p)
+        optical = np.array([[0., 100., 1.], [-1., 0., 1.], [1., 0., 1.],
+                            [0., 0., 0.], [0., 0., -1.]])
+        np.testing.assert_array_equal(horizontal_overlap(camera, optical), [1, 1, 0, 0, 0])
+
     def test_only_capture_identified_simulator_window(self):
         from evaluation.metrics.stage_hud import simulator_window
         line = ' 0xA2 "RMUA  ": ("RMUA-Linux-Shipping" "RMUA-Linux-Shipping")  1280x720+0+0'
