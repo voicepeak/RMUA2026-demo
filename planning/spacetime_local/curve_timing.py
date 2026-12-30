@@ -13,7 +13,7 @@ class CurveTiming:
     and the actual response separately before using a profile.
     """
 
-    def __init__(self, curve, cruise, accel=1.35, spacing=.1, smooth_s=.4):
+    def __init__(self, curve, cruise, accel=1.35, spacing=.1, smooth_s=.4, *, vertical_limit=None, drag_per_m=0.):
         if not all(math.isfinite(v) and v > 0 for v in (cruise, accel, spacing, smooth_s)):
             raise ValueError('positive timing parameters required')
         self.path, self.stations = curve.path, curve.stations
@@ -29,6 +29,16 @@ class CurveTiming:
         curvature = np.linalg.norm(np.cross(tangent, self.path(u, 2)), axis=1)/scale**3
         # Reserve some tangential authority even at the curvature limit.
         v2 = np.minimum(cruise**2, .94*accel/np.maximum(curvature, 1e-12))
+        if vertical_limit is not None:
+            if not math.isfinite(vertical_limit) or vertical_limit <= 0:
+                raise ValueError("invalid vertical speed limit")
+            slope = np.abs(tangent[:, 2])/scale
+            v2 = np.minimum(v2, (vertical_limit/np.maximum(slope, 1e-9))**2)
+        if not math.isfinite(drag_per_m) or drag_per_m < 0:
+            raise ValueError("invalid drag coefficient")
+        if drag_per_m:
+            # Quadratic drag consumes part of the thrust budget even at cruise.
+            v2 = np.minimum(v2, .97*accel/np.hypot(curvature, drag_per_m))
         v2[[0, -1]] = 0.
         # For each interval budget the normal component at the larger curvature
         # and the maximum reachable speed. Propagate braking limits in reverse.
@@ -39,6 +49,9 @@ class CurveTiming:
             for i, (length, k) in enumerate(zip(ds[::direction], bend[::direction])):
                 normal = k*(w[i] + 2*accel*length)
                 tangential = math.sqrt(max(0., accel**2-normal**2))
+                if drag_per_m and direction == 1:
+                    # Do not credit drag as extra braking authority.
+                    tangential = max(0., tangential-drag_per_m*(w[i]+2*accel*length))
                 w[i+1] = min(w[i+1], w[i] + 2*tangential*length)
         v = np.sqrt(np.maximum(0., v2))
         if np.any(v[1:]+v[:-1] <= 0.):
