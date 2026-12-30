@@ -15,10 +15,11 @@ from PIL import Image
 from evaluation.gate_survey.analysis import analyze, crossings, ocr, position_at
 from evaluation.gate_survey.capture import Capture, Preview, camera_image, screenshot, window_id
 from evaluation.gate_survey.flight import (
-    HighSpeedVelocityCommand, motion, overspeed, send, ZERO,
+    Flight, HighSpeedVelocityCommand, flight_limit, motion, overspeed, send, ZERO,
 )
 from control.pwm_publisher.guard import CommandGuard
 from estimation.clock import SensorClock
+from rl_policy.runtime.vel_output import VelOutput
 
 
 def hud(*scores):
@@ -100,6 +101,77 @@ class GateSurveyTests(unittest.TestCase):
         self.assertTrue(send(out, sensors, CommandGuard(0), 0, sample, raw, values,
                              command_type=HighSpeedVelocityCommand))
         out.publish.assert_called_once_with(sample.metadata, 0, (20., 0., 0., 0.), stop=False)
+
+    def test_isolated_direct_mode_publishes_full_climb_and_emergency_stop(self):
+        flight = Flight(None, high_speed=True, monitor_flight_limits=True)
+        values = motion({'w', 'space'}, high_speed=True, vertical_speed=flight.vertical_speed)
+        self.assertEqual(values, (20., 0., 20., 0.))
+        self.assertEqual(motion({'shift_l', 'c'}, high_speed=True, vertical_speed=flight.vertical_speed),
+                         (0., 0., -.25, 0.))
+        now = time.monotonic()
+        clock = SensorClock()
+        clock.observe(1., now)
+        sensors = NS(clock=clock, lock=threading.Lock(), fault=None)
+        sample = NS(metadata=NS(stamp=1., epoch=0))
+        raw = {'imu_callback_arrival_wall_monotonic': now}
+        publisher = Mock()
+        publisher.get_num_connections.return_value = 1
+        rospy = NS(Time=NS(from_sec=lambda stamp: stamp))
+        out = VelOutput(rospy, lambda: NS(header=NS()), publisher, Mock(), acceleration=flight.acceleration)
+        with self.assertRaises(ValueError):
+            send(out, sensors, CommandGuard(0), 0, sample, raw, values,
+                 command_type=HighSpeedVelocityCommand)
+        self.assertTrue(send(out, sensors, CommandGuard(0), 0, sample, raw, values,
+                             command_type=flight.command_type))
+        self.assertTrue(send(out, sensors, CommandGuard(0), 1, sample, raw, ZERO,
+                             command_type=flight.command_type, stop=True))
+        move, brake = [call.args[0] for call in publisher.publish.call_args_list]
+        self.assertEqual((move.vx, move.vz, move.va, move.stop), (20., 20., 8, 0))
+        self.assertEqual((brake.vx, brake.vy, brake.vz, brake.yawRate, brake.va, brake.stop),
+                         (0., 0., 0., 0., 8, 1))
+
+    def test_high_speed_exit_records_trigger_sample(self):
+        sample = NS(metadata=NS(stamp=2.), orientation_wxyz=(1., 0., 0., 0.),
+                    velocity_ned=(9.46, 0., -1.), angular_velocity_body=(0., 0., 0.))
+        self.assertIsNone(flight_limit(sample, high_speed=True))
+        self.assertEqual(flight_limit(sample)['exceeded'], ['speed'])
+        sample.orientation_wxyz = (math.cos(.18), 0., math.sin(.18), 0.)
+        event = flight_limit(sample, high_speed=True)
+        self.assertEqual(event['exceeded'], ['tilt'])
+        self.assertEqual(event['stamp'], 2.)
+        self.assertAlmostEqual(event['tilt_degrees'], math.degrees(.36))
+        self.assertAlmostEqual(event['horizontal_speed_m_s'], 9.46)
+
+    def test_isolated_monitor_keeps_first_sample_for_each_limit(self):
+        sample = NS(metadata=NS(stamp=2.), orientation_wxyz=(1., 0., 0., 0.),
+                    velocity_ned=(6.6, 0., -.6), angular_velocity_body=(0., 0., 1.63))
+        protected = Flight(None, high_speed=True)
+        with self.assertRaisesRegex(RuntimeError, 'FLIGHT_LIMIT'):
+            protected._check_flight_limits(sample)
+        self.assertEqual(protected.limit_event['exceeded'], ['angular_speed'])
+
+        monitor = Flight(None, high_speed=True, monitor_flight_limits=True)
+        monitor._check_flight_limits(sample)
+        sample.metadata.stamp = 3.
+        sample.velocity_ned = (23., 0., 0.)
+        monitor._check_flight_limits(sample)
+        self.assertIsNone(monitor.limit_event)
+        self.assertEqual(monitor.observed_flight_limits['angular_speed']['stamp'], 2.)
+        self.assertEqual(monitor.observed_flight_limits['speed']['stamp'], 3.)
+
+    def test_practice_pause_disarms_without_exiting(self):
+        flight = Flight(None, high_speed=True, monitor_flight_limits=True, pause_on_sensor_loss=True)
+        flight.active = flight.ready = True
+        flight.arm.set()
+        flight.intent = (1., (20., 0., 0., 0.))
+        flight.sent = 5
+        flight._pause_control('STATE_DEGRADED', 2.)
+        flight._pause_control('STALE_IMU', 3.)
+        self.assertFalse(flight.stop.is_set())
+        self.assertFalse(flight.active or flight.ready or flight.arm.is_set())
+        self.assertEqual(flight.intent, (3., ZERO))
+        self.assertEqual(flight.pause_reason, 'STALE_IMU')
+        self.assertEqual(flight.sensor_pauses, [dict(reason='STATE_DEGRADED', host=2., commands=5)])
 
     def test_crop_targets_only_unambiguous_simulator(self):
         with patch('evaluation.gate_survey.capture.subprocess.run') as run:

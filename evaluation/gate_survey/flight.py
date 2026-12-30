@@ -12,11 +12,14 @@ from control.pwm_publisher.guard import CommandGuard
 from control.vel_benchmark.controller import VelocityCommand
 from estimation.geometry import rotation
 from interfaces.contracts import Health
-from rl_policy.runtime.vel_output import VelOutput
+from rl_policy.runtime.vel_output import VEL_ACCELERATION, VelOutput
 
 ZERO = (0., 0., 0., 0.)
 HIGH_SPEED_HORIZONTAL = 20.
 HIGH_SPEED_OVERSPEED = 22.
+HIGH_SPEED_ACCELERATION = 2
+DIRECT_ACCELERATION = 8
+HIGH_SPEED_ARM_WAIT = 120.
 BASE_OVERSPEED = 4.
 
 
@@ -90,8 +93,21 @@ def send(out, sensors, guard, seq, state, raw, values, *, command_type=VelocityC
 
 
 class Flight:
-    def __init__(self, capture):
+    def __init__(self, capture, *, high_speed=False, monitor_flight_limits=False, pause_on_sensor_loss=False):
         self.capture = capture
+        self.high_speed = high_speed
+        self.monitor_flight_limits = monitor_flight_limits
+        self.pause_on_sensor_loss = pause_on_sensor_loss
+        if monitor_flight_limits:
+            self.command_type = DirectVelocityCommand
+            self.acceleration = DIRECT_ACCELERATION
+        elif high_speed:
+            self.command_type = HighSpeedVelocityCommand
+            self.acceleration = HIGH_SPEED_ACCELERATION
+        else:
+            self.command_type = VelocityCommand
+            self.acceleration = VEL_ACCELERATION
+        self.vertical_speed = DirectVelocityCommand.vertical_limit if monitor_flight_limits else 1.
         self.intent = (0., ZERO)
         self.arm = threading.Event()
         self.stop = threading.Event()
@@ -99,6 +115,10 @@ class Flight:
         self.state = None
         self.ready = self.active = False
         self.error = None
+        self.pause_reason = None
+        self.sensor_pauses = []
+        self.limit_event = None
+        self.observed_flight_limits = {}
         self.reason = 'operator_exit'
         self.sent = 0
 
@@ -111,6 +131,24 @@ class Flight:
         finally:
             self.active = False
             self.stop.set()
+
+    def _check_flight_limits(self, state):
+        event = flight_limit(state, high_speed=self.high_speed)
+        if not event:
+            return
+        if not self.monitor_flight_limits:
+            self.limit_event = event
+            raise RuntimeError('FLIGHT_LIMIT')
+        for limit in event['exceeded']:
+            self.observed_flight_limits.setdefault(limit, event)
+
+    def _pause_control(self, reason, tick):
+        if self.pause_reason is None:
+            self.sensor_pauses.append(dict(reason=reason, host=tick, commands=self.sent))
+        self.pause_reason = reason
+        self.active = self.ready = False
+        self.arm.clear()
+        self.intent = (tick, ZERO)
 
     def _run(self, stack):
         import rosgraph
@@ -140,6 +178,8 @@ class Flight:
             if self.capture.fault:
                 raise RuntimeError(self.capture.fault)
             if time.monotonic() > deadline:
+                if self.high_speed and self.ready:
+                    raise RuntimeError('Not armed within 120 s after the simulator was ready.')
                 raise RuntimeError('Not armed within 25 s. Check IMU/GPS, stereo, HUD and Enter.')
             try:
                 state, _ = sensors.read()
@@ -149,6 +189,8 @@ class Flight:
                 continue
             self.state = state
             if state.health == Health.OK and min(self.capture.count.values()) >= 2:
+                if self.high_speed and not self.ready:
+                    deadline = time.monotonic() + HIGH_SPEED_ARM_WAIT
                 self.ready = True
                 if self.arm.is_set():
                     break
@@ -158,7 +200,7 @@ class Flight:
         audit(False)
         sensors.seal_precontrol()
         stream = stack.enter_context((self.capture.run/'trajectory.jsonl').open('x', buffering=1))
-        out = VelOutput.open(stack, rospy, audit)
+        out = VelOutput.open(stack, rospy, audit, acceleration=self.acceleration)
         guard = CommandGuard(state.metadata.epoch, minimum_period=.012)
         deadline = time.monotonic() + 200.
         self.active = True
@@ -168,14 +210,35 @@ class Flight:
             if tick >= deadline:
                 self.reason = 'duration_limit'
                 self.stop.set()
-            state, raw = sensors.read()
+            if self.stop.is_set() and not self.active:
+                return
+            try:
+                state, raw = sensors.read()
+            except RuntimeError as exc:
+                if not self.pause_on_sensor_loss or str(exc) != 'STALE_IMU' or self.capture.fault:
+                    raise
+                self._pause_control(str(exc), tick)
+                self.stop.wait(.025)
+                continue
             self.state = state
             if state.health != Health.OK:
-                raise RuntimeError('STATE_' + state.health.value)
-            if (rotation(state.orientation_wxyz)[2, 2] < math.cos(.35)
-                    or math.hypot(*state.velocity_ned) > 4.
-                    or math.hypot(*state.angular_velocity_body) > 1.):
-                raise RuntimeError('FLIGHT_LIMIT')
+                reason = 'STATE_' + state.health.value
+                if not self.pause_on_sensor_loss or self.capture.fault:
+                    raise RuntimeError(reason)
+                self._pause_control(reason, tick)
+                self.stop.wait(.025)
+                continue
+            if not self.active:
+                if self.capture.fault:
+                    raise RuntimeError(self.capture.fault)
+                self.ready = self.capture.fresh(tick, state.metadata.stamp)
+                if not self.ready or not self.arm.is_set():
+                    self.stop.wait(.025)
+                    continue
+                self.sensor_pauses[-1]['resumed_host'] = tick
+                self.pause_reason = None
+                self.active = True
+            self._check_flight_limits(state)
             heartbeat, values = self.intent
             if self.capture.fault:
                 self.error = self.capture.fault
@@ -183,13 +246,15 @@ class Flight:
             if (self.stop.is_set() or tick-heartbeat > .15 or
                     not self.capture.fresh(tick, state.metadata.stamp)):
                 values = ZERO
-            if send(out, sensors, guard, self.sent, state, raw, values):
+            brake = self.monitor_flight_limits and values == ZERO
+            if send(out, sensors, guard, self.sent, state, raw, values,
+                    command_type=self.command_type, stop=brake):
                 self.sent += 1
                 meta = state.metadata
                 print(json.dumps(dict(host=raw['imu_callback_arrival_wall_monotonic'],
                                       stamp=meta.stamp, epoch=meta.epoch, health=state.health.value,
                                       ned=state.position_ned, velocity=state.velocity_ned,
-                                      wxyz=state.orientation_wxyz, vel_cmd=values,
+                                      wxyz=state.orientation_wxyz, vel_cmd=values, vel_stop=brake,
                                       publish_host=guard.last_wall)), file=stream)
                 if self.stop.is_set() and values == ZERO:
                     neutral += 1
