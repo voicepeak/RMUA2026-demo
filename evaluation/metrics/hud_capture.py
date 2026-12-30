@@ -13,15 +13,19 @@ def decode_xwd(data):
     if len(data) < 100:
         raise ValueError('short XWD header')
     h = struct.unpack('>25I', data[:100])
-    header, version, fmt, depth, width, height, _, byte_order, _, _, _, bits, stride, visual, red, green, blue, _, _, colors = h[:20]
-    if (version != 7 or fmt != 2 or depth != 24 or byte_order != 0 or bits != 32
+    (header, version, fmt, depth, width, height, _, byte_order, _, _, _, bits,
+     stride, visual, red, green, blue, _, _, colors) = h[:20]
+    if (version != 7 or fmt != 2 or (depth, bits) not in ((24, 24), (24, 32), (32, 32))
+            or byte_order != 0
             or visual not in (4, 5) or (red, green, blue) != (0xff0000, 0xff00, 0xff)
-            or not 255 <= width <= 4096 or not 320 <= height <= 4096 or stride < width*4):
-        raise ValueError('unsupported XWD format')
+            or not 255 <= width <= 4096 or not 320 <= height <= 4096 or stride < width * (bits // 8)):
+        raise ValueError(f'unsupported XWD format: {width}x{height}, depth={depth}, '
+                         f'bits={bits}, format={fmt}, byte_order={byte_order}, visual={visual}')
     offset = header + colors*12
     if header < 100 or len(data) < offset + stride*height:
         raise ValueError('truncated XWD pixels')
-    return Image.frombytes('RGB', (width, height), data[offset:offset+stride*height], 'raw', 'BGRX', stride, 1)
+    raw_mode = 'BGR' if bits == 24 else 'BGRX'
+    return Image.frombytes('RGB', (width, height), data[offset:offset+stride*height], 'raw', raw_mode, stride, 1)
 
 
 def capture(run):

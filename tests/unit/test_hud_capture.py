@@ -25,8 +25,23 @@ class HudCaptureTests(unittest.TestCase):
         self.assertEqual(image.size,(255,320))
         self.assertEqual(image.getpixel((0,0)),(1,2,3))
         with self.assertRaises(ValueError): decode_xwd(data[:-1])
+        h[3]=32
+        self.assertEqual(decode_xwd(struct.pack('>25I',*h)+data[100:]).getpixel((0,0)),(1,2,3))
         h[7]=1
         with self.assertRaises(ValueError): decode_xwd(struct.pack('>25I',*h)+data[100:])
+
+    def test_decodes_packed_24_bit_pixels_with_row_padding(self):
+        width, height, stride = 255, 320, 768
+        header = [104, 7, 2, 24, width, height, 0, 0, 32, 0, 32, 24, stride,
+                  5, 0xff0000, 0xff00, 0xff, 8, 256, 1, width, height, 0, 0, 0]
+        first = bytes([3, 2, 1])*width + bytes([250, 250, 250])
+        rest = bytes([30, 20, 10])*width + bytes([240, 240, 240])
+        data = struct.pack('>25I', *header) + b'HUD\0' + bytes(12) + first + rest*(height-1)
+        image = decode_xwd(data)
+        self.assertEqual(image.getpixel((width-1, 0)), (1, 2, 3))
+        self.assertEqual(image.getpixel((0, 1)), (10, 20, 30))
+        with self.assertRaisesRegex(ValueError, 'truncated'):
+            decode_xwd(data[:-1])
 
 
 if __name__ == '__main__': unittest.main()
