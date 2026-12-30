@@ -1,0 +1,1150 @@
+{
+  "status": "offline diagnostic, partial static surfaces, no official score",
+  "platform": "dea2162bd9cb18a7c962828121f42eb1a707a548",
+  "script_sha256": "4653c2a157143934ec3fea2934f59041bedcc69478ee3b4c1ec964f35303e641",
+  "scene_sha256": "05a57f9127bc232545ac37a3a47ccf439b6da5503ae459873ed411558091313e",
+  "origin_ue_cm": [
+    0.008,
+    0.001,
+    -7.0
+  ],
+  "radius_m": 0.25,
+  "meshes": {
+    "Segment_Half": 12,
+    "Segment": 471,
+    "Building_Factory_Factory": 12,
+    "Building_Junction_2_Building_Junction_2": 1,
+    "Building_Port": 12
+  },
+  "excluded_building_components": 8657,
+  "physics": {
+    "params": {
+      "mass": 0.9,
+      "inertia": [
+        0.0046890742,
+        0.0069312,
+        0.010421166
+      ],
+      "arm_radius": 0.18,
+      "max_thrust": 12.0,
+      "max_reaction_torque": 0.16,
+      "motor_tau": 0.01,
+      "gravity": 9.80665,
+      "linear_drag": 0.0,
+      "angular_drag": 0.0
+    },
+    "pwm": [
+      0.1838746875,
+      0.1838746875,
+      0.1838746875,
+      0.1838746875
+    ],
+    "initial_ned_m": [
+      12.491342469340358,
+      -0.03951412338430738,
+      -2.728938824833964
+    ],
+    "trials": {
+      "along": {
+        "initial_velocity": [
+          5,
+          0,
+          0
+        ],
+        "elapsed_s": 2.9999999999999973,
+        "final_ned_m": [
+          27.49134246933972,
+          -0.03951412338430738,
+          -2.728938824833964
+        ],
+        "collision": null,
+        "entries": [
+          {
+            "track": "1_1",
+            "index": 31,
+            "fraction": 0.058997255988502785,
+            "time_s": 2.2151474931399715
+          }
+        ],
+        "ambiguous": []
+      },
+      "sideways": {
+        "initial_velocity": [
+          0,
+          5,
+          0
+        ],
+        "elapsed_s": 1.0225000000000002,
+        "final_ned_m": [
+          12.491342469340358,
+          5.072985876615672,
+          -2.728938824833964
+        ],
+        "collision": {
+          "kind": "static_candidate",
+          "actor": "BP_Segment_Rot_C_242",
+          "component": null,
+          "mesh": "Segment"
+        },
+        "entries": [],
+        "ambiguous": []
+      }
+    }
+  },
+  "surface_tests": {
+    "1_1": {
+      "chords": 32,
+      "touched": []
+    },
+    "2_1": {
+      "chords": 30,
+      "touched": []
+    },
+    "3_1": {
+      "chords": 29,
+      "touched": []
+    },
+    "4_1": {
+      "chords": 31,
+      "touched": []
+    },
+    "5_1": {
+      "chords": 27,
+      "touched": []
+    },
+    "6_1": {
+      "chords": 28,
+      "touched": []
+    },
+    "1_2": {
+      "chords": 32,
+      "touched": []
+    },
+    "6_2": {
+      "chords": 29,
+      "touched": []
+    },
+    "5_2": {
+      "chords": 25,
+      "touched": []
+    },
+    "4_2": {
+      "chords": 30,
+      "touched": []
+    },
+    "3_2": {
+      "chords": 28,
+      "touched": []
+    },
+    "2_2": {
+      "chords": 30,
+      "touched": []
+    },
+    "1_1_I": {
+      "chords": 4,
+      "touched": []
+    },
+    "1_1_O": {
+      "chords": 3,
+      "touched": []
+    },
+    "2_1_I": {
+      "chords": 7,
+      "touched": []
+    },
+    "2_1_O": {
+      "chords": 5,
+      "touched": []
+    },
+    "3_1_I": {
+      "chords": 4,
+      "touched": []
+    },
+    "3_1_O": {
+      "chords": 3,
+      "touched": []
+    },
+    "4_1_I": {
+      "chords": 2,
+      "touched": []
+    },
+    "4_1_O": {
+      "chords": 3,
+      "touched": []
+    },
+    "5_1_I": {
+      "chords": 1,
+      "touched": []
+    },
+    "5_1_O": {
+      "chords": 3,
+      "touched": []
+    },
+    "6_1_I": {
+      "chords": 4,
+      "touched": []
+    },
+    "6_1_O": {
+      "chords": 3,
+      "touched": []
+    },
+    "1_2_I": {
+      "chords": 5,
+      "touched": []
+    },
+    "1_2_O": {
+      "chords": 4,
+      "touched": []
+    },
+    "6_2_I": {
+      "chords": 4,
+      "touched": []
+    },
+    "6_2_O": {
+      "chords": 3,
+      "touched": []
+    },
+    "5_2_I": {
+      "chords": 5,
+      "touched": []
+    },
+    "5_2_O": {
+      "chords": 3,
+      "touched": []
+    },
+    "4_2_I": {
+      "chords": 4,
+      "touched": []
+    },
+    "4_2_O": {
+      "chords": 3,
+      "touched": []
+    },
+    "3_2_I": {
+      "chords": 2,
+      "touched": []
+    },
+    "3_2_O": {
+      "chords": 3,
+      "touched": []
+    },
+    "2_2_I": {
+      "chords": 2,
+      "touched": []
+    },
+    "2_2_O": {
+      "chords": 4,
+      "touched": []
+    }
+  },
+  "replay": [
+    {
+      "run": "seed123-20261228-155254-7",
+      "session_error": null,
+      "collision_end_disabled": null,
+      "statuses": {
+        "candidate": 2
+      },
+      "observations": [
+        {
+          "index": 32,
+          "hud_minus_first_entry_sim_s": 0.18433547019958496,
+          "window_ms": 121.98,
+          "root_plane_m": 0.25059531244208105,
+          "center_plane_m": -9.749404670694064,
+          "near_face_m": 0.15059532930593633,
+          "inside_box": true
+        },
+        {
+          "index": 31,
+          "hud_minus_first_entry_sim_s": 0.1426074504852295,
+          "window_ms": 124.66,
+          "root_plane_m": 0.2239615869711244,
+          "center_plane_m": -9.776037882992389,
+          "near_face_m": 0.12396211700761128,
+          "inside_box": true
+        }
+      ],
+      "first_hit_per_mesh": {
+        "Building_Port": {
+          "hit": {
+            "actor": "1_1_Port",
+            "component": "Building_Port",
+            "mesh": "Building_Port"
+          },
+          "position_ned_m": [
+            0.011011299037139675,
+            0.017176857740126183,
+            0.3597929685749225
+          ],
+          "seconds_before_last_command": 48.12702655792236
+        }
+      },
+      "skipped_intervals": 1,
+      "entered_indices": [
+        32,
+        31
+      ],
+      "inputs": {
+        "session.json": "cb720255ce1bd8d5c4ca36338201dd98552937ec0caf9356e6a6e1cee50c7a50",
+        "trajectory.jsonl": "99d9ee36153fed1e9a5befbb81892b18f10dc5c97ee4043df2fd6ca5a1d0e7c7",
+        "score_events.csv": "1c1a9fa097333c030d71e6acde05a0df99cfb56c53ca2f57cd8d16d1aee31375"
+      }
+    },
+    {
+      "run": "seed123-20261228-160730-7",
+      "session_error": "FLIGHT_LIMIT",
+      "collision_end_disabled": null,
+      "statuses": {
+        "candidate": 1
+      },
+      "observations": [
+        {
+          "index": 32,
+          "hud_minus_first_entry_sim_s": 0.13330650329589844,
+          "window_ms": 119.04,
+          "root_plane_m": 0.5930847114978893,
+          "center_plane_m": -9.40691527163826,
+          "near_face_m": 0.49308472836174033,
+          "inside_box": true
+        }
+      ],
+      "first_hit_per_mesh": {
+        "Building_Port": {
+          "hit": {
+            "actor": "1_1_Port",
+            "component": "Building_Port",
+            "mesh": "Building_Port"
+          },
+          "position_ned_m": [
+            0.015903275529571076,
+            0.02790387602564385,
+            0.28217505225878314
+          ],
+          "seconds_before_last_command": 6.945148229598999
+        }
+      },
+      "skipped_intervals": 1,
+      "entered_indices": [
+        32
+      ],
+      "inputs": {
+        "session.json": "88be272a9062c6e715bf12139ecbfbedd709ae74430a2c002f6103788362df79",
+        "trajectory.jsonl": "0a8412ba656191d95331e246f417a65859b2cd2cfc277f9ac5cdf781650045dd",
+        "score_events.csv": "2f5595ed8716488cfb7ebf5ec8c8f7deb4f9d29ac8de42d9b1502fa502b687da"
+      }
+    },
+    {
+      "run": "seed123-20261228-161741-7",
+      "session_error": "FLIGHT_LIMIT",
+      "collision_end_disabled": null,
+      "statuses": {
+        "state_change": 1
+      },
+      "observations": [],
+      "first_hit_per_mesh": {
+        "Building_Port": {
+          "hit": {
+            "actor": "1_1_Port",
+            "component": "Building_Port",
+            "mesh": "Building_Port"
+          },
+          "position_ned_m": [
+            0.013483141575944445,
+            0.01995866595159068,
+            0.31258882063349563
+          ],
+          "seconds_before_last_command": 7.047150373458862
+        }
+      },
+      "skipped_intervals": 0,
+      "entered_indices": [
+        32
+      ],
+      "inputs": {
+        "session.json": "8f3e23b0beb4e73dcbcef0620b4589518f4ccb11fe5120784c2acc2a12544d3d",
+        "trajectory.jsonl": "0f01f440e03faeb7ab4b382e26be9319bb311ffe2184c9add164962662d8b1b9",
+        "score_events.csv": "fe7f6b2161faa472f357b30a9dcc8e3dc02d08e817e0fc4c334daec88840da18"
+      }
+    },
+    {
+      "run": "seed123-20261228-173428-7",
+      "session_error": "FLIGHT_LIMIT",
+      "collision_end_disabled": null,
+      "statuses": {
+        "candidate": 6,
+        "hud_gap": 1
+      },
+      "observations": [
+        {
+          "index": 32,
+          "hud_minus_first_entry_sim_s": 0.1379384994506836,
+          "window_ms": 116.11,
+          "root_plane_m": 0.5698701045672898,
+          "center_plane_m": -9.430129878568858,
+          "near_face_m": 0.4698701214311427,
+          "inside_box": true
+        },
+        {
+          "index": 31,
+          "hud_minus_first_entry_sim_s": 0.11424803733825684,
+          "window_ms": 120.3,
+          "root_plane_m": 1.2140175933141584,
+          "center_plane_m": -8.785981876649355,
+          "near_face_m": 1.114018123350645,
+          "inside_box": true
+        },
+        {
+          "index": 30,
+          "hud_minus_first_entry_sim_s": 0.09677529335021973,
+          "window_ms": 119.44,
+          "root_plane_m": 1.3354829518138644,
+          "center_plane_m": -8.664517884717311,
+          "near_face_m": 1.2354821152826894,
+          "inside_box": true
+        },
+        {
+          "index": 29,
+          "hud_minus_first_entry_sim_s": 0.19274401664733887,
+          "window_ms": 134.48,
+          "root_plane_m": 2.712447774755502,
+          "center_plane_m": -7.287550101783127,
+          "near_face_m": 2.612449898216873,
+          "inside_box": true
+        },
+        {
+          "index": 28,
+          "hud_minus_first_entry_sim_s": 0.11126708984375,
+          "window_ms": 122.15,
+          "root_plane_m": 1.7226319046880647,
+          "center_plane_m": -8.277370723954377,
+          "near_face_m": 1.6226292760456236,
+          "inside_box": true
+        },
+        {
+          "index": 27,
+          "hud_minus_first_entry_sim_s": 0.10975813865661621,
+          "window_ms": 123.77,
+          "root_plane_m": 1.7117255207616486,
+          "center_plane_m": -8.28827434039342,
+          "near_face_m": 1.6117256596065808,
+          "inside_box": true
+        }
+      ],
+      "first_hit_per_mesh": {
+        "Building_Port": {
+          "hit": {
+            "actor": "1_1_Port",
+            "component": "Building_Port",
+            "mesh": "Building_Port"
+          },
+          "position_ned_m": [
+            0.032143173928828275,
+            0.029689762930074744,
+            0.2872814729567357
+          ],
+          "seconds_before_last_command": 17.928382635116577
+        }
+      },
+      "skipped_intervals": 0,
+      "entered_indices": [
+        32,
+        31,
+        30,
+        29,
+        28,
+        27,
+        26
+      ],
+      "inputs": {
+        "session.json": "e9ca460266780127b2ad030bda46c3c62bee500cc2c992099be7a22eea15a166",
+        "trajectory.jsonl": "c62dca3a384196c249ee5baa1b7eaa9ecbe3f84b5567435ac3776233d201a365",
+        "score_events.csv": "9cd5c6965d41947ae34578dcaf5e1a560db85d634b590a155693b467c651241b"
+      }
+    },
+    {
+      "run": "seed123-20261228-175925-7",
+      "session_error": "STATE_DEGRADED",
+      "collision_end_disabled": null,
+      "statuses": {
+        "candidate": 8,
+        "hud_gap": 2,
+        "state_change": 1
+      },
+      "observations": [
+        {
+          "index": 32,
+          "hud_minus_first_entry_sim_s": 0.17148637771606445,
+          "window_ms": 114.21,
+          "root_plane_m": 0.5149929971135031,
+          "center_plane_m": -9.485006986022643,
+          "near_face_m": 0.414993013977357,
+          "inside_box": true
+        },
+        {
+          "index": 31,
+          "hud_minus_first_entry_sim_s": 0.1252448558807373,
+          "window_ms": 117.52,
+          "root_plane_m": 1.2505128913984351,
+          "center_plane_m": -8.74948657856508,
+          "near_face_m": 1.1505134214349209,
+          "inside_box": true
+        },
+        {
+          "index": 30,
+          "hud_minus_first_entry_sim_s": 0.07688117027282715,
+          "window_ms": 122.02,
+          "root_plane_m": 1.063085051391819,
+          "center_plane_m": -8.936915785139357,
+          "near_face_m": 0.9630842148606433,
+          "inside_box": true
+        },
+        {
+          "index": 29,
+          "hud_minus_first_entry_sim_s": 0.12319302558898926,
+          "window_ms": 130.93,
+          "root_plane_m": 1.9505963885108542,
+          "center_plane_m": -8.049401488027774,
+          "near_face_m": 1.8505985119722261,
+          "inside_box": true
+        },
+        {
+          "index": 28,
+          "hud_minus_first_entry_sim_s": 0.10298585891723633,
+          "window_ms": 114.87,
+          "root_plane_m": 1.498808361259124,
+          "center_plane_m": -8.501194267383317,
+          "near_face_m": 1.3988057326166832,
+          "inside_box": true
+        },
+        {
+          "index": 27,
+          "hud_minus_first_entry_sim_s": 0.18721318244934082,
+          "window_ms": 114.62,
+          "root_plane_m": 2.0950219917883053,
+          "center_plane_m": -7.904977869366762,
+          "near_face_m": 1.995022130633238,
+          "inside_box": true
+        },
+        {
+          "index": 24,
+          "hud_minus_first_entry_sim_s": 0.18897247314453125,
+          "window_ms": 126.65,
+          "root_plane_m": 2.9594089149459153,
+          "center_plane_m": -7.040585748837548,
+          "near_face_m": 2.8594142511624527,
+          "inside_box": true
+        },
+        {
+          "index": 23,
+          "hud_minus_first_entry_sim_s": 0.13832402229309082,
+          "window_ms": 116.35,
+          "root_plane_m": 1.9425052167176144,
+          "center_plane_m": -8.057490114236405,
+          "near_face_m": 1.8425098857635955,
+          "inside_box": true
+        }
+      ],
+      "first_hit_per_mesh": {
+        "Building_Port": {
+          "hit": {
+            "actor": "1_1_Port",
+            "component": "Building_Port",
+            "mesh": "Building_Port"
+          },
+          "position_ned_m": [
+            -0.003950725386699499,
+            0.025168966180605296,
+            0.3004273217157719
+          ],
+          "seconds_before_last_command": 25.167536973953247
+        },
+        "Segment": {
+          "hit": {
+            "actor": "BP_Segment_Rot_C_252",
+            "component": null,
+            "mesh": "Segment"
+          },
+          "position_ned_m": [
+            213.53902605054625,
+            3.8745011164265826,
+            -10.866682257129993
+          ],
+          "seconds_before_last_command": 0.3720080852508545
+        }
+      },
+      "skipped_intervals": 1,
+      "entered_indices": [
+        32,
+        31,
+        30,
+        29,
+        28,
+        27,
+        26,
+        25,
+        24,
+        23,
+        22
+      ],
+      "inputs": {
+        "session.json": "31376c19361e73588048cfd35901a4ee86f223fd1d9360252fb653f624d27f6c",
+        "trajectory.jsonl": "cd8576b5a112977d65245bd7029ae47ad8c8d8816f506a1b82627bded213a524",
+        "score_events.csv": "b04ea5fafdb3202e2171ab2179baad298b52d1234cd2cba52a730e0fa0d5afc8"
+      }
+    },
+    {
+      "run": "seed123-20261229-054155-7",
+      "session_error": "STATE_DEGRADED",
+      "collision_end_disabled": null,
+      "statuses": {
+        "state_change": 1,
+        "candidate": 12,
+        "hud_gap": 1,
+        "unstable": 1
+      },
+      "observations": [
+        {
+          "index": 31,
+          "hud_minus_first_entry_sim_s": 0.09379410743713379,
+          "window_ms": 118.13,
+          "root_plane_m": 1.0723343590751389,
+          "center_plane_m": -8.927665110888377,
+          "near_face_m": 0.9723348891116235,
+          "inside_box": true
+        },
+        {
+          "index": 30,
+          "hud_minus_first_entry_sim_s": 0.1810317039489746,
+          "window_ms": 117.01,
+          "root_plane_m": 2.73521069900959,
+          "center_plane_m": -7.264790137521586,
+          "near_face_m": 2.6352098624784146,
+          "inside_box": true
+        },
+        {
+          "index": 29,
+          "hud_minus_first_entry_sim_s": 0.22829842567443848,
+          "window_ms": 122.21,
+          "root_plane_m": 1.8825400178345435,
+          "center_plane_m": -8.117457858704087,
+          "near_face_m": 1.782542141295913,
+          "inside_box": true
+        },
+        {
+          "index": 28,
+          "hud_minus_first_entry_sim_s": 0.017490625381469727,
+          "window_ms": 118.99,
+          "root_plane_m": 0.36326172424863246,
+          "center_plane_m": -9.63674090439381,
+          "near_face_m": 0.2632590956061911,
+          "inside_box": true
+        },
+        {
+          "index": 27,
+          "hud_minus_first_entry_sim_s": 0.11628413200378418,
+          "window_ms": 118.82,
+          "root_plane_m": 2.022130780988523,
+          "center_plane_m": -7.9778690801665455,
+          "near_face_m": 1.9221309198334549,
+          "inside_box": true
+        },
+        {
+          "index": 24,
+          "hud_minus_first_entry_sim_s": 0.16569161415100098,
+          "window_ms": 114.54,
+          "root_plane_m": 1.9919095362616428,
+          "center_plane_m": -8.008085127521822,
+          "near_face_m": 1.8919148724781785,
+          "inside_box": true
+        },
+        {
+          "index": 23,
+          "hud_minus_first_entry_sim_s": 0.026766061782836914,
+          "window_ms": 117.0,
+          "root_plane_m": 0.23364888621798463,
+          "center_plane_m": -9.766346444736035,
+          "near_face_m": 0.13365355526396527,
+          "inside_box": true
+        },
+        {
+          "index": 22,
+          "hud_minus_first_entry_sim_s": 0.03399181365966797,
+          "window_ms": 114.66,
+          "root_plane_m": 0.5184142805744582,
+          "center_plane_m": -9.481584555934747,
+          "near_face_m": 0.41841544406525344,
+          "inside_box": true
+        },
+        {
+          "index": 21,
+          "hud_minus_first_entry_sim_s": 0.08189225196838379,
+          "window_ms": 115.47,
+          "root_plane_m": 1.3013944223490563,
+          "center_plane_m": -8.698604188623719,
+          "near_face_m": 1.2013958113762815,
+          "inside_box": true
+        },
+        {
+          "index": 20,
+          "hud_minus_first_entry_sim_s": 0.1416940689086914,
+          "window_ms": 115.02,
+          "root_plane_m": 2.2414873120658423,
+          "center_plane_m": -7.758520241683492,
+          "near_face_m": 2.1414797583165086,
+          "inside_box": true
+        },
+        {
+          "index": 19,
+          "hud_minus_first_entry_sim_s": 0.22717809677124023,
+          "window_ms": 121.27,
+          "root_plane_m": 5.733280360914305,
+          "center_plane_m": -4.266713882963778,
+          "near_face_m": 5.6332861170362225,
+          "inside_box": true
+        },
+        {
+          "index": 18,
+          "hud_minus_first_entry_sim_s": 0.12718772888183594,
+          "window_ms": 123.94,
+          "root_plane_m": 1.7155368917840956,
+          "center_plane_m": -8.284467989169102,
+          "near_face_m": 1.6155320108308988,
+          "inside_box": true
+        }
+      ],
+      "first_hit_per_mesh": {
+        "Building_Port": {
+          "hit": {
+            "actor": "1_1_Port",
+            "component": "Building_Port",
+            "mesh": "Building_Port"
+          },
+          "position_ned_m": [
+            -0.02137299130376209,
+            0.005336978823069932,
+            0.3333850362915109
+          ],
+          "seconds_before_last_command": 58.29124355316162
+        },
+        "Segment": {
+          "hit": {
+            "actor": "BP_Segment_Rot_C_256",
+            "component": null,
+            "mesh": "Segment"
+          },
+          "position_ned_m": [
+            278.4055627349263,
+            -69.87434820664339,
+            -30.478159952809182
+          ],
+          "seconds_before_last_command": 0.33600711822509766
+        }
+      },
+      "skipped_intervals": 0,
+      "entered_indices": [
+        32,
+        31,
+        30,
+        29,
+        28,
+        27,
+        26,
+        25,
+        24,
+        23,
+        22,
+        21,
+        20,
+        19,
+        18,
+        17
+      ],
+      "inputs": {
+        "session.json": "31ad2e811ee8deb2f594e6e0fce720c0a3217f85532d43e7c6f3b874d370ee2a",
+        "trajectory.jsonl": "2a70d4ff70d5a0b959814e661051aaef674b28ce9caccc368554068ae89d5451",
+        "score_events.csv": "cdbb6467e84c167f19f578894fa0eb6a5f783a06b13cb11828d8b09b5c8ed8ab"
+      }
+    },
+    {
+      "run": "seed123-20261229-055758-7",
+      "session_error": "STATE_DEGRADED",
+      "collision_end_disabled": true,
+      "statuses": {
+        "candidate": 18,
+        "hud_gap": 2
+      },
+      "observations": [
+        {
+          "index": 32,
+          "hud_minus_first_entry_sim_s": 0.18792057037353516,
+          "window_ms": 128.63,
+          "root_plane_m": 0.6041607341883625,
+          "center_plane_m": -9.395839248947786,
+          "near_face_m": 0.5041607510522148,
+          "inside_box": true
+        },
+        {
+          "index": 31,
+          "hud_minus_first_entry_sim_s": 0.06509661674499512,
+          "window_ms": 117.72,
+          "root_plane_m": 1.0515119375780795,
+          "center_plane_m": -8.948487532385437,
+          "near_face_m": 0.9515124676145632,
+          "inside_box": true
+        },
+        {
+          "index": 30,
+          "hud_minus_first_entry_sim_s": 0.2005312442779541,
+          "window_ms": 127.6,
+          "root_plane_m": 3.437803769016627,
+          "center_plane_m": -6.56219706751455,
+          "near_face_m": 3.3378029324854506,
+          "inside_box": true
+        },
+        {
+          "index": 29,
+          "hud_minus_first_entry_sim_s": 0.11878800392150879,
+          "window_ms": 132.07,
+          "root_plane_m": 2.1934523546296063,
+          "center_plane_m": -7.8065455219090225,
+          "near_face_m": 2.093454478090978,
+          "inside_box": true
+        },
+        {
+          "index": 28,
+          "hud_minus_first_entry_sim_s": 0.15099501609802246,
+          "window_ms": 112.18,
+          "root_plane_m": 2.717386025214786,
+          "center_plane_m": -7.2826166034276545,
+          "near_face_m": 2.617383396572346,
+          "inside_box": true
+        },
+        {
+          "index": 27,
+          "hud_minus_first_entry_sim_s": 0.17696857452392578,
+          "window_ms": 116.83,
+          "root_plane_m": 3.169793763929719,
+          "center_plane_m": -6.830206097225349,
+          "near_face_m": 3.0697939027746513,
+          "inside_box": true
+        },
+        {
+          "index": 24,
+          "hud_minus_first_entry_sim_s": 0.11142492294311523,
+          "window_ms": 124.96,
+          "root_plane_m": 0.6252950106453553,
+          "center_plane_m": -9.374699653138107,
+          "near_face_m": 0.5253003468618935,
+          "inside_box": true
+        },
+        {
+          "index": 23,
+          "hud_minus_first_entry_sim_s": 0.10278153419494629,
+          "window_ms": 118.64,
+          "root_plane_m": 1.8986104904915684,
+          "center_plane_m": -8.101384840462451,
+          "near_face_m": 1.7986151595375492,
+          "inside_box": true
+        },
+        {
+          "index": 22,
+          "hud_minus_first_entry_sim_s": 0.22693586349487305,
+          "window_ms": 122.68,
+          "root_plane_m": 2.731111933314347,
+          "center_plane_m": -7.268886903194859,
+          "near_face_m": 2.6311130968051417,
+          "inside_box": false
+        },
+        {
+          "index": 21,
+          "hud_minus_first_entry_sim_s": 0.06400823593139648,
+          "window_ms": 114.33,
+          "root_plane_m": 1.402628520905863,
+          "center_plane_m": -8.597370090066914,
+          "near_face_m": 1.3026299099330867,
+          "inside_box": true
+        },
+        {
+          "index": 20,
+          "hud_minus_first_entry_sim_s": 0.04171109199523926,
+          "window_ms": 120.86,
+          "root_plane_m": 0.6976984019749549,
+          "center_plane_m": -9.30230915177438,
+          "near_face_m": 0.5976908482256196,
+          "inside_box": true
+        },
+        {
+          "index": 19,
+          "hud_minus_first_entry_sim_s": 0.16881108283996582,
+          "window_ms": 115.48,
+          "root_plane_m": 1.7227610490079206,
+          "center_plane_m": -8.277233194870163,
+          "near_face_m": 1.622766805129837,
+          "inside_box": true
+        },
+        {
+          "index": 18,
+          "hud_minus_first_entry_sim_s": 0.023006200790405273,
+          "window_ms": 124.3,
+          "root_plane_m": 0.2795209170958095,
+          "center_plane_m": -9.720483963857387,
+          "near_face_m": 0.1795160361426138,
+          "inside_box": true
+        },
+        {
+          "index": 17,
+          "hud_minus_first_entry_sim_s": 0.027606725692749023,
+          "window_ms": 120.37,
+          "root_plane_m": 0.49535252874013264,
+          "center_plane_m": -9.504650258158863,
+          "near_face_m": 0.39534974184113736,
+          "inside_box": true
+        },
+        {
+          "index": 16,
+          "hud_minus_first_entry_sim_s": 0.1505904197692871,
+          "window_ms": 114.52,
+          "root_plane_m": 2.4349412182925105,
+          "center_plane_m": -7.565051242614894,
+          "near_face_m": 2.3349487573851064,
+          "inside_box": true
+        },
+        {
+          "index": 15,
+          "hud_minus_first_entry_sim_s": 0.16689133644104004,
+          "window_ms": 117.06,
+          "root_plane_m": 2.839724539849736,
+          "center_plane_m": -7.160273103114596,
+          "near_face_m": 2.7397268968854043,
+          "inside_box": true
+        },
+        {
+          "index": 14,
+          "hud_minus_first_entry_sim_s": 0.14241838455200195,
+          "window_ms": 117.3,
+          "root_plane_m": 2.415841166132277,
+          "center_plane_m": -7.584167353033723,
+          "near_face_m": 2.3158326469662773,
+          "inside_box": true
+        },
+        {
+          "index": 13,
+          "hud_minus_first_entry_sim_s": 0.12650322914123535,
+          "window_ms": 115.55,
+          "root_plane_m": 1.5911169835197798,
+          "center_plane_m": -8.40888466275564,
+          "near_face_m": 1.491115337244361,
+          "inside_box": true
+        }
+      ],
+      "first_hit_per_mesh": {
+        "Building_Port": {
+          "hit": {
+            "actor": "1_1_Port",
+            "component": "Building_Port",
+            "mesh": "Building_Port"
+          },
+          "position_ned_m": [
+            0.021206668977930616,
+            -0.03901292598130501,
+            0.3083071201248621
+          ],
+          "seconds_before_last_command": 53.87214922904968
+        },
+        "Segment": {
+          "hit": {
+            "actor": "BP_Segment_Rot_C_260",
+            "component": null,
+            "mesh": "Segment"
+          },
+          "position_ned_m": [
+            334.2460334302969,
+            -129.3291399334357,
+            -50.42448676574898
+          ],
+          "seconds_before_last_command": 1.3770294189453125
+        }
+      },
+      "skipped_intervals": 0,
+      "entered_indices": [
+        32,
+        31,
+        30,
+        29,
+        28,
+        27,
+        26,
+        25,
+        24,
+        23,
+        22,
+        21,
+        20,
+        19,
+        18,
+        17,
+        16,
+        15,
+        14,
+        13
+      ],
+      "inputs": {
+        "session.json": "2ebb9682b72e0aa5487051e4ae1729b633fe944979a7575ebbfc6df4e285adfe",
+        "trajectory.jsonl": "76386f746af5e530f838af300d9119840b78de5b9783abee757339c19cfbc6bc",
+        "score_events.csv": "13d0578af329ceb9b69b39e4a2695be9fa5018e2be9df7d8e439e5050301d838"
+      }
+    },
+    {
+      "run": "seed123-20261229-060337-7",
+      "session_error": null,
+      "collision_end_disabled": true,
+      "statuses": {
+        "candidate": 1
+      },
+      "observations": [
+        {
+          "index": 32,
+          "hud_minus_first_entry_sim_s": 0.027429580688476562,
+          "window_ms": 117.99,
+          "root_plane_m": 0.1303735364340563,
+          "center_plane_m": -9.86962644670209,
+          "near_face_m": 0.030373553297909694,
+          "inside_box": true
+        }
+      ],
+      "first_hit_per_mesh": {
+        "Building_Port": {
+          "hit": {
+            "actor": "1_1_Port",
+            "component": "Building_Port",
+            "mesh": "Building_Port"
+          },
+          "position_ned_m": [
+            0.007571444154720094,
+            0.002751825295849706,
+            0.31017270547178044
+          ],
+          "seconds_before_last_command": 39.62184524536133
+        }
+      },
+      "skipped_intervals": 0,
+      "entered_indices": [
+        32
+      ],
+      "inputs": {
+        "session.json": "e2351e0bc9faa67907fafdf360f407d08ac70e54a82526dd47e30fc759d70af3",
+        "trajectory.jsonl": "424b906fc88f7e4fd860824b889ccfee884020046a30c7b6cb97213d2d3e1748",
+        "score_events.csv": "c97f76af9583ed4814c1164ed3159ebb82acbf24f62bd66dfa47be7f701ab857"
+      }
+    },
+    {
+      "run": "seed123-20261229-060623-7",
+      "session_error": null,
+      "collision_end_disabled": true,
+      "statuses": {
+        "candidate": 1
+      },
+      "observations": [
+        {
+          "index": 32,
+          "hud_minus_first_entry_sim_s": 0.0630807876586914,
+          "window_ms": 117.84,
+          "root_plane_m": 0.11957097418345028,
+          "center_plane_m": -9.880429008952698,
+          "near_face_m": 0.019570991047302755,
+          "inside_box": true
+        }
+      ],
+      "first_hit_per_mesh": {
+        "Building_Port": {
+          "hit": {
+            "actor": "1_1_Port",
+            "component": "Building_Port",
+            "mesh": "Building_Port"
+          },
+          "position_ned_m": [
+            -0.04874623207866955,
+            -0.016652448867264975,
+            0.2946955349130715
+          ],
+          "seconds_before_last_command": 25.914552927017212
+        }
+      },
+      "skipped_intervals": 0,
+      "entered_indices": [
+        32
+      ],
+      "inputs": {
+        "session.json": "0fc18ccde588f6f4c1dd171708d4a9db0fb3ca97523ddb1713d02d353328d9ce",
+        "trajectory.jsonl": "5b1a5ba4d4e47a8b640acef6d8b133eda3431c01b04c3696330d336048615b81",
+        "score_events.csv": "1f75b405fe82280c8cc711a76da12b655271ebfb3b759648b133b8f335d30856"
+      }
+    },
+    {
+      "run": "seed123-20261229-060728-7",
+      "session_error": "STATE_DEGRADED",
+      "collision_end_disabled": false,
+      "statuses": {
+        "candidate": 1
+      },
+      "observations": [
+        {
+          "index": 32,
+          "hud_minus_first_entry_sim_s": -0.05838775634765625,
+          "window_ms": 119.65,
+          "root_plane_m": 0.0871288560719812,
+          "center_plane_m": -9.912871127064166,
+          "near_face_m": -0.012871127064165933,
+          "inside_box": false
+        }
+      ],
+      "first_hit_per_mesh": {
+        "Building_Port": {
+          "hit": {
+            "actor": "1_1_Port",
+            "component": "Building_Port",
+            "mesh": "Building_Port"
+          },
+          "position_ned_m": [
+            0.04106327240933901,
+            -0.013281793035946551,
+            0.3075006602572418
+          ],
+          "seconds_before_last_command": 25.734548807144165
+        }
+      },
+      "skipped_intervals": 0,
+      "entered_indices": [
+        32
+      ],
+      "inputs": {
+        "session.json": "bc590a8fcbdb51bfb73949c6a8d46b2adf8c03abb44f553ff7175c32bd03c087",
+        "trajectory.jsonl": "4238fdbb01004f9884c3545d7f1ce05780c9af6f0b893f65fa8c0c1963d14f5c",
+        "score_events.csv": "7572d2315313be812264647fa040d2b880dee0799e7deb61ba89811f18ba16ff"
+      }
+    }
+  ],
+  "summary": {
+    "events": 50,
+    "inside": 48,
+    "distinct_indices": 18,
+    "root_plane_m": {
+      "median": 1.544962672389452,
+      "p95": 3.0751205818870067,
+      "maximum": 5.733280360914305
+    },
+    "near_face_m": {
+      "median": 1.4449605349305221,
+      "p95": 2.975123059549161,
+      "maximum": 5.6332861170362225
+    },
+    "center_plane_m": {
+      "median": 8.45503946506948,
+      "p95": 9.827511593032725,
+      "maximum": 9.912871127064166
+    },
+    "matched_first_entries": 50,
+    "median_hud_minus_entry_sim_s": 0.12587404251098633
+  }
+}
